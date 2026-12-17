@@ -1,0 +1,5 @@
+dist
+node_modules
+# contenu : fichiers générés (cours_*.js) ou rédigés à la main, gardés tels quels
+src/donnees
+*.md

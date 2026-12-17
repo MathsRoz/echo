@@ -1,0 +1,20 @@
+{
+  "name": "echo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "@fontsource/figtree": "^5.2.5",
+    "katex": "^0.16.22"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3",
+    "vite": "^7.3.6"
+  }
+}

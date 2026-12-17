@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- thème choisi appliqué avant l'affichage, pour éviter un flash de l'autre thème -->
+    <script>
+      try {
+        var th = localStorage.getItem('allure.theme');
+        if (th === 'light' || th === 'dark') document.documentElement.dataset.theme = th;
+      } catch (e) {}
+    </script>
+    <title>Écho — révisions de maths</title>
+    <meta
+      name="claude:search"
+      content="Application mobile de révision des fonctions usuelles de lycée (affine, carré, inverse, racine, cube, second degré, exponentielle, cosinus, sinus, puissances, logarithme). On touche une propriété et elle s'illustre sur la courbe, avec point mobile, animations et cercle trigonométrique. La révision du jour propose des cartes rangées par chapitre (Seconde, Première, Terminale), avec répétition espacée, série de jours et album de cartes à collectionner."
+    />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <h1>Écho</h1>
+      </div>
+      <div class="ctl">
+        <div class="seg" id="top" role="group" aria-label="Section">
+          <button data-t="today">Aujourd’hui</button><button data-t="chap">Chapitres</button
+          ><button data-t="fn">Fonctions</button
+          ><button data-t="album">Album<i class="albg" id="albg" hidden></i></button>
+        </div>
+        <button class="strk zero" id="strk" aria-label="Série de jours"></button
+        ><button class="thm" id="thm" aria-label="Passer en thème clair"></button>
+      </div>
+    </header>
+    <div class="fnbar" id="fnbar">
+      <div class="seg sl" id="lv" role="group" aria-label="Niveau">
+        <button data-l="0">2de</button><button data-l="1">1re</button><button data-l="2">Tle</button>
+      </div>
+    </div>
+    <nav class="chips" id="chips" aria-label="Fonctions"></nav>
+
+    <main class="wrap">
+      <div class="rcol">
+        <section class="stage">
+          <div class="gbox">
+            <svg id="g" aria-label="Courbe de la fonction"></svg>
+            <div class="fx" id="fx"></div>
+            <div class="ro" id="ro" hidden></div>
+            <div class="gbt">
+              <button id="pm" aria-pressed="false" aria-label="Point mobile" title="Point mobile">●</button>
+              <button id="reset" aria-label="Recentrer la vue" title="Recentrer">⟲</button>
+            </div>
+          </div>
+          <div class="param" id="param"></div>
+        </section>
+        <nav class="cnav" id="cnav" aria-label="Chapitres du niveau" hidden></nav>
+      </div>
+
+      <section class="side">
+        <div id="list"></div>
+        <div id="today" hidden></div>
+        <div id="chap" hidden></div>
+        <div id="album" hidden></div>
+      </section>
+    </main>
+  </body>
+</html>

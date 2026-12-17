@@ -1,0 +1,214 @@
+/* Fiches des fonctions : propriétés, démonstrations, tableaux, exercices */
+.side {
+  padding: 10px 12px 40px;
+}
+.hint {
+  color: var(--mut);
+  font-size: 14px;
+  margin: 0 0 10px;
+}
+.prop {
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  background: var(--bg);
+  cursor: pointer;
+}
+.prop.on {
+  border-color: var(--hl);
+  box-shadow: inset 4px 0 0 var(--hl);
+  background: var(--panel);
+  cursor: default;
+}
+.ph {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: baseline;
+  cursor: pointer;
+}
+.ph h3 {
+  margin: 0;
+  font-size: 17px;
+  flex: 1;
+}
+.ph .lvtag {
+  flex: none;
+}
+.lvtag {
+  font-size: 13px;
+  color: var(--mut);
+}
+.pm {
+  margin-top: 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.ml {
+  padding: 3px 0;
+  white-space: nowrap;
+}
+.tx {
+  margin: 8px 0 0;
+  color: var(--mut);
+  font-size: 15px;
+}
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.act {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--hl);
+  background: var(--bg);
+  color: var(--hl);
+  font-weight: 700;
+  font-size: 14px;
+}
+.act.sub {
+  border-color: var(--line);
+  color: var(--mut);
+}
+details.demo {
+  margin-top: 10px;
+  border-top: 1px dashed var(--line);
+  padding-top: 8px;
+}
+details summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--hl);
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+}
+.dl {
+  margin: 6px 0;
+  font-size: 15px;
+}
+.dm {
+  margin: 6px 0;
+  text-align: center;
+  overflow-x: auto;
+}
+.tv {
+  display: grid;
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg);
+  width: max-content;
+  max-width: 100%;
+}
+.tv .c {
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+.tv .lab {
+  border-right: 1px solid var(--line);
+  background: var(--panel);
+}
+.tv .r2 {
+  border-top: 1px solid var(--line);
+}
+.tv .t {
+  align-items: flex-start;
+}
+.tv .b {
+  align-items: flex-end;
+}
+.tv .dbl {
+  border-left: 5px double var(--ink);
+}
+.tv .split {
+  gap: 4px;
+  align-items: stretch;
+  padding: 4px 2px;
+}
+.tv .split span {
+  display: flex;
+  padding: 0 2px;
+}
+.tv .vb {
+  width: 6px;
+  border-left: 1.5px solid var(--ink);
+  border-right: 1.5px solid var(--ink);
+}
+.tv .ar {
+  font-size: 20px;
+  color: var(--hl);
+  position: relative;
+  padding: 0;
+}
+.tv .tvar {
+  position: absolute;
+  inset: 6px 4px;
+  width: calc(100% - 8px);
+  height: calc(100% - 12px);
+  overflow: visible;
+}
+.tv .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.tv .sp {
+  color: var(--hl);
+  font-weight: 700;
+}
+.tv .sm {
+  color: var(--neg);
+  font-weight: 700;
+}
+.tv button.ar {
+  border: 0;
+  border-left: 1px dashed var(--line);
+  border-right: 1px dashed var(--line);
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--hl) 8%, var(--bg));
+  min-width: 4.6em;
+  font-weight: 700;
+}
+.tv button.good {
+  background: color-mix(in srgb, var(--ok) 18%, var(--bg));
+  color: var(--ok);
+}
+.tv button.bad {
+  background: color-mix(in srgb, var(--neg) 18%, var(--bg));
+  color: var(--neg);
+}
+h2.sec {
+  font-size: 19px;
+  margin: 22px 0 10px;
+}
+details.ex {
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+}
+.exq {
+  margin: 0;
+  font-size: 16px;
+}
+details.ex summary {
+  font-size: 14px;
+  margin-top: 4px;
+}
+.exa {
+  margin: 6px 0 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--panel);
+}

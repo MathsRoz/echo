@@ -1,0 +1,57 @@
+/* Base : couleurs d'origine, typographie, focus clavier */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --ink: #111522;
+  --mut: #5b6275;
+  --line: #e1e4ec;
+  --panel: #f3f5fa;
+  --band: #2342c8;
+  --or: #e8590c;
+  --hl: #2342c8;
+  --neg: #d6336c;
+  --ok: #1f7a4d;
+  --grid: #eceef4;
+  --axis: #7d8397;
+  --f: 'Figtree', system-ui, sans-serif;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 var(--f);
+  overflow-x: clip;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button:focus-visible,
+[tabindex]:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--or);
+  outline-offset: 2px;
+}
+.katex {
+  font-size: 1.06em;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

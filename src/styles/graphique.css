@@ -1,0 +1,280 @@
+/* Graphique et curseurs */
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+.stage {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.gbox {
+  position: relative;
+  height: clamp(230px, 40vh, 440px);
+}
+#g {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.fx {
+  position: absolute;
+  left: 12px;
+  top: 8px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  color: var(--or);
+  font-size: 18px;
+  pointer-events: none;
+}
+.gbt {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  gap: 6px;
+}
+.gbt button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-size: 18px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+.gbt button[aria-pressed='true'] {
+  background: var(--or);
+  border-color: var(--or);
+  color: #fff;
+}
+.ro {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  max-width: calc(100% - 100px);
+  padding: 4px 9px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  line-height: 1.35;
+}
+.param {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 0 12px;
+  min-height: 40px;
+}
+.pl {
+  font-size: 14px;
+  color: var(--mut);
+}
+.pks {
+  display: flex;
+  gap: 4px;
+}
+.pks button {
+  min-width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 1.5px solid var(--line);
+  background: var(--panel);
+  font-weight: 700;
+  font-size: 15px;
+  font-style: italic;
+}
+.pks button[aria-pressed='true'] {
+  border-color: var(--or);
+  background: var(--or);
+  color: #fff;
+}
+.pv {
+  font-weight: 700;
+  font-size: 17px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  min-width: 2.6em;
+}
+input[type='range'] {
+  width: 100%;
+  height: 36px;
+  accent-color: var(--or);
+}
+.chs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+}
+.chs button {
+  flex: none;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  font-weight: 700;
+}
+.chs button[aria-pressed='true'] {
+  border-color: var(--or);
+  color: var(--or);
+}
+.grid {
+  stroke: var(--grid);
+  stroke-width: 1;
+  fill: none;
+}
+.axis {
+  stroke: var(--axis);
+  stroke-width: 1.4;
+  fill: none;
+}
+.tk {
+  font: 13px var(--f);
+  fill: var(--mut);
+}
+.cur {
+  stroke: var(--or);
+  stroke-width: 3;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hl {
+  stroke: var(--hl);
+  stroke-width: 7;
+  fill: none;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+.arw {
+  fill: var(--hl);
+}
+.pos {
+  fill: color-mix(in srgb, var(--hl) 20%, transparent);
+}
+.neg {
+  fill: color-mix(in srgb, var(--neg) 22%, transparent);
+}
+.sgl {
+  stroke-width: 5;
+}
+.tg {
+  stroke: var(--hl);
+  stroke-width: 2.2;
+  fill: none;
+}
+.tg2 {
+  stroke: var(--hl);
+  stroke-width: 1.4;
+  fill: none;
+  opacity: 0.8;
+}
+.sec {
+  stroke: var(--neg);
+  stroke-width: 2.2;
+  fill: none;
+}
+.ds {
+  stroke: var(--hl);
+  stroke-width: 1.6;
+  stroke-dasharray: 6 5;
+  fill: none;
+}
+.cv {
+  stroke: var(--hl);
+  stroke-width: 2.2;
+  stroke-dasharray: 7 5;
+  fill: none;
+}
+.vec {
+  stroke: var(--hl);
+  stroke-width: 2;
+  fill: none;
+}
+.ring {
+  stroke: var(--axis);
+  stroke-width: 1.5;
+  fill: none;
+}
+.pj1 {
+  stroke: var(--neg);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+}
+.pj2 {
+  stroke: var(--hl);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+}
+.dot {
+  fill: var(--hl);
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+.dot2 {
+  fill: var(--bg);
+  stroke: var(--hl);
+  stroke-width: 2;
+}
+.dsec {
+  fill: var(--neg);
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+.cpt {
+  fill: var(--or);
+  stroke: var(--bg);
+  stroke-width: 1.5;
+}
+.dring {
+  fill: none;
+  stroke: var(--hl);
+  stroke-width: 3;
+}
+.mob {
+  fill: var(--or);
+  stroke: var(--bg);
+  stroke-width: 3;
+}
+.tgt {
+  fill: var(--ok);
+  stroke: var(--bg);
+  stroke-width: 3;
+}
+.tap {
+  fill: none;
+  stroke: var(--neg);
+  stroke-width: 3;
+}
+.lb {
+  font: 700 14px var(--f);
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.lbp {
+  fill: var(--hl);
+}
+.lbn {
+  fill: var(--neg);
+}
+.lbo {
+  fill: var(--ok);
+}

@@ -1,0 +1,279 @@
+/* ===== Sans contours =====
+   Les objets se détachent par leur fond (et une ombre très douce en clair),
+   les états se lisent par des fonds teintés. Les traits des tableaux restent. */
+:root {
+  --fond: #f1f4f9;
+  --surf: #ffffff;
+  --surf2: #e5e9f2;
+  --r1: 18px;
+  --r2: 12px;
+  --ombre: 0 1px 2px rgb(22 30 60/0.05), 0 6px 20px rgb(22 30 60/0.06);
+}
+:root[data-theme='dark'] {
+  --fond: #0d121c;
+  --surf: #171f30;
+  --surf2: #222b41;
+  --ombre: inset 0 1px 0 rgb(255 255 255/0.035);
+}
+.top {
+  border-bottom: 0;
+  box-shadow: none;
+}
+.prop,
+.card,
+.chl,
+.chr,
+.stage,
+.cnav,
+.strb,
+.fpop,
+details.ex,
+.stat,
+.tog,
+.thm,
+.strk,
+.step button,
+.chips button,
+.opts button,
+.g4 button,
+.two .alt,
+.two .ko,
+.pool button,
+.ans li,
+.gbt button,
+.pks button,
+.chs button,
+.act,
+textarea,
+pre.code,
+code,
+kbd,
+.fgr button,
+.sw,
+.pal,
+.fb {
+  border-color: transparent !important;
+}
+details.demo,
+details.sv {
+  border-top: 0;
+}
+details.demo {
+  margin-top: 8px;
+  padding-top: 2px;
+}
+details.sv {
+  margin-top: 18px;
+  padding-top: 0;
+}
+.stage {
+  border-bottom: 0;
+}
+/* surfaces */
+.prop,
+.chl,
+.chr,
+.card,
+.stage,
+.cnav,
+.strb,
+details.ex,
+.stat {
+  background: var(--surf);
+  box-shadow: var(--ombre);
+}
+.prop {
+  transition: background-color 0.15s;
+}
+.prop:hover,
+.chl:hover,
+.chr:hover {
+  background: color-mix(in srgb, var(--act) 6%, var(--surf));
+}
+.prop.on {
+  background: color-mix(in srgb, var(--act) 9%, var(--surf));
+  box-shadow: var(--ombre);
+}
+.chr[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--act) 13%, var(--surf));
+}
+.chr[aria-pressed='true']:hover {
+  background: color-mix(in srgb, var(--act) 17%, var(--surf));
+}
+.sw {
+  background: var(--surf2);
+}
+.chr[aria-pressed='true'] .sw,
+.sw[aria-pressed='true'] {
+  background: var(--act);
+}
+/* boutons secondaires */
+.tog,
+.step button,
+.thm,
+.strk,
+.chips button,
+.gbt button,
+.pks button,
+.chs button,
+.pool button,
+.two .alt,
+textarea,
+kbd,
+code,
+pre.code {
+  background: var(--surf2);
+}
+.chips button.fmb,
+.chips button.fnav {
+  background: var(--surf);
+  box-shadow: var(--ombre);
+}
+.fmb[aria-expanded='true'] {
+  background: color-mix(in srgb, var(--act) 12%, var(--surf)) !important;
+}
+.tog:hover,
+.step button:hover,
+.thm:hover,
+.strk:hover,
+.gbt button:hover {
+  background: color-mix(in srgb, var(--texte) 9%, var(--surf2));
+}
+.strk.ok {
+  background: color-mix(in srgb, var(--or) 16%, var(--surf));
+}
+.pks button[aria-pressed='true'],
+.gbt button[aria-pressed='true'] {
+  background: var(--or);
+  color: #fff;
+}
+.chs button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--or) 18%, var(--surf2));
+  color: var(--or);
+}
+.act {
+  background: color-mix(in srgb, var(--act) 13%, var(--surf));
+  color: var(--act);
+}
+.act.sub {
+  background: var(--surf2);
+  color: var(--sec);
+}
+/* menu des fonctions */
+.fpop {
+  box-shadow: 0 20px 50px rgb(0 0 0/0.28);
+}
+.fgr button {
+  background: var(--surf2);
+}
+.fgr button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--or) 20%, var(--surf2));
+}
+/* réponses */
+.opts button,
+.g4 button {
+  background: var(--surf2);
+}
+.opts button:not(:disabled):hover,
+.g4 button:hover {
+  background: color-mix(in srgb, var(--texte) 8%, var(--surf2));
+}
+.opts .good {
+  background: color-mix(in srgb, var(--ok) 20%, var(--surf));
+}
+.opts .bad {
+  background: color-mix(in srgb, var(--neg) 20%, var(--surf));
+}
+.ans li {
+  background: var(--surf2);
+}
+.ans li.good {
+  background: color-mix(in srgb, var(--ok) 18%, var(--surf));
+}
+.ans li.bad {
+  background: color-mix(in srgb, var(--neg) 18%, var(--surf));
+}
+.g4 [data-g='1'] {
+  background: color-mix(in srgb, var(--neg) 15%, var(--surf2));
+  color: var(--neg);
+}
+.g4 [data-g='4'] {
+  background: color-mix(in srgb, var(--ok) 13%, var(--surf2));
+}
+.g4 [data-g='3'] {
+  background: var(--act);
+  color: var(--actx);
+}
+.g4 [data-g='3'] small {
+  color: var(--actx);
+}
+.two .ko {
+  background: color-mix(in srgb, var(--neg) 16%, var(--surf));
+}
+/* série de jours */
+.strb {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--or) 17%, var(--surf)) 0%,
+    color-mix(in srgb, var(--or) 7%, var(--surf)) 100%
+  ) !important;
+}
+.strb.ok {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--or) 28%, var(--surf)) 0%,
+    color-mix(in srgb, var(--or) 12%, var(--surf)) 100%
+  ) !important;
+}
+.strb .wd i,
+.strb .pal,
+.strb .obj .pb {
+  background: color-mix(in srgb, var(--texte) 9%, transparent);
+}
+.strb .pal.on {
+  background: var(--or);
+}
+.strb .wd.on i {
+  background: color-mix(in srgb, var(--or) 32%, transparent);
+}
+.strb .wd.auj i {
+  background: color-mix(in srgb, var(--act) 30%, transparent);
+}
+.strb .wd.on.auj i {
+  background: color-mix(in srgb, var(--or) 45%, transparent);
+}
+.strb .strh > .flm {
+  color: color-mix(in srgb, var(--or) 55%, var(--sec));
+}
+.strb.ok .strh > .flm {
+  color: var(--or);
+}
+.wd.auj i {
+  box-shadow: none;
+  background: color-mix(in srgb, var(--act) 24%, var(--surf));
+}
+.wd.on.auj i {
+  background: color-mix(in srgb, var(--or) 30%, var(--surf));
+}
+.pal {
+  background: var(--surf2);
+}
+.pal.on {
+  background: var(--or);
+  color: #fff;
+}
+/* contrôles segmentés */
+.seg button[aria-pressed='true'],
+.seg.sl button[aria-pressed='true'] {
+  box-shadow: none !important;
+  background: var(--surf) !important;
+}
+:root[data-theme='dark'] .seg button[aria-pressed='true'],
+:root[data-theme='dark'] .seg.sl button[aria-pressed='true'] {
+  background: #2c3651 !important;
+}
+/* titre */
+.brand h1 {
+  font-size: 23px;
+  letter-spacing: -0.02em;
+}
