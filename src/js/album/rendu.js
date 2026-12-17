@@ -18,10 +18,11 @@ import {
   vue,
 } from './collection.js';
 import { render } from '../app.js';
-import { chCards, co, nivSeg, pickNiv } from '../cartes.js';
 import { S } from '../etat.js';
 import { OBJ, PAL, dayOk, toast } from '../serie.js';
 import { $, K, calme, esc, mixed, setHash, today } from '../util.js';
+import { dechirer, distribuer, dosH, manier, packH, retourner } from './paquet.js';
+export { packH };
 
 /* ---------- dessins ---------- */
 const CRBC = {};
@@ -103,8 +104,6 @@ export const PKN = {
   b: 'Paquet de bienvenue',
   p: 'Paquet acheté',
 };
-export const packH = (p, cls = '') =>
-  `<span class="pak k${p.k} ${cls}" aria-hidden="true"><span class="pkw">Écho</span><span class="pks2">${p.k === 'o' ? 'Doré' : p.k === 's' ? 'Bonus' : NCART + ' cartes'}</span></span>`;
 /* précision sous le nom du paquet : le palier ou la série qui l'a donné */
 const pksuite = p =>
   p.s
@@ -131,23 +130,15 @@ function renderAlbum0() {
   else
     h += `<div class="pknone">${packH({ k: 'j' }, 'off')}<span><b>Aucun paquet à ouvrir</b><small>${dayOk(today()) ? 'Revenez demain, un nouveau paquet vous attend après l’objectif du jour.' : `Atteignez l’objectif du jour (${OBJ} cartes) pour gagner un paquet.`}</small></span></div>`;
   h += `<div class="dust"><span class="dsi" aria-hidden="true">✦</span><span><b>${A.dust}</b> poussière${A.dust > 1 ? 's' : ''}</span><button class="act" data-buy${A.dust < PACKP ? ' disabled' : ''}>Acheter un paquet, ${PACKP}</button></div></div></div>`;
+  /* TEMPORAIRE : génération de paquets pour les essais, seulement avec npm run dev */
+  if (import.meta.env.DEV && !S.apercu)
+    h += `<div class="devpk"><span>Essais :</span>${['j', 's', 'o'].map(k => `<button class="act sub" data-dev="${k}">+ ${PKN[k]}</button>`).join('')}</div>`;
   for (const T of AL.TYPES) {
     const cs = CORD.filter(c => c.t === T.k),
       n = cs.filter(c => A.own[c.id]).length;
     h += `<section class="als"><h4 style="--h:${T.h}"><span class="ald"></span>${esc(T.n)}<small>${n} / ${cs.length}</small>${n === cs.length ? `<span class="ttl">Titre obtenu, ${esc(T.t)}</span>` : ''}</h4><div class="tcg">${cs.map(miniH).join('')}</div></section>`;
   }
   h += `<section class="als"><h4 style="--h:#ffc83d"><span class="ald"></span>Liens<small>${nl} / ${AL.LIENS.length}</small></h4><p class="hint">Une carte lien se débloque toute seule quand vous réunissez certaines cartes.</p><div class="tcg">${AL.LIENS.map(miniH).join('')}</div></section>`;
-  const L = co().chapitres,
-    nt = L.filter(c => A.tro[c.id]).length;
-  h +=
-    `<section class="als"><h4 style="--h:var(--or)"><span class="ald"></span>Trophées de chapitre<small>${nt} / ${L.length}</small></h4><p class="hint">Un trophée par chapitre, quand toutes ses cartes de révision sont acquises.</p>${nivSeg()}<div class="trg">` +
-    L.map(c => {
-      const cs = chCards(c.id),
-        ms = cs.filter(k => (S.srs.st[k.id] || {}).i >= 21).length,
-        ok = !!A.tro[c.id];
-      return `<div class="tro${ok ? ' on' : ''}"><span class="tri">${TROI}</span><span class="trn">${esc(c.num)}. ${esc(c.title)}</span><small>${ok ? 'Obtenu' : `${ms} / ${cs.length} acquises`}</small></div>`;
-    }).join('') +
-    `</div></section>`;
   h += `<details class="sv alr"><summary>Comment gagner des cartes ?</summary><p class="dl">Chaque jour où vous atteignez l’objectif (${OBJ} cartes révisées, ou toute la révision du jour), vous gagnez un paquet de ${NCART} cartes. Tous les ${BONUS} jours d’affilée, un paquet bonus s’y ajoute. À chaque palier de série (${PAL.slice(0, 5).join(', ')} jours…), un paquet doré contient au moins une carte épique ou légendaire.</p><p class="dl">Les paquets ne dépendent pas des bonnes réponses. Une carte notée trop vite ne compte pas pour l’objectif, prenez le temps de lire la réponse.</p><p class="dl">Tant qu’il vous manque des cartes communes, rares ou épiques, chaque paquet en contient au moins une nouvelle. Les légendaires, elles, ne viennent que de la chance ou de la fabrication. Un doublon donne de la poussière (${DUST.join(', ')} selon la rareté). Avec ${PACKP} poussières, on achète un paquet. On peut aussi fabriquer une carte précise, ${CRAFT.join(', ')} poussières selon la rareté.</p></details>`;
   if (S.apercu)
     h =
@@ -230,7 +221,10 @@ function rotate(svgEl) {
   };
   alRaf = requestAnimationFrame(f);
 }
+/* cartes parcourues avec ‹ › : celles du paquet ouvert si on examine une carte du paquet,
+   sinon toute la série de l'album */
 function liste(c) {
+  if (S.alL && S.alL.includes(c)) return S.alL;
   return isL(c) ? AL.LIENS : CORD;
 }
 function openCard(id) {
@@ -253,6 +247,8 @@ function openCard0(id) {
     document.body.appendChild(el);
   }
   el.setAttribute('aria-label', own ? c.n : 'Carte manquante');
+  /* examinée depuis un paquet : fond plus opaque pour masquer le paquet derrière */
+  el.classList.toggle('surpk', !!S.alL);
   let body;
   if (own) {
     body = `<div class="bigw"><button class="bigc fl" data-flip aria-label="Retourner la carte"><div class="fa face tc r${r}" style="--h:${hue(c)};--rc:${RCOL[r]}">${cardFace(c, 1)}</div><div class="fa dosb tc r${r}" style="--h:${hue(c)};--rc:${RCOL[r]}"><span class="tct">${isL(c) ? 'Lien' : esc(TYI[c.t].n)}</span><h3>${esc(c.n)}</h3>${c.s ? `<p class="bds">${esc(c.s)}</p>` : ''}<p class="bdd">${mixed(c.d)}</p><p class="bdb">${mixed(c.b)}</p>${c.em ? `<p class="bdm">${mixed(c.em)}</p>` : ''}</div></button></div>
@@ -288,9 +284,18 @@ function closeCard() {
     el.innerHTML = '';
   }
   stopRot();
-  document.body.classList.remove('modal');
   const id = S.alc;
   S.alc = null;
+  /* carte examinée pendant l'ouverture d'un paquet : on revient au paquet */
+  const pko = $('pko');
+  if (pko && !pko.hidden) {
+    S.alL = null;
+    const i = S.pkr ? S.pkr.res.findIndex(x => x.id === id) : -1,
+      s = pko.querySelector(`[data-sl="${i}"]`);
+    if (s) s.focus({ preventScroll: true });
+    return;
+  }
+  document.body.classList.remove('modal');
   if (S.top === 'album') {
     renderAlbum();
     const b = $('album').querySelector(`[data-cid="${id}"]`);
@@ -311,69 +316,67 @@ function openPack() {
     document.body.appendChild(el);
   }
   el.setAttribute('aria-label', PKN[p.k]);
-  el.innerHTML = `<div class="pkin"><p class="pkt">${PKN[p.k]}${pksuite(p)}</p><button class="pksel" data-tear aria-label="Ouvrir le paquet">${packH(p, 'gr')}</button><p class="pkm">Touchez le paquet pour l’ouvrir.</p><button class="tog pkx" data-cl>Plus tard</button></div>`;
+  /* les paquets suivants attendent en pile derrière celui-ci */
+  const pile = A.packs
+    .slice(1, 3)
+    .map((q, i) => `<span class="pkpl" style="--j:${i + 1}">${packH(q, 'gr')}</span>`)
+    .reverse()
+    .join('');
+  el.innerHTML = `<div class="pkin"><p class="pkt">${PKN[p.k]}${pksuite(p)}</p><div class="pkz">${pile}<button class="pksel" data-tear aria-label="Ouvrir le paquet">${packH(p, 'gr')}</button></div><p class="pkm">${calme() ? 'Touchez le paquet pour l’ouvrir.' : 'Touchez le paquet, ou déchirez-le en glissant le long du bord du haut.'}</p><button class="tog pkx" data-cl>Plus tard</button></div>`;
   el.hidden = false;
   document.body.classList.add('modal');
-  el.querySelector('[data-tear]').focus({ preventScroll: true });
+  const bt = el.querySelector('[data-tear]');
+  manier(bt, tear);
+  bt.focus({ preventScroll: true });
 }
-function tear() {
+async function tear(dir) {
   const el = $('pko'),
+    bt = el.querySelector('[data-tear]'),
     p = A.packs.shift();
   if (!p) return;
+  if (bt) bt.disabled = true;
   const { res, li } = tirer(p.k);
-  S.pkr = { res, li, k: p.k, vu: 0 };
+  const X = (S.pkr = { res, li, k: p.k, vu: 0 });
   const go = () => {
     el.innerHTML = `<div class="pkin"><p class="pkt">${PKN[p.k]}</p><div class="pkc">${res
       .map((x, i) => {
         const c = ALI[x.id];
-        return `<button class="slot fl" data-sl="${i}" style="--i:${i}" aria-label="Carte ${i + 1}, touchez pour la retourner"><div class="fa dos"><span>É</span></div><div class="fa face tc r${c.r}" style="--h:${hue(c)};--rc:${RCOL[c.r]}">${cardFace(c)}</div></button>`;
+        return `<div class="slw${c.r >= 2 ? ' pre' + c.r : ''}" style="--rc:${RCOL[c.r]}"><button class="slot fl" data-sl="${i}" aria-label="Carte ${i + 1}, touchez pour la retourner">${dosH()}<div class="fa face tc r${c.r}" style="--h:${hue(c)};--rc:${RCOL[c.r]}">${cardFace(c)}</div></button></div>`;
       })
       .join(
         '',
-      )}</div><p class="pkm" id="pkm">Touchez les cartes pour les retourner.</p><div class="acts cen" id="pka"><button class="big" data-all>Tout retourner</button></div></div>`;
+      )}</div><p class="pkm" id="pkm">Touchez les cartes pour les retourner, puis pour les examiner.</p><div class="acts cen" id="pka"><button class="big" data-all>Tout retourner</button></div></div>`;
     fitTex(el);
     const b = el.querySelector('[data-sl]');
     if (b) b.focus({ preventScroll: true });
   };
-  const pk = el.querySelector('.pak');
-  if (pk && !calme())
-    pk.animate(
-      [
-        { transform: 'scale(1) rotate(0)' },
-        { transform: 'scale(1.04) rotate(-3deg)', offset: 0.3 },
-        { transform: 'scale(1.04) rotate(3deg)', offset: 0.6 },
-        { transform: 'scale(1.25)', opacity: 0 },
-      ],
-      { duration: 520, easing: 'ease-in' },
-    ).onfinish = go;
-  else go();
+  const pk = el.querySelector('.pksel .pak'),
+    best = Math.max(...res.map(x => ALI[x.id].r));
+  await dechirer(pk, { dir, vite: !!dir, hc: best >= 2 ? RCOL[best] : null });
+  /* fermé pendant l'animation : les cartes sont déjà dans l'album */
+  if (el.hidden || S.pkr !== X) return;
+  const pr = pk && pk.getBoundingClientRect();
+  go();
+  distribuer(el, pk, pr);
 }
 function flipSlot(i) {
   const X = S.pkr;
   if (!X) return;
   const el = $('pko'),
     b = el.querySelector(`[data-sl="${i}"]`);
-  if (!b || b.classList.contains('on')) return;
-  b.classList.add('on');
+  if (!b || b.dataset.go) return;
   const x = X.res[i],
     c = ALI[x.id];
   b.setAttribute(
     'aria-label',
-    `${c.n}, ${AL.RAR[c.r].n.toLowerCase()}${x.neuf ? ', nouvelle' : `, doublon, ${x.d} poussières`}`,
+    `${c.n}, ${AL.RAR[c.r].n.toLowerCase()}${x.neuf ? ', nouvelle' : `, doublon, ${x.d} poussières`}, touchez pour l’examiner`,
   );
-  b.insertAdjacentHTML(
-    'beforeend',
-    `<span class="slt ${x.neuf ? 'nw' : ''}">${x.neuf ? 'Nouvelle' : `+${x.d} ✦`}</span>`,
+  retourner(el, b, c.r, RCOL[c.r], () =>
+    b.insertAdjacentHTML(
+      'beforeend',
+      `<span class="slt ${x.neuf ? 'nw' : ''}">${x.neuf ? 'Nouvelle' : `+${x.d} ✦`}</span>`,
+    ),
   );
-  if (c.r >= 2 && !calme())
-    b.animate(
-      [
-        { boxShadow: `0 0 0 0 ${RCOL[c.r]}` },
-        { boxShadow: `0 0 46px 10px ${RCOL[c.r]}`, offset: 0.4 },
-        { boxShadow: '0 0 0 0 transparent' },
-      ],
-      { duration: 1300, delay: 250 },
-    );
   X.vu++;
   if (X.vu === X.res.length) finPack();
 }
@@ -412,8 +415,13 @@ document.addEventListener('click', e => {
       return;
     }
     if (b.hasAttribute('data-tear')) tear();
-    else if (b.dataset.sl) flipSlot(+b.dataset.sl);
-    else if (b.hasAttribute('data-all'))
+    else if (b.dataset.sl) {
+      /* carte déjà retournée : on l'examine en grand */
+      if (b.classList.contains('on') && S.pkr) {
+        S.alL = [...new Set(S.pkr.res.map(x => x.id))].map(id => ALI[id]);
+        openCard(S.pkr.res[+b.dataset.sl].id);
+      } else flipSlot(+b.dataset.sl);
+    } else if (b.hasAttribute('data-all'))
       S.pkr && S.pkr.res.forEach((_, i) => setTimeout(() => flipSlot(i), i * 260));
     else if (b.hasAttribute('data-next')) {
       openPack();
@@ -465,10 +473,6 @@ document.addEventListener('click', e => {
 $('album').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
-  if (b.dataset.nv) {
-    pickNiv(b);
-    return;
-  }
   if (b.hasAttribute('data-open')) openPack();
   else if (b.hasAttribute('data-ap')) {
     S.apercu = 1;
@@ -481,11 +485,16 @@ $('album').addEventListener('click', e => {
   } else if (b.hasAttribute('data-buy')) {
     if (A.dust >= PACKP) {
       A.dust -= PACKP;
+      /* le paquet acheté rejoint les paquets à ouvrir, sans s'ouvrir tout de suite */
       A.packs.unshift({ k: 'p' });
       saveAl();
       renderAlbum();
-      openPack();
     }
+  } else if (import.meta.env.DEV && b.dataset.dev) {
+    /* TEMPORAIRE : paquet généré pour les essais, à ouvrir ensuite */
+    A.packs.unshift({ k: b.dataset.dev });
+    saveAl();
+    renderAlbum();
   } else if (b.dataset.cid) openCard(b.dataset.cid);
 });
 document.addEventListener(
@@ -493,7 +502,8 @@ document.addEventListener(
   e => {
     const m = $('albm'),
       p = $('pko');
-    if (p && !p.hidden) {
+    /* la grande carte passe avant le paquet : elle s'affiche par-dessus */
+    if (p && !p.hidden && !(m && !m.hidden)) {
       if (e.key === 'Escape') {
         e.preventDefault();
         closePack();

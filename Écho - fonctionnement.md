@@ -106,7 +106,7 @@ Pour chaque fonction :
 ## 5. Album de cartes à collectionner
 
 ### Contenu
-**159 cartes en 12 séries** :
+**173 cartes en 12 séries** :
 
 | Séries |
 |---|
@@ -165,11 +165,8 @@ Six cartes spéciales se débloquent toutes seules quand on réunit certaines ca
 | La tombe d'Archimède | Archimède, Sphère, Cylindre, Pi |
 | Naissance de l'informatique | Pascaline, Ada Lovelace, Alan Turing, Machine de Turing |
 
-### Trophées de chapitre
-Un trophée par chapitre, obtenu quand **toutes les cartes de révision du chapitre sont acquises**.
-
 ### Aperçu
-Le bouton **« Aperçu de toutes les cartes »**, en bas de l'album, affiche les 159 cartes et les liens sans modifier la collection.
+Le bouton **« Aperçu de toutes les cartes »**, en bas de l'album, affiche les 173 cartes et les liens sans modifier la collection.
 
 ---
 
@@ -180,7 +177,7 @@ Tout est stocké dans le navigateur, dans le `localStorage`. Le nom de chaque cl
 | Clé | Contenu |
 |---|---|
 | `allure.srs1` | État de chaque carte de révision, réglages du jour, jours validés, record de série |
-| `allure.album` | Collection, poussière, paquets en attente, liens, trophées |
+| `allure.album` | Collection, poussière, paquets en attente, liens |
 | `allure.v2` | Niveau choisi dans l'onglet Fonctions |
 | `allure.theme` | Thème clair ou sombre |
 
@@ -221,7 +218,7 @@ src/
 | `fonctions/fiche.js` | L'onglet Fonctions : menu, curseurs, propriétés |
 | `fonctions/graphique.js` | Le graphique : tracé, illustrations, animations, gestes |
 | `fonctions/tableau.js` | Les tableaux de signes et de variations |
-| `album/collection.js` | L'album : collection, paquets, poussière, liens, trophées |
+| `album/collection.js` | L'album : collection, paquets, poussière, liens |
 | `album/rendu.js` | L'album : affichage, grande carte, ouverture des paquets |
 
 **Les styles, `src/styles/`**

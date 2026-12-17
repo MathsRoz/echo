@@ -128,78 +128,300 @@
   opacity: 0.45;
   cursor: default;
 }
-/* paquet */
+/* paquet : enveloppe sertie (bords crantés en haut et en bas), gravure mathématique propre à chaque sorte */
 .pak {
+  --a: #7180ff;
+  --b: #26309b;
+  --m: rgb(222 228 255 / 0.3);
+  --t: #fff;
+  --z: 2px;
   position: relative;
   flex: none;
+  display: block;
+  width: 44px;
+  height: 60px;
+  color: var(--t);
+  filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.3));
+}
+.pkp {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.pkp.haut {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 13.9%,
+    92.86% 17.1%,
+    85.71% 13%,
+    78.57% 17.1%,
+    71.43% 13.9%,
+    64.29% 16.2%,
+    57.14% 13.9%,
+    50% 17.1%,
+    42.86% 13%,
+    35.71% 17.1%,
+    28.57% 13.9%,
+    21.43% 16.2%,
+    14.29% 13.9%,
+    7.14% 17.1%,
+    0% 13%
+  );
+}
+.pkp.bas {
+  clip-path: polygon(
+    0% 13%,
+    7.14% 17.1%,
+    14.29% 13.9%,
+    21.43% 16.2%,
+    28.57% 13.9%,
+    35.71% 17.1%,
+    42.86% 13%,
+    50% 17.1%,
+    57.14% 13.9%,
+    64.29% 16.2%,
+    71.43% 13.9%,
+    78.57% 17.1%,
+    85.71% 13%,
+    92.86% 17.1%,
+    100% 13.9%,
+    100% 100%,
+    0 100%
+  );
+}
+.pkb {
+  position: absolute;
+  inset: 0;
   display: grid;
   place-items: center;
   align-content: center;
   gap: 2px;
-  width: 44px;
-  height: 60px;
-  border-radius: 7px;
-  color: #fff;
   overflow: hidden;
-  background: linear-gradient(150deg, #5b6dff, #2a37a8);
-  box-shadow: 0 4px 12px rgb(0 0 0/0.25);
+  clip-path: polygon(
+    0% 0,
+    3.13% var(--z),
+    6.25% 0,
+    9.38% var(--z),
+    12.5% 0,
+    15.63% var(--z),
+    18.75% 0,
+    21.88% var(--z),
+    25% 0,
+    28.13% var(--z),
+    31.25% 0,
+    34.38% var(--z),
+    37.5% 0,
+    40.63% var(--z),
+    43.75% 0,
+    46.88% var(--z),
+    50% 0,
+    53.13% var(--z),
+    56.25% 0,
+    59.38% var(--z),
+    62.5% 0,
+    65.63% var(--z),
+    68.75% 0,
+    71.88% var(--z),
+    75% 0,
+    78.13% var(--z),
+    81.25% 0,
+    84.38% var(--z),
+    87.5% 0,
+    90.63% var(--z),
+    93.75% 0,
+    96.88% var(--z),
+    100% 0,
+    100% 100%,
+    96.88% calc(100% - var(--z)),
+    93.75% 100%,
+    90.63% calc(100% - var(--z)),
+    87.5% 100%,
+    84.38% calc(100% - var(--z)),
+    81.25% 100%,
+    78.13% calc(100% - var(--z)),
+    75% 100%,
+    71.88% calc(100% - var(--z)),
+    68.75% 100%,
+    65.63% calc(100% - var(--z)),
+    62.5% 100%,
+    59.38% calc(100% - var(--z)),
+    56.25% 100%,
+    53.13% calc(100% - var(--z)),
+    50% 100%,
+    46.88% calc(100% - var(--z)),
+    43.75% 100%,
+    40.63% calc(100% - var(--z)),
+    37.5% 100%,
+    34.38% calc(100% - var(--z)),
+    31.25% 100%,
+    28.13% calc(100% - var(--z)),
+    25% 100%,
+    21.88% calc(100% - var(--z)),
+    18.75% 100%,
+    15.63% calc(100% - var(--z)),
+    12.5% 100%,
+    9.38% calc(100% - var(--z)),
+    6.25% 100%,
+    3.13% calc(100% - var(--z)),
+    0% 100%
+  );
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.2) 0 1px, rgb(0 0 0 / 0.14) 1px 3px) top /
+      100% 7% no-repeat,
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.2) 0 1px, rgb(0 0 0 / 0.14) 1px 3px)
+      bottom / 100% 7% no-repeat,
+    radial-gradient(120% 70% at 22% 14%, rgb(255 255 255 / 0.3), transparent 60%),
+    radial-gradient(90% 60% at 85% 100%, rgb(0 0 0 / 0.25), transparent 70%),
+    linear-gradient(165deg, var(--a), var(--b));
 }
-.pak::before {
+/* reflet qui passe */
+.pkb::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(115deg, transparent 30%, rgb(255 255 255/0.35) 45%, transparent 60%);
+  z-index: 2;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgb(255 255 255 / 0.32) 45%,
+    transparent 60%
+  );
   background-size: 250% 100%;
   animation: shine 3.2s ease-in-out infinite;
 }
-.pak::after {
+/* ligne prédécoupée */
+.pkb::after {
   content: '';
   position: absolute;
   left: 0;
   right: 0;
-  top: 9%;
-  height: 2px;
-  background: repeating-linear-gradient(90deg, rgb(255 255 255/0.55) 0 3px, transparent 3px 6px);
+  top: 15%;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.6) 0 3px, transparent 3px 6px);
+}
+.pkmo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--m);
+}
+.pkw,
+.pks2 {
+  position: relative;
+  z-index: 1;
+}
+.pkw {
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+}
+.pks2 {
+  font-size: 8px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+.pak.ks {
+  --a: #ffa45c;
+  --b: #b3360a;
+  --m: rgb(255 236 214 / 0.36);
 }
 .pak.ko {
-  background: linear-gradient(150deg, #ffd76a, #d48a12);
+  --a: #ffe596;
+  --b: #c47d0c;
+  --m: rgb(110 58 0 / 0.38);
+  --t: #4a2800;
+}
+.pak.ko .pkw {
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.45);
+}
+.pak.ko .pkb::before {
+  background: linear-gradient(
+    115deg,
+    transparent 28%,
+    rgb(255 255 255 / 0.6) 42%,
+    rgb(255 230 160 / 0.2) 50%,
+    transparent 62%
+  );
+  background-size: 250% 100%;
 }
 .pak.kb {
-  background: linear-gradient(150deg, #b07bff, #5a2fbf);
+  --a: #b98aff;
+  --b: #4f22b0;
+  --m: rgb(240 228 255 / 0.32);
 }
 .pak.kp {
-  background: linear-gradient(150deg, #3cc4b4, #16766d);
-}
-/* paquet bonus de série, aux couleurs de la flamme */
-.pak.ks {
-  background: linear-gradient(150deg, #ff9a4d, #c2410c);
+  --a: #4cd6c4;
+  --b: #0f5f57;
+  --m: rgb(220 255 250 / 0.4);
 }
 .pak.off {
   filter: grayscale(1);
   opacity: 0.45;
 }
-.pak.off::before {
+.pak.off .pkb::before {
   display: none;
 }
-.pkw {
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: 0.02em;
-}
-.pks2 {
-  font-size: 8px;
-  opacity: 0.85;
-}
 .pak.gr {
-  width: 150px;
-  height: 208px;
-  border-radius: 16px;
+  --z: 5px;
+  width: 160px;
+  height: 224px;
+  filter: drop-shadow(0 14px 22px rgb(0 0 0 / 0.45));
 }
 .pak.gr .pkw {
-  font-size: 34px;
+  font-size: 42px;
+  line-height: 1;
 }
 .pak.gr .pks2 {
-  font-size: 14px;
+  margin-top: 8px;
+  padding: 2px 11px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 13px;
+  background: rgb(0 0 0 / 0.12);
+}
+.pak.ko.gr .pks2 {
+  background: rgb(255 255 255 / 0.25);
+}
+/* ouverture : halo derrière le paquet, lumière qui sort de la déchirure */
+.pkhalo {
+  position: absolute;
+  inset: -35%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    var(--hc, color-mix(in srgb, var(--a) 70%, #fff)),
+    transparent
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+.pkray {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 85%;
+  height: 90%;
+  z-index: 3;
+  transform-origin: 50% 100%;
+  clip-path: polygon(28% 100%, 72% 100%, 100% 0, 0 0);
+  background: linear-gradient(
+    to top,
+    rgb(255 251 235 / 0.9),
+    color-mix(in srgb, var(--hc, var(--a)) 45%, transparent) 45%,
+    transparent
+  );
+  filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+}
+.pak.fantome {
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
 }
 @keyframes shine {
   0%,
@@ -495,57 +717,6 @@ button.tc {
   font-style: normal;
   color: var(--sec);
 }
-/* trophées */
-.trg {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 8px;
-  margin-top: 10px;
-}
-.tro {
-  display: grid;
-  grid-template-columns: 34px minmax(0, 1fr);
-  grid-template-rows: auto auto;
-  column-gap: 10px;
-  align-items: center;
-  padding: 8px 12px;
-  border-radius: var(--r2);
-  background: var(--surf);
-}
-.tro .tri {
-  grid-row: span 2;
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--surf2);
-  color: color-mix(in srgb, var(--texte) 30%, transparent);
-}
-.tro .tri svg {
-  width: 20px;
-  height: 20px;
-}
-.tro.on .tri {
-  background: linear-gradient(150deg, #ffd76a, #d48a12);
-  color: #fff;
-}
-.tro .trn {
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.25;
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-}
-.tro small {
-  color: var(--sec);
-  font-size: 12px;
-}
-.tro.on small {
-  color: #e0a020;
-}
 .alr {
   margin-top: 26px;
 }
@@ -616,6 +787,30 @@ body.modal {
 }
 .fl.on {
   transform: rotateY(180deg);
+}
+/* Firefox casse la 3D d'une carte qui se retourne quand un descendant utilise mix-blend-mode :
+   le verso disparaît et le recto s'affiche en miroir. Sur ces cartes, le reflet holographique
+   passe en fusion normale, plus discret. */
+.fl .tc.r2::after,
+.fl .tc.r3::after {
+  mix-blend-mode: normal;
+  opacity: 0.14;
+}
+.fl .tc.r2::after {
+  opacity: 0.08;
+}
+/* par sécurité, la face cachée est aussi masquée à mi-rotation */
+.fl > .fa {
+  transition: visibility 0s linear 0.14s;
+}
+.slot > .fa {
+  transition-delay: 0.12s;
+}
+.bigc.on > .face,
+.bigc:not(.on) > .dosb,
+.slot.on > .dos,
+.slot:not(.on) > .face {
+  visibility: hidden;
 }
 .fa {
   position: absolute;
@@ -722,11 +917,77 @@ body.modal {
   font-size: 15px;
   min-height: 1.5em;
 }
+.pkz {
+  position: relative;
+  display: grid;
+  place-items: center;
+  animation: arrive 0.45s cubic-bezier(0.2, 0.8, 0.3, 1.15) backwards;
+}
+@keyframes arrive {
+  from {
+    transform: translateY(40px) scale(0.9);
+    opacity: 0;
+  }
+}
+/* les paquets suivants, en pile derrière */
+.pkpl {
+  position: absolute;
+  transform: translate(calc(var(--j) * 14px), calc(var(--j) * -6px)) rotate(calc(var(--j) * 6deg))
+    scale(0.94);
+  filter: brightness(0.5);
+  pointer-events: none;
+}
+.pkpl .pkb::before {
+  display: none;
+}
 .pksel {
+  position: relative;
   border: 0;
   background: none;
   padding: 10px;
   border-radius: 20px;
+  touch-action: none;
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.4s cubic-bezier(0.3, 0.7, 0.3, 1.2);
+}
+.pksel.tenu {
+  transition-duration: 0.1s;
+}
+/* reflet qui suit le doigt */
+.pkgl {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(
+    circle at var(--mx, 30%) var(--my, 20%),
+    rgb(255 255 255 / 0.38),
+    transparent 45%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.pksel.tenu .pkgl {
+  opacity: 1;
+}
+/* déchirure qui avance sous le doigt */
+.pkcut {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(15% - 1px);
+  height: 3px;
+  z-index: 4;
+  border-radius: 2px;
+  background: #fffbea;
+  box-shadow: 0 0 10px 2px rgb(255 248 220 / 0.9);
+  transform: scaleX(var(--tp, 0));
+  transform-origin: var(--to, left);
+  transition: transform 0.3s ease-out;
+  pointer-events: none;
+}
+.pksel.tenu .pkcut {
+  transition-duration: 0.05s;
 }
 .pksel .pak {
   animation: respire 2.4s ease-in-out infinite;
@@ -736,34 +997,43 @@ body.modal {
     transform: translateY(-6px) rotate(-1.5deg);
   }
 }
+.pksel:disabled {
+  cursor: default;
+}
+.pkin {
+  position: relative;
+  z-index: 1;
+}
 .pkx {
   color: #b9c0d0;
 }
 /* cartes du paquet en 2 × 2 ; l'espace entre les lignes laisse la place à l'étiquette « Nouvelle » */
 .pkc {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, auto);
   gap: 24px 14px;
   justify-content: center;
-  perspective: 1200px;
   width: 100%;
+}
+.slw {
+  position: relative;
+  z-index: 1;
+  perspective: 1000px;
+}
+/* la légendaire passe sous ses voisines pour que ses rayons restent derrière elles */
+.slw.leg {
+  z-index: 0;
 }
 .slot {
   position: relative;
-  width: min(170px, 40vw, calc((100vh - 270px) / 2 * 5 / 7));
+  display: block;
+  width: min(170px, 40vw, calc((100vh - 310px) / 2 * 5 / 7));
   aspect-ratio: 5/7;
   border: 0;
   padding: 0;
   background: none;
   border-radius: 14px;
-  animation: donne 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
-  animation-delay: calc(var(--i) * 0.12s);
-}
-@keyframes donne {
-  from {
-    transform: translateY(60px) scale(0.8);
-    opacity: 0;
-  }
 }
 .slot .fa {
   border-radius: 14px !important;
@@ -774,20 +1044,114 @@ body.modal {
 .slot.on {
   transform: rotateY(180deg);
 }
+/* dos des cartes : spirographe pervenche sur bleu nuit */
 .dos {
-  display: grid;
-  place-items: center;
+  display: block;
+  overflow: hidden;
+  color: #c9d3ea;
   background:
-    radial-gradient(circle at 50% 50%, rgb(255 255 255/0.14) 0 18%, transparent 19%),
-    repeating-radial-gradient(circle at 50% 50%, rgb(255 255 255/0.07) 0 4px, transparent 4px 10px),
-    linear-gradient(150deg, #3b4bd6, #1c2470);
-  color: #fff;
-  font-weight: 700;
-  font-size: clamp(22px, 8vw, 40px);
-  box-shadow: 0 8px 24px rgb(0 0 0/0.35);
+    radial-gradient(circle at 50% 46%, rgb(200 215 240 / 0.18), transparent 60%),
+    linear-gradient(160deg, #1f2c4d, #0b1122);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+  transition: color 0.2s;
+}
+.dosg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .slot:not(.on):hover .dos {
-  filter: brightness(1.15);
+  color: #eef2fb;
+}
+/* une épique ou une légendaire se devine avant d'être retournée.
+   La lueur est posée sur le conteneur, hors de la carte en 3D : une animation ou un filtre
+   sur une face fait perdre le recto à Safari. */
+.slw.pre2::before,
+.slw.pre3::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  aspect-ratio: 5/7;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1.5px var(--rc),
+    0 0 24px 3px color-mix(in srgb, var(--rc) 55%, transparent);
+  animation: pressent 1.6s ease-in-out infinite alternate;
+  transition: box-shadow 0.4s;
+  pointer-events: none;
+}
+.slw.pre3::before {
+  animation-duration: 1.1s;
+}
+@keyframes pressent {
+  from {
+    opacity: 0.25;
+  }
+}
+.slw.att::before {
+  animation: none;
+  box-shadow:
+    0 0 0 2px var(--rc),
+    0 0 46px 10px color-mix(in srgb, var(--rc) 75%, transparent);
+}
+.slw.vu::before {
+  display: none;
+}
+/* effets de révélation */
+.fxr {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  aspect-ratio: 5/7;
+  border: 2px solid var(--rc);
+  border-radius: 16px;
+  box-shadow:
+    0 0 18px var(--rc),
+    inset 0 0 12px var(--rc);
+  pointer-events: none;
+}
+.fxs {
+  position: absolute;
+  left: -38%;
+  right: -38%;
+  top: -22%;
+  aspect-ratio: 1;
+  z-index: -1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    color-mix(in srgb, var(--rc) 75%, transparent) 0 5deg,
+    transparent 5deg 18deg
+  );
+  -webkit-mask: radial-gradient(closest-side, #000 25%, transparent);
+  mask: radial-gradient(closest-side, #000 25%, transparent);
+  animation: rayons 16s linear infinite;
+  pointer-events: none;
+}
+@keyframes rayons {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.fxp {
+  position: absolute;
+  z-index: 3;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  pointer-events: none;
+}
+.fxf {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(
+    circle,
+    rgb(255 238 180 / 0.85),
+    rgb(255 196 70 / 0.25) 45%,
+    transparent 75%
+  );
+  pointer-events: none;
 }
 .slt {
   position: absolute;
@@ -813,6 +1177,11 @@ body.modal {
 }
 .pkin .acts {
   margin-top: 8px;
+}
+/* place réservée aux deux boutons de fin : la grille ne saute pas quand ils apparaissent */
+#pka {
+  min-height: 96px;
+  align-content: flex-start;
 }
 .pko .act.sub {
   background: rgb(255 255 255/0.1);
@@ -1005,4 +1374,24 @@ body.modal .tcg .tc::after {
   width: 20%;
   max-width: 44px;
   margin-bottom: 4px;
+}
+/* la grande carte s'affiche par-dessus l'ouverture d'un paquet */
+.albm {
+  z-index: 65;
+}
+.albm.surpk {
+  background: rgb(6 9 16);
+}
+/* TEMPORAIRE : boutons de génération de paquets (npm run dev seulement) */
+.devpk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 8px 12px;
+  border: 1px dashed var(--or) !important;
+  border-radius: var(--r2);
+  font-size: 13px;
+  color: var(--sec);
 }

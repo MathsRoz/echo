@@ -1,6 +1,5 @@
-/* Album : collection, paquets, poussière, cartes liens et trophées (données et règles). */
+/* Album : collection, paquets, poussière et cartes liens (données et règles). */
 import { ALBUM } from '../../donnees/index.js';
-import { chCards, chName } from '../cartes.js';
 import { S } from '../etat.js';
 import { PAL, toast } from '../serie.js';
 
@@ -31,7 +30,6 @@ export const A = {
   pal: {},
   liens: {},
   nv: {},
-  tro: {},
   wel: 0,
 };
 try {
@@ -129,15 +127,6 @@ export function gagnerPaquet(t, s) {
   for (const d in A.got) if (+d < t - 60) delete A.got[d];
   saveAl();
   return ks;
-}
-export function trophee(ch) {
-  if (!ch || A.tro[ch]) return;
-  const cs = chCards(ch);
-  if (cs.length && cs.every(c => (S.srs.st[c.id] || {}).i >= 21)) {
-    A.tro[ch] = 1;
-    saveAl();
-    toast(`Trophée obtenu, ${chName(ch)}.`, 'tro');
-  }
 }
 /* aperçu, toutes les cartes affichées sans toucher à la collection */
 const ALLO = Object.fromEntries(AL.C.map(c => [c.id, 1])),

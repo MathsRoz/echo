@@ -1,5 +1,5 @@
 /* Onglet Aujourd’hui : séance de révision, notation, anti-triche, sauvegarde du code. */
-import { A, saveAl, trophee } from './album/collection.js';
+import { A, saveAl } from './album/collection.js';
 import { PKN, packH } from './album/rendu.js';
 import { render } from './app.js';
 import {
@@ -121,7 +121,6 @@ function grade(g) {
   }
   logDay(false);
   saveSrs();
-  trophee(c.ch);
   if (g === 1) {
     X.miss.add(c.id);
     X.q.splice(Math.min(3, X.q.length), 0, c);
@@ -296,7 +295,7 @@ $('today').addEventListener('click', e => {
         for (const k in A) delete A[k];
         Object.assign(
           A,
-          { own: {}, dust: 0, packs: [], got: {}, pal: {}, liens: {}, nv: {}, tro: {}, wel: 1 },
+          { own: {}, dust: 0, packs: [], got: {}, pal: {}, liens: {}, nv: {}, wel: 1 },
           o.alb,
         );
         saveAl();

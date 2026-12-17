@@ -9,7 +9,7 @@ Elle marche sur téléphone et sur ordinateur, sans compte ni serveur : la progr
 - **Aujourd'hui** : la révision du jour en répétition espacée, inspirée de SM-2 (Anki), avec une série de jours consécutifs.
 - **Chapitres** : toutes les cartes de révision, rangées par niveau et par chapitre du cours.
 - **Fonctions** : les fonctions usuelles, avec chaque propriété illustrée sur la courbe.
-- **Album** : 159 cartes à collectionner, gagnées par la régularité et jamais par les bonnes réponses.
+- **Album** : 173 cartes à collectionner, gagnées par la régularité et jamais par les bonnes réponses.
 
 ## Démarrer
 
