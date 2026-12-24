@@ -59,7 +59,7 @@ const hue = c => (isL(c) ? '#ffc83d' : TYI[c.t].h);
 function cardFace(c, big) {
   const own = isL(c) ? A.liens[c.id] : A.own[c.id],
     r = isL(c) ? 3 : c.r;
-  return `<span class="tct">${isL(c) ? 'Lien' : esc(TYI[c.t].n)}</span><span class="tcf">${figH(c.f, big)}</span><span class="tcn">${esc(c.n)}</span><span class="tcb">${isL(c) ? '<span>Lien</span>' : `<span>N° ${c.no}</span>`}${gems(r)}</span>`;
+  return `<span class="tct">${isL(c) ? 'Lien' : esc(TYI[c.t].n)}</span><span class="tcf">${figH(c.f, big)}</span><span class="tcn${c.n.length > 30 ? ' lg' : ''}">${esc(c.n)}</span><span class="tcb">${isL(c) ? '<span>Lien</span>' : `<span>N° ${c.no}</span>`}${gems(r)}</span>`;
 }
 function miniH(c) {
   const own = isL(c) ? !!A.liens[c.id] : !!A.own[c.id],
@@ -90,7 +90,8 @@ function fitTex0(root) {
     const cs = getComputedStyle(el),
       av = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     for (let n = 0; n < 4; n++) {
-      const s = k.getBoundingClientRect().width;
+      /* largeur de mise en page : getBoundingClientRect suivrait les animations (cartes rapetissées) */
+      const s = k.offsetWidth;
       if (!(av > 0 && s > av + 0.5)) break;
       el.style.fontSize =
         (((parseFloat(getComputedStyle(el).fontSize) * av) / s) * 0.97).toFixed(2) + 'px';

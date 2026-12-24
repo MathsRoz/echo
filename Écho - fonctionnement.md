@@ -2,13 +2,12 @@
 
 Écho est une application web de révision des mathématiques pour le lycée (Seconde, Première, Terminale). Elle marche sur téléphone et sur ordinateur, sans compte ni serveur. Toute la progression est enregistrée dans le navigateur de l'élève.
 
-Elle a quatre onglets.
+Elle a trois onglets.
 
 | Onglet | Rôle |
 |---|---|
 | **Aujourd'hui** | La révision du jour, en répétition espacée, et la série de jours consécutifs |
 | **Chapitres** | Toutes les cartes de révision, rangées par niveau et par chapitre du cours |
-| **Fonctions** | Les propriétés des fonctions usuelles, illustrées sur la courbe |
 | **Album** | Les cartes à collectionner, gagnées en révisant |
 
 ---
@@ -48,7 +47,7 @@ L'algorithme est inspiré de SM-2, celui d'Anki.
 
 ### Réglages
 - **Niveau** : Seconde, Première ou Terminale.
-- **Chapitres à réviser** : l'élève coche ceux qu'il veut. Par défaut, ce sont les 6 premiers chapitres du niveau.
+- **Chapitres à réviser** : ceux que l'élève pose sur sa table, dans l'onglet Chapitres. Rien n'est choisi d'avance pour un nouvel élève. Un élève qui révisait déjà garde ses chapitres.
 - **Nouvelles cartes par jour** : 10 par défaut, entre 5 et 50.
 
 ### Raccourcis clavier (ordinateur)
@@ -71,39 +70,27 @@ Un jour est **validé** quand l'élève a révisé **10 cartes**, ou terminé to
 
 - Le compteur de série (la flamme dans l'en-tête) compte les jours validés d'affilée.
 - Le record est conservé.
-- La semaine en cours s'affiche jour par jour.
+- Les sept derniers jours s'affichent sous forme d'**ondes**, une par jour validé, d'autant plus haute que la série est longue. L'onde d'aujourd'hui est en pointillés tant que la journée n'est pas validée.
+- L'accueil montre en grand le **paquet du jour**. Il est gris au départ et se colore à chaque carte révisée. Pendant la séance, la carte notée glisse dans ce paquet.
+- À la fin de la séance qui valide la journée, une grande onde s'affiche et on peut ouvrir le paquet tout de suite.
 - Les **paliers** sont à 3, 7, 14, 30, 50, 100, 200 et 365 jours.
 
 ---
 
 ## 3. Chapitres
 
-Les cartes sont rangées dans l'ordre des chapitres du cours. On peut :
-- ouvrir un chapitre et consulter toutes ses cartes avec leur réponse ;
-- lancer une révision de tout le chapitre (« Réviser les N cartes ») ;
-- voir la progression : cartes vues et cartes acquises.
+Chaque chapitre est un **jeu de cartes** illustré. Les jeux sont rangés par domaine (analyse, géométrie, probabilités…), sans numéro et par ordre alphabétique, car l'ordre des chapitres change d'un professeur à l'autre.
+
+- Le **signet** d'un jeu le pose sur la table, ou le retire.
+- **Sur ma table** réunit les chapitres vus en classe en ce moment. La révision du jour y pioche ses cartes.
+- Toucher un jeu ouvre le chapitre : ses cartes avec leur réponse, et le bouton « Réviser les N cartes ».
+- Un filet en bas du jeu montre les cartes vues et les cartes acquises.
 
 Sur ordinateur, la liste des chapitres du niveau reste affichée à côté de la carte ouverte.
 
 ---
 
-## 4. Fonctions
-
-Fiches des fonctions usuelles et des suites :
-- affine, carré, inverse, racine, cube ;
-- second degré, sous ses trois formes, développée, canonique et factorisée ;
-- exponentielle, logarithme, cosinus, sinus, puissances…
-
-Pour chaque fonction :
-- On choisit la fonction avec le **menu** (ou les flèches ‹ ›), et le niveau avec 2de / 1re / Tle.
-- **Chaque propriété est illustrée sur la courbe** quand on la touche : limites, variations, tableau de variations, tangente, symétries…
-- Les **curseurs** modifient les paramètres. Pour le second degré, ils s'adaptent à la forme choisie : $a, b, c$ ; $a, \alpha, \beta$ ; ou $a, x_1, x_2$.
-- Le bouton **●** affiche un point mobile sur la courbe, **⟲** recentre la vue. On peut déplacer et zoomer le graphique.
-- Certaines fiches proposent des exercices en bas de page.
-
----
-
-## 5. Album de cartes à collectionner
+## 4. Album de cartes à collectionner
 
 ### Contenu
 **173 cartes en 12 séries** :
@@ -133,7 +120,7 @@ Les paquets dépendent de la **régularité**, jamais des bonnes réponses.
 | Tous les 5 jours d'affilée (5, 10, 15… jours) | 1 paquet bonus de série en plus, tiré comme un paquet normal |
 | Palier de série atteint (3, 7, 14… jours) | 1 paquet doré en plus (une seule fois par palier) |
 
-Un même jour peut donc rapporter jusqu'à trois paquets, par exemple le 30e jour d'affilée : paquet du jour, paquet bonus et paquet doré. L'encadré de la série indique quand tombe le prochain paquet bonus.
+Un même jour peut donc rapporter jusqu'à trois paquets, par exemple le 30e jour d'affilée : paquet du jour, paquet bonus et paquet doré. Sous les ondes de la série, une phrase indique quand tombent les prochains paquets bonus et doré.
 
 ### Contenu d'un paquet
 Un paquet contient **4 cartes**. À l'ouverture, elles sont disposées en 2 × 2.
@@ -170,7 +157,7 @@ Le bouton **« Aperçu de toutes les cartes »**, en bas de l'album, affiche les
 
 ---
 
-## 6. Enregistrement de la progression
+## 5. Enregistrement de la progression
 
 Tout est stocké dans le navigateur, dans le `localStorage`. Le nom de chaque clé commence par `allure.`, l'ancien nom de l'app, pour ne pas perdre la progression déjà enregistrée.
 
@@ -178,7 +165,6 @@ Tout est stocké dans le navigateur, dans le `localStorage`. Le nom de chaque cl
 |---|---|
 | `allure.srs1` | État de chaque carte de révision, réglages du jour, jours validés, record de série |
 | `allure.album` | Collection, poussière, paquets en attente, liens |
-| `allure.v2` | Niveau choisi dans l'onglet Fonctions |
 | `allure.theme` | Thème clair ou sombre |
 
 **Transférer sa progression.** Dans Aujourd'hui, « Sauvegarder ou transférer ma progression » donne un **code à copier**, qui contient la révision et l'album. On le colle sur un autre appareil ou une autre adresse avec « Restaurer ».
@@ -189,7 +175,7 @@ Tout est stocké dans le navigateur, dans le `localStorage`. Le nom de chaque cl
 
 ---
 
-## 7. Fichiers
+## 6. Fichiers
 
 L'app est un projet **Vite** en JavaScript, sans framework, organisé en modules ES.
 
@@ -202,6 +188,7 @@ src/
   js/                   le code
   styles/               les styles
   donnees/              le contenu (cours, questions, fonctions, album)
+verif/                  l'atelier de vérification des cartes (`npm run verif`)
 ```
 
 **Le code, `src/js/`**
@@ -210,14 +197,16 @@ src/
 |---|---|
 | `app.js` | Navigation entre les onglets, mise en page, thème, liens directs (`#…`) |
 | `etat.js` | L'état de l'app et son enregistrement dans le navigateur |
+| `figures.js` | Les figures des réponses (SVG tirés des cours) |
 | `util.js` | Outils communs : rendu des formules, formats de nombres, dates |
 | `serie.js` | Série de jours, objectif du jour, paliers, messages |
+| `onde.js` | Paquet du jour qui se remplit, ondes de la série et de la fin de séance |
+| `jeux.js` | Chapitres en jeux de cartes, table et rayons |
 | `cartes.js` | Les cartes de révision et la répétition espacée |
 | `aujourdhui.js` | L'onglet Aujourd'hui : la séance, la notation, l'anti-triche |
 | `chapitres.js` | L'onglet Chapitres |
-| `fonctions/fiche.js` | L'onglet Fonctions : menu, curseurs, propriétés |
-| `fonctions/graphique.js` | Le graphique : tracé, illustrations, animations, gestes |
-| `fonctions/tableau.js` | Les tableaux de signes et de variations |
+| `fonctions/curseurs.js` | Sous le graphique d'une carte : formule et curseurs |
+| `fonctions/graphique.js` | Le graphique des cartes : tracé, illustrations, gestes |
 | `album/collection.js` | L'album : collection, paquets, poussière, liens |
 | `album/rendu.js` | L'album : affichage, grande carte, ouverture des paquets |
 
@@ -230,10 +219,13 @@ Un fichier par partie : `base`, `entete`, `graphique`, `fiches`, `revision`, `th
 | Fichier | Rôle |
 |---|---|
 | `index.js` | Rassemble les fichiers ci-dessous pour le reste de l'app |
-| `contenu.js` | Les fonctions usuelles, leurs propriétés, curseurs, exercices |
+| `assemblage.js` | Construit la liste des cartes de révision et leurs identifiants (app et atelier) |
+| `contenu.js` | Les fonctions dont la courbe illustre des cartes, avec leurs curseurs, et quelques cartes sur ln |
 | `cours_2nde.js`, `cours_1spe.js`, `cours_tle.js` | Les niveaux et chapitres, générés à partir des cours LaTeX |
 | `questions_2nde.js`, `questions_1spe.js`, `questions_tle.js` | Les cartes de révision rédigées, par chapitre |
 | `questions_plus.js` | Les cartes d'application ajoutées aux chapitres |
+| `jeux.js` | Domaine, nom court et illustration de chaque chapitre |
+| `hasard.js` | Les tirages des cartes à nombres au hasard |
 | `programme.js` | Les cartes interactives (QCM, vrai/faux, ordre, graphique) |
 | `album.js` | Les cartes à collectionner, leurs illustrations, les liens |
 
@@ -243,7 +235,10 @@ Chaque fichier de contenu commence par `export default`. Les fichiers `cours_*.j
 
 ---
 
-## 8. Modifier ou ajouter du contenu
+## 7. Modifier ou ajouter du contenu
+
+### Un chapitre
+Ajouter une ligne dans `src/donnees/jeux.js` avec l'identifiant du chapitre : son domaine, son nom court et son illustration. Sans cette ligne, le chapitre s'affiche en analyse, sans dessin.
 
 ### Une carte de révision
 Dans `questions_<niveau>.js`, sous l'identifiant du chapitre :
@@ -256,12 +251,25 @@ Dans `questions_<niveau>.js`, sous l'identifiant du chapitre :
 - `k` est le type : `def`, `prop`, `thm`, `meth`, `form`…
 - `q` est la question, `a` la liste des lignes de la réponse.
 - Les formules s'écrivent entre `$…$`. Une ligne qui commence par `=` est un calcul centré.
+- Une ligne `!nom légende` affiche la figure `src/donnees/figures/nom.svg`, avec sa légende. Deux figures qui se suivent se placent côte à côte. Avec `!!nom légende`, la figure est visible dès la question.
+- Une carte peut avoir des **nombres tirés au hasard**, qui changent à chaque passage. Elle porte un champ `al`, une fonction de `hasard.js` qui rend des valeurs, et le texte les cite entre chevrons, comme `$<P>=0$`.
 - Règles de style suivies jusqu'ici :
   - une seule notion par carte ;
   - pas de deux-points ;
   - les limites toujours avec la notation lim, jamais avec une flèche ;
   - les suites en notation indicielle $u_n$.
-- **Attention** : l'identifiant d'une carte est calculé à partir du texte de sa question. Modifier la question remet sa progression à zéro chez les élèves.
+- **Attention** : l'identifiant d'une carte est calculé à partir du texte de sa question. Modifier la question à la main remet sa progression à zéro chez les élèves, sauf si la carte porte un champ `id` qui fige l'ancien identifiant. L'atelier de vérification ajoute ce champ tout seul.
+
+### L'atelier de vérification
+`npm run verif` ouvre une page réservée à l'enseignant (elle n'est jamais dans la version en ligne). Elle affiche toutes les cartes de révision, question et réponse, et permet de :
+- **valider** une carte ou la marquer **à revoir** ;
+- la **commenter** ;
+- la **modifier**, avec un aperçu. La correction s'écrit directement dans le bon fichier de `src/donnees/` ;
+- en **ajouter** une (question, QCM, vrai ou faux, étapes à ordonner), placée juste après la carte choisie ;
+- la **supprimer**, après confirmation ;
+- **revenir en arrière** (bouton ou `Ctrl+Z`) sur les 300 dernières actions, même après avoir fermé l'atelier (`verif/historique.json`, propre à chaque ordinateur).
+
+Les avis et les commentaires sont gardés dans `verif/suivi.json`. Si une carte validée change ensuite dans son fichier, elle repasse dans « À vérifier ». Les graphiques s'affichent sous la réponse, dessinés par le code de l'app (`verif/graphe.js`), avec leurs curseurs. Ils se modifient à la main, dans `programme.js` ou dans le champ `sc` des fichiers de questions.
 
 ### Une carte de l'album
 Dans `album.js`, ajouter un objet à la liste des cartes. Une nouvelle carte se place **à la fin** de la liste, pour ne pas changer les numéros existants.
@@ -295,7 +303,7 @@ Dans `album.js`, ajouter un objet à la liste des cartes. Une nouvelle carte se 
 
 ---
 
-## 9. Travailler sur l'app et la mettre en ligne
+## 8. Travailler sur l'app et la mettre en ligne
 
 ### Sur l'ordinateur
 La première fois, installer les dépendances :
@@ -341,4 +349,3 @@ On peut partager une adresse qui ouvre directement une partie de l'app.
 | `#chapitres` | La liste des chapitres |
 | `#ch-t-c7` | Un chapitre précis (ici le chapitre 7 de Terminale) |
 | `#cartes` | L'album |
-| `#ln` ou `#ln-der` | La fiche d'une fonction, ou une de ses propriétés |

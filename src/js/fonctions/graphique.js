@@ -1,9 +1,8 @@
-/* Graphique SVG : tracé, illustrations des propriétés, animations, gestes (glisser, pincer, toucher). */
+/* Graphique SVG : tracé, illustrations, gestes (glisser, pincer, toucher). */
 import { answered } from '../aujourdhui.js';
 import { chCards } from '../cartes.js';
-import { PG, S, cur, props } from '../etat.js';
-import { renderList } from './fiche.js';
-import { $, PI, RM, clamp, esc, fmt, fmtN, fmtPi, piLab } from '../util.js';
+import { PG, S, cur } from '../etat.js';
+import { $, PI, clamp, esc, fmt, fmtN, fmtPi, piLab } from '../util.js';
 
 const svg = $('g');
 /* ---------- graphique ---------- */
@@ -13,14 +12,8 @@ const nice = r => {
   return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * e;
 };
 function activeIl(P) {
-  if (S.top !== 'fn') {
-    if (!S.scnIl) return [];
-    if (S.top === 'today' && S.ses && S.ses.phase === 'ask') return [];
-    const r = S.scnIl(P);
-    return r || [];
-  }
-  const pr = props()[S.sel];
-  return pr ? pr.il(P) : [];
+  if (!S.scnIl || (S.top === 'today' && S.ses && S.ses.phase === 'ask')) return [];
+  return S.scnIl(P) || [];
 }
 export function draw() {
   const W = svg.clientWidth,
@@ -49,10 +42,14 @@ export function draw() {
     if (!(b > a)) return '';
     const n = Math.ceil((b - a) / s / 1.5) + 1;
     let o = '',
-      pen = false;
+      pen = false,
+      xp = a;
     for (let i = 0; i <= n; i++) {
       const x = rv ? b - ((b - a) * i) / n : a + ((b - a) * i) / n,
         y = g(x);
+      /* fonction non continue : on lève le crayon au saut */
+      if (F.coupe && g === f && F.coupe(xp, x)) pen = false;
+      xp = x;
       if (!isFinite(y)) {
         pen = false;
         continue;
@@ -174,10 +171,14 @@ export function draw() {
         lab(X(a) + 10, Y(ya) - 8, 'M') +
         lab(X(-a) - 10, Y(-ya) + 18, 'M′', '', 'end');
     } else if (o.t === 'pt')
-      for (const [x, y, t] of o.p) {
+      /* 4e valeur à 1 : étiquette à gauche du point, quand la courbe passe à droite */
+      for (const [x, y, t, g] of o.p) {
         ov += dot(x, y);
-        if (t) ov += lab(X(x) + 10, Y(y) - 10, t);
+        if (t) ov += g ? lab(X(x) - 8, Y(y) - 8, t, '', 'end') : lab(X(x) + 10, Y(y) - 10, t);
       }
+    else if (o.t === 'vide')
+      /* points exclus de la courbe */
+      for (const [x, y] of o.p) ov += dot(x, y, 5, 'dot2');
     else if (o.t === 'tan' || o.t === 'tans')
       for (const x of o.xs || [o.x]) {
         const y = f(x),
@@ -190,8 +191,11 @@ export function draw() {
     else if (o.t === 'as')
       ov +=
         o.y != null
-          ? `<path class="ds" d="M0 ${r(Y(o.y))}H${W}"/>`
+          ? `<path class="ds" d="M0 ${r(Y(o.y))}H${W}"/>` +
+            /* nom de la droite, au-dessus, ou en dessous si o.bas */
+            (o.l ? lab(W - 12, Y(o.y) + (o.bas ? 20 : -8), o.l, 'lbp', 'end') : '')
           : `<path class="ds" d="M${r(X(o.x))} 0V${H}"/>`;
+    else if (o.t === 'ro') ro.push(o.s);
     else if (o.t === 'cv')
       for (const c of o.c) {
         un += `<path class="cv" d="${path(c.f, -Infinity, Infinity)}"/>`;
@@ -395,60 +399,6 @@ export function draw() {
       ro.push(`t = ${fmtPi(t)} · cos t ≈ ${fmtN(Math.cos(t))} · sin t ≈ ${fmtN(my)}`);
     }
   }
-  /* animations */
-  if (S.anim) {
-    const A = S.anim,
-      u = RM ? 1 : Math.min(1, (performance.now() - A.t0) / 3500);
-    for (const a of A.list) {
-      if (a.t === 'sec') {
-        const x = a.x,
-          y = f(x),
-          h = Math.max(2 * (1 - u) ** 1.6, 0.001),
-          yb = f(x + h),
-          m = (yb - y) / h;
-        if (!isFinite(m)) continue;
-        ov +=
-          seg(x0, y + m * (x0 - x), x1, y + m * (x1 - x), 'sec') +
-          dot(x + h, yb, 6, 'dsec') +
-          dot(x, y);
-        ro.push(`h = ${fmtN(h)} · pente de la sécante ≈ ${fmtN(m)}`);
-        if (u >= 1) ro.push(`→ f′(${fmt(x)}) ≈ ${fmtN(d(x))}`);
-      } else if (a.t === 'lim') {
-        const fin = typeof a.to === 'object',
-          sg = fin ? 0 : a.to > 0 ? 1 : -1;
-        const x = fin
-            ? a.to.a + (a.from - a.to.a) * 10 ** (-5 * u)
-            : a.from + sg * (10 ** (4 * u) - 1),
-          y = f(x);
-        if (isFinite(y))
-          ov += `<circle class="dsec" cx="${r(clamp(X(x), 6, W - 6))}" cy="${r(clamp(Y(y), 6, H - 6))}" r="7"/>`;
-        ro.push(`x = ${fmtN(x)} → f(x) = ${fmtN(y)}`);
-      }
-    }
-  }
-  /* point mobile */
-  if (S.pm && S.mx != null && S.top === 'fn' && F.disc && !webOn) {
-    const n = Math.max(0, Math.round(S.mx)),
-      y = f(n);
-    if (isFinite(y)) {
-      ov += `<path class="ds" d="M${r(X(n))} ${r(Y(0))}V${r(Y(y))}H${r(X(0))}"/><circle class="mob" cx="${r(X(n))}" cy="${r(Y(y))}" r="10"/>`;
-      ro.push(`n = ${n} · uₙ ≈ ${fmtN(y)}`);
-      const z = f(n + 1);
-      if (isFinite(z)) ro.push(`uₙ₊₁ − uₙ ≈ ${fmtN(z - y)}`);
-    }
-  } else if (S.pm && S.mx != null && S.top === 'fn' && !F.disc) {
-    const x = S.mx,
-      y = f(x),
-      m = d(x);
-    if (isFinite(y)) {
-      ov +=
-        `<path class="ds" d="M${r(X(x))} ${r(Y(0))}V${r(Y(y))}H${r(X(0))}"/>` +
-        (isFinite(m) ? seg(x0, y + m * (x0 - x), x1, y + m * (x1 - x), 'tg2') : '') +
-        `<circle class="mob" cx="${r(X(x))}" cy="${r(Y(y))}" r="10"/>`;
-      ro.push(`x = ${fmtN(x)} · f(x) = ${fmtN(y)}${isFinite(m) ? ` · f′(x) ≈ ${fmtN(m)}` : ''}`);
-      ro.push(y > 1e-9 ? 'f(x) > 0' : y < -1e-9 ? 'f(x) < 0' : 'f(x) = 0');
-    }
-  }
   /* révision : placer un point */
   const SS = S.top === 'today' && S.ses,
     s0 = SS && SS.q[0];
@@ -478,50 +428,9 @@ export function draw() {
   R.hidden = !ro.length;
 }
 
-/* ---------- animations ---------- */
-export function startAnim() {
-  const pr = props()[S.sel];
-  if (!pr || !pr.anim) return;
-  const P = S.p[cur().id],
-    list = pr.anim(P);
-  if (S.anim && !S.anim.done && list[0].t === 'sweep') {
-    S.anim = null;
-    renderList();
-    draw();
-    return;
-  }
-  S.anim = { list, t0: performance.now(), last: performance.now(), done: false };
-  renderList();
-  requestAnimationFrame(tick);
-}
-function tick(now) {
-  const A = S.anim;
-  if (!A || A.done) return;
-  if (A.list[0].t === 'sweep') {
-    const F = cur(),
-      P = S.p[F.id];
-    P.t = (P.t + ((now - A.last) * 2 * PI) / 6000) % (2 * PI);
-    A.last = now;
-    const r = $('pr');
-    if (r) {
-      r.value = P.t;
-      $('pv').textContent = fmtPi((Math.round(P.t / (PI / 12)) * PI) / 12);
-    }
-    draw();
-    requestAnimationFrame(tick);
-    return;
-  }
-  draw();
-  if (RM || now - A.t0 >= 3500) {
-    A.done = true;
-    renderList();
-  } else requestAnimationFrame(tick);
-}
-
 /* ---------- gestes : glisser, pincer, toucher ---------- */
 const PT = new Map();
-let moved = false,
-  drag = false;
+let moved = false;
 const loc = e => {
   const b = svg.getBoundingClientRect();
   return [e.clientX - b.left, e.clientY - b.top];
@@ -536,23 +445,12 @@ function zoomAt(px, py, k) {
   v.cx = wx - (px - W / 2) * v.s;
   v.cy = wy + (py - H / 2) * v.s;
 }
-const toX = px => S.view.cx + (px - svg.clientWidth / 2) * S.view.s;
 svg.addEventListener('pointerdown', e => {
   svg.setPointerCapture(e.pointerId);
   const p = loc(e);
   PT.set(e.pointerId, p);
   if (PT.size === 1) {
     moved = false;
-    drag = false;
-    if (S.pm && S.mx != null && S.top === 'fn') {
-      const F = cur(),
-        y = F.f(S.p[F.id])(S.mx),
-        W = svg.clientWidth,
-        H = svg.clientHeight,
-        X = W / 2 + (S.mx - S.view.cx) / S.view.s,
-        Y = H / 2 - (y - S.view.cy) / S.view.s;
-      drag = Math.hypot(p[0] - X, p[1] - Y) < 34;
-    }
   } else moved = true;
 });
 svg.addEventListener('pointermove', e => {
@@ -562,14 +460,8 @@ svg.addEventListener('pointermove', e => {
   if (Math.hypot(nw[0] - old[0], nw[1] - old[1]) > 0.5)
     moved = moved || Math.hypot(nw[0] - old[0], nw[1] - old[1]) > 4;
   if (PT.size === 1) {
-    if (drag) {
-      const F = cur(),
-        x = F.disc ? Math.max(0, Math.round(toX(nw[0]))) : toX(nw[0]);
-      if (isFinite(F.f(S.p[F.id])(x))) S.mx = x;
-    } else {
-      S.view.cx -= (nw[0] - old[0]) * S.view.s;
-      S.view.cy += (nw[1] - old[1]) * S.view.s;
-    }
+    S.view.cx -= (nw[0] - old[0]) * S.view.s;
+    S.view.cy += (nw[1] - old[1]) * S.view.s;
   } else if (PT.size === 2) {
     const other = [...PT.entries()].find(([k]) => k !== e.pointerId)[1];
     const d0 = Math.hypot(old[0] - other[0], old[1] - other[1]),
@@ -581,7 +473,7 @@ svg.addEventListener('pointermove', e => {
     S.view.cy += (m1[1] - m0[1]) * S.view.s;
   }
   PT.set(e.pointerId, nw);
-  if (!S.anim || S.anim.done) draw();
+  draw();
 });
 function tap(p) {
   if (S.top === 'today' && S.ses && S.ses.q[0] && S.ses.q[0].ty === 'pt' && S.ses.phase === 'ask') {
@@ -593,22 +485,11 @@ function tap(p) {
     S.ses.tap = p;
     S.ses.pick = Math.hypot(p[0] - Xp, p[1] - Yp) <= 28;
     answered(S.ses.pick);
-    return;
-  }
-  if (S.top !== 'fn') return;
-  if (S.pm) {
-    const F = cur(),
-      x = F.disc ? Math.max(0, Math.round(toX(p[0]))) : toX(p[0]);
-    if (isFinite(F.f(S.p[F.id])(x))) {
-      S.mx = x;
-      draw();
-    }
   }
 }
 const up = e => {
   if (PT.size === 1 && PT.has(e.pointerId) && !moved && e.type === 'pointerup') tap(loc(e));
   PT.delete(e.pointerId);
-  drag = false;
 };
 svg.addEventListener('pointerup', up);
 svg.addEventListener('pointercancel', up);

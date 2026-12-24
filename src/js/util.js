@@ -1,9 +1,8 @@
 /* Utilitaires : échappement HTML, rendu KaTeX, formats de nombres, dates, DOM. */
 import katex from 'katex';
+import { figure } from './figures.js';
 
-export const LV = ['2de', '1re', 'Tle'],
-  PI = Math.PI;
-export const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const PI = Math.PI;
 /* ---------- utilitaires ---------- */
 export const esc = s =>
   String(s).replace(
@@ -69,6 +68,23 @@ export const mixed = s =>
             .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'),
     )
     .join('');
+/* une ligne de réponse : « = » calcul centré, « ``` » code, « § » encadré,
+   « !nom légende » figure du dossier src/donnees/figures/,
+   « !!nom légende » figure montrée dès la question */
+export const desQ = l => l.startsWith('!!');
+export const lineH = l => {
+  if (l.startsWith('```')) return `<pre class="code">${esc(l.slice(3))}</pre>`;
+  if (l[0] === '§') return `<div class="rp">${lineH(l.slice(1))}</div>`;
+  if (l === '…') return '<p class="blank">…………</p>';
+  const m = l.match(/^!!?([\w-]+)\s*(.*)$/);
+  if (m) {
+    const f = figure(m[1]);
+    return `<figure class="figc">${f || `<p class="figko">Figure introuvable, ${esc(m[1])}</p>`}${m[2] ? `<figcaption>${mixed(m[2])}</figcaption>` : ''}</figure>`;
+  }
+  return l[0] === '='
+    ? `<div class="dm">${K(l.slice(1), 1)}</div>`
+    : `<p class="dl">${mixed(l)}</p>`;
+};
 export const fmt = v =>
   String(Math.round(v * 100) / 100)
     .replace('.', ',')
@@ -102,11 +118,6 @@ export const piLab = v => {
 };
 export const fmtP = (p, v) => (p.choice ? p.choice[v] : p.pi ? fmtPi(v) : fmt(v));
 export const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
-export const lines = t =>
-  []
-    .concat(t)
-    .map(s => `<div class="ml">${K(s)}</div>`)
-    .join('');
 export const defP = F => Object.fromEntries(F.params.map(p => [p.k, p.def]));
 export const today = () => {
   const d = new Date();

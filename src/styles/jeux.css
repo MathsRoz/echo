@@ -1,0 +1,360 @@
+/* ===== Chapitres en jeux de cartes ===== */
+.jeu {
+  --a: #ff8a3d;
+  --b: #c2410c;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 7;
+}
+.jeu.dom-n {
+  --a: #ff7fa8;
+  --b: #b02a63;
+}
+.jeu.dom-g {
+  --a: #93a6ff;
+  --b: #4353d6;
+}
+.jeu.dom-p {
+  --a: #4cc78c;
+  --b: #11705f;
+}
+.jeu.dom-s {
+  --a: #b98aff;
+  --b: #5f2fc4;
+}
+.jeu u,
+.jf {
+  position: absolute;
+  inset: 0;
+  border-radius: 13px;
+}
+.jeu u {
+  background: color-mix(in srgb, var(--b) 78%, #0b1020);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.3);
+  transition: transform 0.18s;
+}
+.jeu u:first-child {
+  transform: translate(6px, 5px) rotate(2.4deg);
+}
+.jeu u:nth-child(2) {
+  transform: translate(3px, 3px) rotate(1deg);
+}
+.jf {
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(160deg, var(--a), var(--b));
+  box-shadow:
+    inset 0 0 0 5px rgb(255 255 255 / 0.14),
+    0 5px 14px rgb(0 0 0 / 0.3);
+}
+.jf svg {
+  position: absolute;
+  inset: 19% 17% auto;
+  width: 66%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.jf .f {
+  stroke-width: 1.8;
+  opacity: 0.65;
+}
+.jf .g {
+  stroke-width: 4.8;
+}
+.jf .s {
+  fill: currentColor;
+  stroke: none;
+}
+.jn {
+  position: absolute;
+  left: 11px;
+  right: 4px;
+  bottom: 17px;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+}
+.jp {
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  bottom: 10px;
+  display: flex;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.25);
+}
+.jp b {
+  background: #fff;
+}
+.jp i {
+  background: rgb(255 255 255 / 0.55);
+}
+/* couleur du domaine */
+.rayon-a {
+  --c: #ff8a3d;
+}
+.rayon-n {
+  --c: #ff7fa8;
+}
+.rayon-g {
+  --c: #93a6ff;
+}
+.rayon-p {
+  --c: #4cc78c;
+}
+.rayon-s {
+  --c: #b98aff;
+}
+/* la table */
+.tabl {
+  margin: 20px 0 6px;
+}
+.tabl h3 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+.tabl p {
+  margin: 4px 0 0;
+  color: var(--sec);
+  font-size: 15px;
+}
+.table {
+  --l: 124px;
+  /* écart entre deux jeux : au plus 104 px, moins s'ils sont nombreux */
+  --e: min(104px, calc((min(100vw, 440px) - 84px - var(--l)) / max(1, var(--n, 3) - 1)));
+  position: relative;
+  height: 216px;
+  margin: 8px 0 6px;
+}
+.tj,
+.table.vide .jeu {
+  position: absolute;
+  left: calc(50% - var(--l) / 2);
+  top: 20px;
+  width: var(--l);
+  transform-origin: 50% 130%;
+}
+.tj {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform: translateX(calc(var(--k) * var(--e))) rotate(var(--r));
+  transition: transform 0.18s;
+}
+.tj:hover,
+.tj:focus-visible {
+  z-index: 2;
+  transform: translateX(calc(var(--k) * var(--e))) translateY(-10px) rotate(var(--r));
+}
+.table.vide .jf {
+  background: none;
+  box-shadow: none;
+  border: 2px dashed color-mix(in srgb, var(--sec) 45%, transparent);
+}
+.table.vide .jeu:first-child {
+  transform: translateX(-96px) rotate(-7deg);
+}
+.table.vide .jeu:last-child {
+  transform: translateX(96px) rotate(7deg);
+}
+/* les rayons */
+.ray h4 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 26px 0 12px;
+  font-size: 18px;
+}
+.ray h4::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.rj {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 16px;
+  padding-right: 6px;
+}
+.rc {
+  position: relative;
+}
+.rcb {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 13px;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.18s;
+}
+.rcb:hover {
+  transform: translateY(-4px);
+}
+.rcb:hover u:first-child {
+  transform: translate(9px, 6px) rotate(5deg);
+}
+.rcb:hover u:nth-child(2) {
+  transform: translate(5px, 4px) rotate(2.5deg);
+}
+/* signet : poser le jeu sur la table, ou le retirer ; zone de toucher plus large que le rond */
+.sgn {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.sgn svg {
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.28);
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.sgn[aria-pressed='true'] svg {
+  background: #fff;
+  fill: #1b2334;
+  stroke: #1b2334;
+}
+/* page d'un chapitre */
+.chj {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.chj > .jeu {
+  flex: none;
+  width: 92px;
+}
+.chj .prog {
+  margin: 4px 0 0;
+}
+.cnav .no {
+  align-self: center;
+  justify-self: end;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c);
+}
+/* rappel de la table sur l'accueil */
+.mtab {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin: 0 0 14px;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: var(--r1);
+  background: var(--surf);
+  color: var(--texte);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.mtab:hover {
+  background: var(--surf2);
+}
+.mtab .mj {
+  display: flex;
+  flex: none;
+}
+.mtab .jeu {
+  width: 34px;
+}
+.mtab .jeu + .jeu {
+  margin-left: -12px;
+}
+.mtab .jf {
+  border-radius: 6px;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.4);
+}
+.mtab u,
+.mtab .jn,
+.mtab .jp {
+  display: none;
+}
+.mtab .jf svg {
+  top: 18%;
+}
+.mtab > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.mtab b,
+.mtab small {
+  display: block;
+}
+.mtab small {
+  overflow: hidden;
+  color: var(--sec);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mtab > span:last-child {
+  color: var(--act);
+  font-weight: 700;
+}
+@media (min-width: 900px) {
+  .tabl {
+    display: grid;
+    grid-template-columns: 460px minmax(0, 420px);
+    align-items: center;
+    gap: 36px;
+  }
+  .tabl .table {
+    grid-row: 1;
+    margin: 0;
+  }
+  .tabl h3 {
+    font-size: 26px;
+  }
+  .rays {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 48px;
+  }
+  .rj {
+    grid-template-columns: repeat(auto-fill, 108px);
+    gap: 20px;
+  }
+  .ray {
+    --w: calc(var(--nb) * 108px + (var(--nb) - 1) * 20px);
+    width: min(100%, calc(var(--w) + 6px));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jeu u,
+  .tj,
+  .rcb {
+    transition: none;
+  }
+}

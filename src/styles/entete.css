@@ -1,4 +1,4 @@
-/* En-tête, onglets, sélecteur de niveau, menu des fonctions */
+/* En-tête, onglets, sélecteur de niveau */
 .top {
   background: var(--band);
   color: #fff;
@@ -47,13 +47,6 @@
   background: #fff;
   color: #1a2a8a;
 }
-.fnbar {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  padding: 6px 12px;
-  border-bottom: 1px solid var(--line);
-}
 .seg.sl {
   background: var(--panel);
 }
@@ -64,107 +57,10 @@
   background: var(--band);
   color: #fff;
 }
-.chips {
-  position: relative;
-  padding: 6px 12px 8px;
-  z-index: 15;
-}
-.fmenu {
-  display: flex;
-  gap: 6px;
-}
-.chips button {
-  min-height: 40px;
-  border-radius: 12px;
-  font-size: 15px;
-  border: 1.5px solid var(--line);
-  background: var(--card);
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--ink);
-}
-.chips button small {
-  font-weight: 400;
-  color: var(--mut);
-  font-size: 12px;
-}
-.fmb {
-  flex: 1;
-  min-width: 0;
-  padding: 0 12px;
-}
-.fmb b {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.fmb svg {
-  width: 18px;
-  height: 18px;
-  flex: none;
-  color: var(--or);
-}
-.fmb .chev {
-  margin-left: auto;
-  color: var(--mut);
-  transition: transform 0.15s;
-}
-.fmb[aria-expanded='true'] {
-  border-color: var(--or);
-}
-.fmb[aria-expanded='true'] .chev {
-  transform: rotate(180deg);
-}
 .fnav {
   width: 40px;
   justify-content: center;
   font-size: 22px !important;
   padding: 0;
   flex: none;
-}
-.fpop {
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  top: calc(100% - 2px);
-  padding: 12px;
-  border-radius: 16px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  box-shadow: 0 14px 40px rgb(20 30 80/0.22);
-  max-height: min(70vh, 520px);
-  overflow: auto;
-}
-.fgh {
-  margin: 2px 4px 8px;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--mut);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-.fgh:not(:first-child) {
-  margin-top: 14px;
-}
-.fgr {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-}
-.fgr button {
-  justify-content: space-between;
-  padding: 0 12px;
-  text-align: left;
-  border-color: transparent;
-  background: var(--canvas, var(--panel));
-}
-.fgr button:hover {
-  border-color: var(--line);
-}
-.fgr button[aria-pressed='true'] {
-  border-color: var(--or);
-  background: color-mix(in srgb, var(--or) 10%, var(--card));
-  color: var(--ink);
 }

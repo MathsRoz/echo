@@ -1,7 +1,8 @@
 /* Série de jours consécutifs, objectif du jour, paliers et messages (toast). */
-import { BONUS, gagnerPaquet } from './album/collection.js';
+import { A, BONUS, gagnerPaquet } from './album/collection.js';
 import { TROI, albBadge } from './album/rendu.js';
 import { S } from './etat.js';
+import { ondeSemaine } from './onde.js';
 import { $, esc, today } from './util.js';
 
 /* ===== Série de jours consécutifs =====
@@ -40,9 +41,11 @@ export function logDay(fin) {
     const pk = gagnerPaquet(t, s);
     if (S.ses) S.ses.won = { s, pal: PAL.includes(s), pk };
     const n = pk.length;
-    toast(
-      `Objectif du jour atteint. Série de ${s} jour${s > 1 ? 's' : ''}.${n ? ` ${n > 1 ? `${['', '', 'Deux', 'Trois'][n] || n} paquets vous attendent` : 'Un paquet vous attend'} dans l’album.` : ''}`,
-    );
+    /* à la dernière carte, l'écran de fin de séance l'annonce déjà */
+    if (!S.ses || S.ses.q.length)
+      toast(
+        `Objectif du jour atteint. Série de ${s} jour${s > 1 ? 's' : ''}.${n ? ` ${n > 1 ? `${['', '', 'Deux', 'Trois'][n] || n} paquets vous attendent` : 'Un paquet vous attend'} dans l’album.` : ''}`,
+      );
     albBadge();
   }
   for (const k in jj) if (+k < t - 400) delete jj[k];
@@ -86,40 +89,41 @@ export function streakChip() {
   b.title = lb;
   b.setAttribute('aria-label', lb);
 }
+/* cartes qu'il reste à réviser pour gagner le paquet du jour ; reste = cartes encore prévues (0 si aucune),
+   car finir la révision du jour valide aussi la journée */
+export const resteJour = reste => Math.min(Math.max(1, OBJ - dayN(today())), reste || OBJ);
+/* niveau du paquet du jour, entre 0 et 1 */
+export const niveauJour = reste => {
+  const n = dayN(today());
+  return dayOk(today()) ? 1 : n / (n + resteJour(reste));
+};
+const jrs = n => `${n} jour${n > 1 ? 's' : ''}`;
 export function streakHTML() {
   const t = today(),
     s = streak(),
     ok = dayOk(t),
-    n = Math.min(dayN(t), OBJ),
     bs = best(),
-    ini = ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
-  let w = '';
+    jours = [];
+  let lb = '';
   for (let k = 6; k >= 0; k--) {
-    const dt = new Date();
+    const dt = new Date(),
+      d = t - k,
+      on = dayOk(d);
     dt.setDate(dt.getDate() - k);
-    const d = t - k;
-    w += `<span class="wd${dayOk(d) ? ' on' : ''}${k === 0 ? ' auj' : ''}" title="${dt.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}${dayOk(d) ? ', validé' : ''}"><i>${dayOk(d) ? FLAME : ''}</i><small>${ini[dt.getDay()]}</small></span>`;
+    let run = on || !k ? 1 : 0;
+    while (run && run < 14 && dayOk(d - run)) run++;
+    jours.push({ ok: on, auj: !k, run });
+    lb += `<span${k ? '' : ' class="auj"'} title="${dt.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}${on ? ', validé' : ''}">${k ? 'DLMMJVS'[dt.getDay()] : 'Auj.'}</span>`;
   }
-  const msg = ok
-    ? 'Objectif du jour atteint'
-    : s
-      ? 'Révisez aujourd’hui pour garder votre série'
-      : 'Révisez aujourd’hui pour commencer une série';
-  /* prochain paquet bonus : au prochain multiple de BONUS jours d'affilée */
+  /* prochain paquet bonus, au prochain multiple de BONUS, et prochain palier avec son paquet doré */
   const nb = (Math.floor(s / BONUS) + 1) * BONUS,
-    dj = nb - s - (ok ? 0 : 1),
-    bonus = dj
-      ? `Prochain paquet bonus dans ${dj} jour${dj > 1 ? 's' : ''}, à ${nb} jours d’affilée.`
-      : `Validez aujourd’hui pour gagner un paquet bonus, ${nb} jours d’affilée.`;
-  return `<section class="strb${ok ? ' ok' : ''}" aria-label="Série de jours"><div class="strh">${FLAME}<div><p class="strn"><b>${s}</b> jour${s > 1 ? 's' : ''} d’affilée</p><p class="strs">${msg}${bs ? `, record ${bs} jour${bs > 1 ? 's' : ''}` : ''}.</p></div></div>
-  <div class="week">${w}</div>
-  ${ok ? '' : `<div class="obj"><span>Objectif du jour</span><span class="pb"><i style="width:${(100 * n) / OBJ}%"></i></span><b>${n} / ${OBJ}</b></div>`}
-  <div class="pals" aria-label="Paliers">${PAL.slice(0, 7)
-    .map(
-      p =>
-        `<span class="pal${bs >= p ? ' on' : ''}" title="${bs >= p ? 'Palier atteint' : 'Palier à atteindre'}, ${p} jours">${p}</span>`,
-    )
-    .join('')}</div>
-  <p class="strs bonus">${bonus}</p>
-  </section>`;
+    np = PAL.find(p => p > s && !A.pal[p]),
+    quand = n => (n - s - (ok ? 0 : 1) ? `à ${n} jours` : 'dès aujourd’hui'),
+    lots = [[nb, 'paquet bonus'], ...(np ? [[np, 'paquet doré']] : [])].sort((a, b) => a[0] - b[0]),
+    suite = lots.map(([n, nom]) => `${nom} ${quand(n)}`).join(', ') + '.';
+  return `<section class="serie" aria-label="Série de jours">${
+    s
+      ? `<p class="sern"><b>${s}</b> jour${s > 1 ? 's' : ''} d’affilée</p>`
+      : '<p class="sern">Votre première onde</p>'
+  }${ondeSemaine(jours)}<div class="ondj">${lb}</div><p class="strs">${ok ? '' : s ? 'Il manque l’onde d’aujourd’hui. ' : 'Chaque jour de révision ajoute une onde, de plus en plus haute. '}${suite[0].toUpperCase() + suite.slice(1)}${bs > s ? ` Record, ${jrs(bs)}.` : ''}</p></section>`;
 }

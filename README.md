@@ -8,7 +8,6 @@ Elle marche sur téléphone et sur ordinateur, sans compte ni serveur : la progr
 
 - **Aujourd'hui** : la révision du jour en répétition espacée, inspirée de SM-2 (Anki), avec une série de jours consécutifs.
 - **Chapitres** : toutes les cartes de révision, rangées par niveau et par chapitre du cours.
-- **Fonctions** : les fonctions usuelles, avec chaque propriété illustrée sur la courbe.
 - **Album** : 173 cartes à collectionner, gagnées par la régularité et jamais par les bonnes réponses.
 
 ## Démarrer
@@ -23,6 +22,7 @@ npm run dev      # app sur http://localhost:5173, mise à jour à chaque enregis
 | Commande | Rôle |
 |---|---|
 | `npm run dev` | Lancer l'app pendant le travail |
+| `npm run verif` | Ouvrir l'atelier de vérification des cartes de révision |
 | `npm run build` | Construire la version à mettre en ligne, dans `dist/` |
 | `npm run preview` | Tester la version construite |
 | `npm run format` | Remettre le code en forme (Prettier) |
@@ -40,6 +40,7 @@ index.html        structure de la page
 src/main.js       point d'entrée
 src/js/           code, en modules ES (onglets, graphique, album…)
 src/styles/       styles, un fichier par partie
+verif/            atelier de vérification des cartes (absent de la version en ligne)
 src/donnees/      contenu : cours, questions, fonctions, cartes de l'album
 ```
 

@@ -1,4 +1,4 @@
-/* Fiches des fonctions : propriétés, démonstrations, tableaux, exercices */
+/* Cartes dépliables de l'onglet Chapitres, boutons, figures des cours */
 .side {
   padding: 10px 12px 40px;
 }
@@ -32,9 +32,6 @@
   margin: 0;
   font-size: 17px;
   flex: 1;
-}
-.ph .lvtag {
-  flex: none;
 }
 .lvtag {
   font-size: 13px;
@@ -74,11 +71,6 @@
   border-color: var(--line);
   color: var(--mut);
 }
-details.demo {
-  margin-top: 10px;
-  border-top: 1px dashed var(--line);
-  padding-top: 8px;
-}
 details summary {
   cursor: pointer;
   font-weight: 700;
@@ -96,119 +88,39 @@ details summary {
   text-align: center;
   overflow-x: auto;
 }
-.tv {
-  display: grid;
-  margin-top: 10px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  overflow: hidden;
-  background: var(--bg);
-  width: max-content;
-  max-width: 100%;
+/* figures des cours, deux par ligne quand elles se suivent */
+.figc {
+  display: inline-block;
+  box-sizing: border-box;
+  width: calc(50% - 4px);
+  margin: 10px 0 0;
+  padding: 0 6px;
+  vertical-align: top;
+  text-align: center;
 }
-.tv .c {
-  padding: 4px 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 15px;
+.figc svg {
+  display: block;
+  width: 100%;
+  height: 170px;
 }
-.tv .lab {
-  border-right: 1px solid var(--line);
-  background: var(--panel);
+.figc:not(.figc + .figc):not(:has(+ .figc)) {
+  display: block;
+  width: 100%;
 }
-.tv .r2 {
-  border-top: 1px solid var(--line);
+.figc:not(.figc + .figc):not(:has(+ .figc)) svg {
+  height: 220px;
 }
-.tv .t {
-  align-items: flex-start;
-}
-.tv .b {
-  align-items: flex-end;
-}
-.tv .dbl {
-  border-left: 5px double var(--ink);
-}
-.tv .split {
-  gap: 4px;
-  align-items: stretch;
-  padding: 4px 2px;
-}
-.tv .split span {
-  display: flex;
-  padding: 0 2px;
-}
-.tv .vb {
-  width: 6px;
-  border-left: 1.5px solid var(--ink);
-  border-right: 1.5px solid var(--ink);
-}
-.tv .ar {
-  font-size: 20px;
-  color: var(--hl);
-  position: relative;
-  padding: 0;
-}
-.tv .tvar {
-  position: absolute;
-  inset: 6px 4px;
-  width: calc(100% - 8px);
-  height: calc(100% - 12px);
-  overflow: visible;
-}
-.tv .sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-.tv .sp {
-  color: var(--hl);
-  font-weight: 700;
-}
-.tv .sm {
-  color: var(--neg);
-  font-weight: 700;
-}
-.tv button.ar {
-  border: 0;
-  border-left: 1px dashed var(--line);
-  border-right: 1px dashed var(--line);
-  border-top: 1px solid var(--line);
-  background: color-mix(in srgb, var(--hl) 8%, var(--bg));
-  min-width: 4.6em;
-  font-weight: 700;
-}
-.tv button.good {
-  background: color-mix(in srgb, var(--ok) 18%, var(--bg));
-  color: var(--ok);
-}
-.tv button.bad {
-  background: color-mix(in srgb, var(--neg) 18%, var(--bg));
-  color: var(--neg);
-}
-h2.sec {
-  font-size: 19px;
-  margin: 22px 0 10px;
-}
-details.ex {
-  border: 1.5px solid var(--line);
-  border-radius: 14px;
-  padding: 10px 14px;
-  margin-bottom: 10px;
-}
-.exq {
-  margin: 0;
-  font-size: 16px;
-}
-details.ex summary {
-  font-size: 14px;
+.figc figcaption {
   margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.4;
 }
-.exa {
-  margin: 6px 0 0;
-  padding: 8px 10px;
-  border-radius: 10px;
-  background: var(--panel);
+@media (max-width: 600px) {
+  .figc + .figc svg,
+  .figc:has(+ .figc) svg {
+    height: 130px;
+  }
+}
+.figko {
+  color: var(--neg);
 }

@@ -231,11 +231,6 @@ input[type='range'] {
   stroke: var(--hl);
   stroke-width: 2;
 }
-.dsec {
-  fill: var(--neg);
-  stroke: var(--bg);
-  stroke-width: 2;
-}
 .cpt {
   fill: var(--or);
   stroke: var(--bg);
@@ -244,11 +239,6 @@ input[type='range'] {
 .dring {
   fill: none;
   stroke: var(--hl);
-  stroke-width: 3;
-}
-.mob {
-  fill: var(--or);
-  stroke: var(--bg);
   stroke-width: 3;
 }
 .tgt {

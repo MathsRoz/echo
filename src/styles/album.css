@@ -90,8 +90,8 @@
 .pknone {
   background: var(--surf);
 }
-.pkopen span:last-child,
-.pknone span:last-child {
+.pkopen > span:last-child,
+.pknone > span:last-child {
   display: grid;
   gap: 2px;
 }
@@ -102,10 +102,6 @@
 }
 .tdy-a .pkopen {
   margin: 10px 0 4px;
-}
-.cele + .pkopen,
-.pkopen.cel2 {
-  margin-top: 12px;
 }
 .dust {
   display: flex;
@@ -128,13 +124,12 @@
   opacity: 0.45;
   cursor: default;
 }
-/* paquet : enveloppe sertie (bords crantés en haut et en bas), gravure mathématique propre à chaque sorte */
+/* paquet : étui lisse aux coins arrondis, gravure mathématique propre à chaque sorte */
 .pak {
   --a: #7180ff;
   --b: #26309b;
-  --m: rgb(222 228 255 / 0.3);
+  --m: #c9d0ff;
   --t: #fff;
-  --z: 2px;
   position: relative;
   flex: none;
   display: block;
@@ -148,129 +143,16 @@
   inset: 0;
   display: block;
 }
-.pkp.haut {
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% 13.9%,
-    92.86% 17.1%,
-    85.71% 13%,
-    78.57% 17.1%,
-    71.43% 13.9%,
-    64.29% 16.2%,
-    57.14% 13.9%,
-    50% 17.1%,
-    42.86% 13%,
-    35.71% 17.1%,
-    28.57% 13.9%,
-    21.43% 16.2%,
-    14.29% 13.9%,
-    7.14% 17.1%,
-    0% 13%
-  );
-}
-.pkp.bas {
-  clip-path: polygon(
-    0% 13%,
-    7.14% 17.1%,
-    14.29% 13.9%,
-    21.43% 16.2%,
-    28.57% 13.9%,
-    35.71% 17.1%,
-    42.86% 13%,
-    50% 17.1%,
-    57.14% 13.9%,
-    64.29% 16.2%,
-    71.43% 13.9%,
-    78.57% 17.1%,
-    85.71% 13%,
-    92.86% 17.1%,
-    100% 13.9%,
-    100% 100%,
-    0 100%
-  );
-}
 .pkb {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 2px;
   overflow: hidden;
-  clip-path: polygon(
-    0% 0,
-    3.13% var(--z),
-    6.25% 0,
-    9.38% var(--z),
-    12.5% 0,
-    15.63% var(--z),
-    18.75% 0,
-    21.88% var(--z),
-    25% 0,
-    28.13% var(--z),
-    31.25% 0,
-    34.38% var(--z),
-    37.5% 0,
-    40.63% var(--z),
-    43.75% 0,
-    46.88% var(--z),
-    50% 0,
-    53.13% var(--z),
-    56.25% 0,
-    59.38% var(--z),
-    62.5% 0,
-    65.63% var(--z),
-    68.75% 0,
-    71.88% var(--z),
-    75% 0,
-    78.13% var(--z),
-    81.25% 0,
-    84.38% var(--z),
-    87.5% 0,
-    90.63% var(--z),
-    93.75% 0,
-    96.88% var(--z),
-    100% 0,
-    100% 100%,
-    96.88% calc(100% - var(--z)),
-    93.75% 100%,
-    90.63% calc(100% - var(--z)),
-    87.5% 100%,
-    84.38% calc(100% - var(--z)),
-    81.25% 100%,
-    78.13% calc(100% - var(--z)),
-    75% 100%,
-    71.88% calc(100% - var(--z)),
-    68.75% 100%,
-    65.63% calc(100% - var(--z)),
-    62.5% 100%,
-    59.38% calc(100% - var(--z)),
-    56.25% 100%,
-    53.13% calc(100% - var(--z)),
-    50% 100%,
-    46.88% calc(100% - var(--z)),
-    43.75% 100%,
-    40.63% calc(100% - var(--z)),
-    37.5% 100%,
-    34.38% calc(100% - var(--z)),
-    31.25% 100%,
-    28.13% calc(100% - var(--z)),
-    25% 100%,
-    21.88% calc(100% - var(--z)),
-    18.75% 100%,
-    15.63% calc(100% - var(--z)),
-    12.5% 100%,
-    9.38% calc(100% - var(--z)),
-    6.25% 100%,
-    3.13% calc(100% - var(--z)),
-    0% 100%
-  );
+  border-radius: 10% / 7.2%;
+  /* relief : bords biseautés, lumière en haut à gauche */
+  box-shadow:
+    inset 1px 1px 0 rgb(255 255 255 / 0.35),
+    inset -1px -1px 1px rgb(0 0 0 / 0.3);
   background:
-    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.2) 0 1px, rgb(0 0 0 / 0.14) 1px 3px) top /
-      100% 7% no-repeat,
-    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.2) 0 1px, rgb(0 0 0 / 0.14) 1px 3px)
-      bottom / 100% 7% no-repeat,
     radial-gradient(120% 70% at 22% 14%, rgb(255 255 255 / 0.3), transparent 60%),
     radial-gradient(90% 60% at 85% 100%, rgb(0 0 0 / 0.25), transparent 70%),
     linear-gradient(165deg, var(--a), var(--b));
@@ -298,7 +180,7 @@
   right: 0;
   top: 15%;
   height: 1px;
-  background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.6) 0 3px, transparent 3px 6px);
+  background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.45) 0 2px, transparent 2px 5px);
 }
 .pkmo {
   position: absolute;
@@ -306,36 +188,51 @@
   width: 100%;
   height: 100%;
   color: var(--m);
+  /* motif estampé */
+  filter: drop-shadow(-0.5px -0.5px 0 rgb(255 255 255 / 0.25))
+    drop-shadow(0.7px 0.9px 0 rgb(0 0 0 / 0.3));
 }
 .pkw,
 .pks2 {
-  position: relative;
+  display: none;
+  position: absolute;
+  bottom: 14px;
   z-index: 1;
+  line-height: 1;
+}
+.pak.gr :is(.pkw, .pks2) {
+  display: block;
 }
 .pkw {
+  left: 14px;
   font-weight: 800;
-  font-size: 12px;
-  letter-spacing: -0.01em;
-  text-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  font-size: 30px;
+  letter-spacing: -0.02em;
+  text-shadow:
+    -1px -1px 0 rgb(255 255 255 / 0.35),
+    1.5px 2px 1px rgb(0 0 0 / 0.4);
 }
 .pks2 {
-  font-size: 8px;
-  font-weight: 600;
-  opacity: 0.9;
+  right: 13px;
+  padding-bottom: 3px;
+  font-size: 12.5px;
+  font-weight: 650;
 }
 .pak.ks {
   --a: #ffa45c;
   --b: #b3360a;
-  --m: rgb(255 236 214 / 0.36);
+  --m: #ffe0c2;
 }
 .pak.ko {
   --a: #ffe596;
   --b: #c47d0c;
-  --m: rgb(110 58 0 / 0.38);
+  --m: #6b3c00;
   --t: #4a2800;
 }
 .pak.ko .pkw {
-  text-shadow: 0 1px 0 rgb(255 255 255 / 0.45);
+  text-shadow:
+    -1px -1px 0 rgb(255 255 255 / 0.6),
+    1.5px 2px 1px rgb(90 50 0 / 0.45);
 }
 .pak.ko .pkb::before {
   background: linear-gradient(
@@ -350,12 +247,12 @@
 .pak.kb {
   --a: #b98aff;
   --b: #4f22b0;
-  --m: rgb(240 228 255 / 0.32);
+  --m: #eadcff;
 }
 .pak.kp {
   --a: #4cd6c4;
   --b: #0f5f57;
-  --m: rgb(220 255 250 / 0.4);
+  --m: #d3fff8;
 }
 .pak.off {
   filter: grayscale(1);
@@ -365,25 +262,15 @@
   display: none;
 }
 .pak.gr {
-  --z: 5px;
   width: 160px;
   height: 224px;
   filter: drop-shadow(0 14px 22px rgb(0 0 0 / 0.45));
 }
-.pak.gr .pkw {
-  font-size: 42px;
-  line-height: 1;
-}
-.pak.gr .pks2 {
-  margin-top: 8px;
-  padding: 2px 11px;
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  font-size: 13px;
-  background: rgb(0 0 0 / 0.12);
-}
-.pak.ko.gr .pks2 {
-  background: rgb(255 255 255 / 0.25);
+.pak.gr .pkb {
+  box-shadow:
+    inset 2px 2px 1px rgb(255 255 255 / 0.35),
+    inset -2px -2px 2px rgb(0 0 0 / 0.3),
+    inset 0 0 10px rgb(0 0 0 / 0.18);
 }
 /* ouverture : halo derrière le paquet, lumière qui sort de la déchirure */
 .pkhalo {
@@ -549,6 +436,11 @@ button.tc {
   overflow: hidden;
   min-height: 2.3em;
   align-content: center;
+}
+/* nom très long */
+.tc .tcn.lg {
+  font-size: clamp(8px, 8cqw, 14px);
+  -webkit-line-clamp: 3;
 }
 .tc .tcb {
   display: flex;
@@ -826,7 +718,8 @@ body.modal {
   margin: 8px 0;
   border-radius: 12px;
 }
-.bigc .tcn {
+.bigc .tcn,
+.bigc .tcn.lg {
   font-size: 24px;
 }
 .dosb {
@@ -841,6 +734,12 @@ body.modal {
   margin: 6px 0 2px;
   font-size: 21px;
   line-height: 1.2;
+}
+/* téléphone : le verso le plus long tient sans défiler */
+@media (max-width: 480px) {
+  .bigc .dosb p {
+    line-height: 1.38;
+  }
 }
 .bds {
   margin: 0;
@@ -1049,11 +948,17 @@ body.modal {
   display: block;
   overflow: hidden;
   color: #c9d3ea;
-  background:
-    radial-gradient(circle at 50% 46%, rgb(200 215 240 / 0.18), transparent 60%),
-    linear-gradient(160deg, #1f2c4d, #0b1122);
+  background: linear-gradient(160deg, #26345f, #0e1630);
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
   transition: color 0.2s;
+}
+/* fin liseré argent, par-dessus l'onde */
+.dos::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1.5px rgb(201 211 234 / 0.5);
 }
 .dosg {
   display: block;

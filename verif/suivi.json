@@ -1,0 +1,1898 @@
+{
+  "t-c1.q.12xl5c3": {
+    "q": "Quelle relation de récurrence définit une suite arithmétique de raison $r$ ?",
+    "etat": "ok",
+    "sig": "13edpx1",
+    "le": "2026-12-23"
+  },
+  "t-c1.q.168c57w": {
+    "q": "Quand une suite $(u_n)$ est-elle majorée ?",
+    "etat": "ok",
+    "sig": "m70uqi",
+    "le": "2026-12-23"
+  },
+  "t-c1.q.16ye0vo": {
+    "q": "Qu’est-ce qu’une suite bornée ?",
+    "etat": "ok",
+    "sig": "12c6eug",
+    "le": "2026-12-23"
+  },
+  "t-c1.q.1hzw2k2": {
+    "q": "Que signifient les symboles $\\forall$ et $\\exists$ ?",
+    "etat": "ok",
+    "sig": "pujepa",
+    "le": "2026-12-23"
+  },
+  "t-c1.q.1qbpurq": {
+    "q": "Quelles sont les trois étapes d’un raisonnement par récurrence ?",
+    "etat": "ok",
+    "sig": "14j1ijv",
+    "le": "2026-12-23"
+  },
+  "t-c1.q.1sotas1": {
+    "q": "Quelle est la formule explicite d’une suite arithmétique de premier terme $u_0$ ?",
+    "etat": "ok",
+    "sig": "54u96x",
+    "le": "2026-12-23"
+  },
+  "t-c1.q.2bqke0": {
+    "q": "Quel est le sens de variation d’une suite géométrique avec $u_0>0$ selon $q$ ?",
+    "etat": "ok",
+    "sig": "18elfrg",
+    "le": "2026-12-23"
+  },
+  "t-c1.q.7octg7": {
+    "q": "Avec quel rang initialise-t-on une récurrence sur $\\N$, et sur $\\N^*$ ?",
+    "etat": "ok",
+    "sig": "19f8thz",
+    "le": "2026-12-23"
+  },
+  "t-c1.q.7z5lnk": {
+    "q": "Quand une suite $(u_n)$ est-elle croissante ?",
+    "etat": "ok",
+    "sig": "8h1d1l",
+    "le": "2026-12-23"
+  },
+  "t-c1.q.ba2ngm": {
+    "q": "Vérifier une propriété pour beaucoup de valeurs de $n$ suffit-il à la démontrer ?",
+    "etat": "ok",
+    "sig": "13q6s7i",
+    "le": "2026-12-23"
+  },
+  "t-c1.q.ct7dyw": {
+    "q": "Quand une suite $(u_n)$ est-elle minorée ?",
+    "etat": "ok",
+    "sig": "kw2pn6",
+    "le": "2026-12-23"
+  },
+  "t-c1.q.ezgr3v": {
+    "q": "Quelle relation de récurrence définit une suite géométrique de raison $q$ ?",
+    "etat": "ok",
+    "sig": "i14od7",
+    "le": "2026-12-23"
+  },
+  "t-c1.q.f5puc6": {
+    "q": "Comment le signe de la raison $r$ donne-t-il le sens de variation d’une suite arithmétique ?",
+    "etat": "ok",
+    "sig": "jsxioa",
+    "le": "2026-12-23"
+  },
+  "t-c1.q.fqno7z": {
+    "q": "Quand une suite est-elle dite monotone ?",
+    "etat": "ok",
+    "sig": "1csykm6",
+    "le": "2026-12-23"
+  },
+  "t-c1.q.nms2jo": {
+    "q": "Comment calcule-t-on une somme de termes consécutifs d’une suite géométrique de raison $q\\neq1$ ?",
+    "etat": "ok",
+    "sig": "1ifgkcy",
+    "le": "2026-12-23"
+  },
+  "t-c1.q.ozq8gc": {
+    "q": "Comment calcule-t-on une somme de termes consécutifs d’une suite arithmétique ?",
+    "etat": "ok",
+    "sig": "o14h2g",
+    "le": "2026-12-23"
+  },
+  "t-c1.q.sfxbe": {
+    "q": "Quelle est la formule explicite d’une suite géométrique de premier terme $u_0$ ?",
+    "etat": "ok",
+    "sig": "6kkl5t",
+    "le": "2026-12-23"
+  },
+  "t-c10.q.1aatt95": {
+    "q": "Quand deux plans sont-ils perpendiculaires ?",
+    "etat": "ok",
+    "sig": "1lh657d",
+    "le": "2026-12-23"
+  },
+  "t-c10.q.1d1fmp1": {
+    "q": "Soit $\\mathcal{D}$ une droite de vecteur directeur $\\vec u$ et $\\mathcal{P}$ un plan de vecteur normal $\\vec n$. Comment savoir si $\\mathcal{D}$ est parallèle à $\\mathcal{P}$ ?",
+    "etat": "ok",
+    "sig": "1w1xanv",
+    "le": "2026-12-23"
+  },
+  "t-c10.q.1ejc0uk": {
+    "q": "Quel vecteur normal prend-on pour le plan passant par $A$ et orthogonal à une droite $\\mathcal{D}$ ?",
+    "etat": "ok",
+    "sig": "rzdstb",
+    "le": "2026-12-23"
+  },
+  "t-c10.q.1k59g2j": {
+    "q": "Le point $A<A>$ appartient-il au plan d’équation $<P>=0$ ?",
+    "etat": "ok",
+    "sig": "8ncoqx",
+    "le": "2026-12-23"
+  },
+  "t-c10.q.1mcazhv": {
+    "q": "Comment trouve-t-on $d$ dans l’équation $ax+by+cz+d=0$ ?",
+    "etat": "ok",
+    "sig": "ktfjdo",
+    "le": "2026-12-23"
+  },
+  "t-c10.q.1na0bq5": {
+    "q": "Comment vérifier qu’un point appartient à une droite donnée par une représentation paramétrique ?",
+    "etat": "ok",
+    "sig": "151a39j",
+    "le": "2026-12-23"
+  },
+  "t-c10.q.1nerdze": {
+    "q": "Donner une représentation paramétrique de la droite passant par $A<A>$ et de vecteur directeur $\\vec u<u>$.",
+    "etat": "ok",
+    "sig": "vargbz",
+    "le": "2026-12-23"
+  },
+  "t-c10.q.1o1p9a6": {
+    "q": "Donner un vecteur normal au plan $2x-y+3z+2=0$.",
+    "etat": "ok",
+    "sig": "ho338w",
+    "le": "2026-12-23"
+  },
+  "t-c10.q.1oh723x": {
+    "q": "Déterminer le point d’intersection de la droite $<D>$ \net du plan d’équation $<P>=0$.",
+    "etat": "ok",
+    "sig": "1kp6xcm",
+    "le": "2026-12-23"
+  },
+  "t-c10.q.1ssnroe": {
+    "q": "Équation du plan passant par $A(3\\,;5\\,;4)$ de vecteur normal $\\vec n\\vcoord{2\\\\-1\\\\2}$ ?",
+    "etat": "ok",
+    "sig": "9tffbo",
+    "le": "2026-12-23"
+  },
+  "t-c10.q.1wfwqmu": {
+    "q": "Quelle est la forme d’une équation cartésienne de plan ?",
+    "etat": "ok",
+    "sig": "8vlg2z",
+    "le": "2026-12-23"
+  },
+  "t-c10.q.dckzv9": {
+    "q": "Quel vecteur normal lit-on dans l’équation de plan $<P>=0$ ?",
+    "etat": "ok",
+    "sig": "2s7g5z",
+    "le": "2026-12-23"
+  },
+  "t-c10.q.eow2sy": {
+    "q": "Quand deux plans sont-ils parallèles ?",
+    "etat": "ok",
+    "sig": "1i6tolm",
+    "le": "2026-12-23"
+  },
+  "t-c10.q.fo6xpx": {
+    "q": "Une droite a-t-elle une seule représentation paramétrique ?",
+    "etat": "ok",
+    "sig": "ap2f8e",
+    "le": "2026-12-23"
+  },
+  "t-c10.q.vy23k4": {
+    "q": "Quel vecteur directeur lit-on dans la représentation paramétrique $<D>\\quad t\\in\\R$ ?",
+    "etat": "ok",
+    "sig": "etqz78",
+    "le": "2026-12-23"
+  },
+  "t-c10.q.xg90d2": {
+    "q": "Comment savoir si une droite et un plan sont sécants ?",
+    "etat": "ok",
+    "sig": "ldyevj",
+    "le": "2026-12-23"
+  },
+  "t-c10.q.ztw51l": {
+    "q": "Représentation paramétrique de $(AB)$ avec $A(1\\,;2\\,;-3)$ et $B(7\\,;2\\,;0)$ ?",
+    "etat": "ok",
+    "sig": "1381rxu",
+    "le": "2026-12-23"
+  },
+  "t-c11.q.118nqyw": {
+    "q": "Quelles sont les dérivées de $\\cos$ et de $\\sin$ ?",
+    "etat": "ok",
+    "sig": "1lnks5q",
+    "le": "2026-12-23"
+  },
+  "t-c11.q.1azabnj": {
+    "q": "Donner le cosinus et le sinus de $\\dfrac\\pi2$, de $\\pi$ et de $\\dfrac{3\\pi}2$.",
+    "etat": "ok",
+    "sig": "1414zmg",
+    "le": "2026-12-23"
+  },
+  "t-c11.q.1k9ut2m": {
+    "q": "Comment sont définis $\\cos(x)$ et $\\sin(x)$ sur le cercle trigonométrique ?",
+    "etat": "ok",
+    "sig": "184s9b1",
+    "le": "2026-12-23"
+  },
+  "t-c11.q.1lr5yr9": {
+    "q": "Que valent $\\cos\\left(\\dfrac\\pi3\\right)$ et $\\sin\\left(\\dfrac\\pi3\\right)$ ?",
+    "etat": "ok",
+    "sig": "1cznp8m",
+    "le": "2026-12-23"
+  },
+  "t-c11.q.1n9jkk1": {
+    "q": "Quand une fonction est-elle paire, et quand est-elle impaire ?",
+    "etat": "ok",
+    "sig": "klf2fb",
+    "le": "2026-12-23"
+  },
+  "t-c11.q.1qoso5e": {
+    "q": "Montrer que $f(x)=1+\\cos(2x)$ est $\\pi$-périodique.",
+    "etat": "ok",
+    "sig": "1q9jan",
+    "le": "2026-12-23"
+  },
+  "t-c11.q.1v1vsqg": {
+    "q": "Quels encadrements et quelle relation vérifient $\\cos(x)$ et $\\sin(x)$ ?",
+    "etat": "ok",
+    "sig": "1lb8a3n",
+    "le": "2026-12-23"
+  },
+  "t-c11.q.1xtfj3u": {
+    "q": "Dériver $f(x)=\\sin(3x+1)$.",
+    "etat": "ok",
+    "sig": "1ujgflr",
+    "le": "2026-12-23"
+  },
+  "t-c11.q.1yscvwr": {
+    "q": "Quelles symétries ont les courbes d’une fonction paire et d’une fonction impaire ?",
+    "etat": "ok",
+    "sig": "1twwynk",
+    "le": "2026-12-23"
+  },
+  "t-c11.q.606vw4": {
+    "q": "Dériver $f(x)=1+\\cos(2x)$.",
+    "etat": "ok",
+    "sig": "1y7nnl9",
+    "le": "2026-12-23"
+  },
+  "t-c11.q.9ewkes": {
+    "q": "Quelles sont les dérivées de $\\cos(u)$ et de $\\sin(u)$ ?",
+    "etat": "ok",
+    "sig": "1q96ht2",
+    "le": "2026-12-23"
+  },
+  "t-c11.q.a0hkrq": {
+    "q": "Résoudre $\\cos(x)>\\dfrac{\\sqrt2}{2}$ dans $[-\\pi\\,;\\pi]$.",
+    "etat": "ok",
+    "sig": "1a0no76",
+    "le": "2026-12-23"
+  },
+  "t-c11.q.f96iti": {
+    "q": "Résoudre $\\cos(x)=\\dfrac{\\sqrt3}{2}$ dans $[-\\pi\\,;\\pi]$.",
+    "etat": "ok",
+    "sig": "1fq650n",
+    "le": "2026-12-23"
+  },
+  "t-c11.q.ipk92z": {
+    "q": "Quelles sont les variations de cosinus sur $[0\\,;\\pi]$ et de sinus sur $\\left[-\\dfrac\\pi2\\,;\\dfrac\\pi2\\right]$ ?",
+    "etat": "ok",
+    "sig": "prjifa",
+    "le": "2026-12-23"
+  },
+  "t-c11.q.j7v4pb": {
+    "q": "Quelle est la période des fonctions cosinus et sinus ?",
+    "etat": "ok",
+    "sig": "c4p1w6",
+    "le": "2026-12-23"
+  },
+  "t-c11.q.jvwdm6": {
+    "q": "Résoudre $\\sin(x)\\leqslant\\dfrac{\\sqrt3}{2}$ dans $[-\\pi\\,;\\pi]$.",
+    "etat": "ok",
+    "sig": "p5b1p2",
+    "le": "2026-12-23"
+  },
+  "t-c11.q.p6y4ev": {
+    "q": "Que valent $\\cos\\left(\\dfrac\\pi4\\right)$ et $\\sin\\left(\\dfrac\\pi4\\right)$ ?",
+    "etat": "ok",
+    "sig": "lswjqz",
+    "le": "2026-12-23"
+  },
+  "t-c11.q.v3mhp7": {
+    "q": "Que valent $\\cos\\left(\\dfrac\\pi6\\right)$ et $\\sin\\left(\\dfrac\\pi6\\right)$ ?",
+    "etat": "ok",
+    "sig": "1vpnhrp",
+    "le": "2026-12-23"
+  },
+  "t-c11.q.vi42ke": {
+    "q": "Pourquoi peut-on étudier cosinus seulement sur $[0\\,;\\pi]$ ?",
+    "etat": "ok",
+    "sig": "1b3gxaw",
+    "le": "2026-12-23"
+  },
+  "t-c11.q.xolhhy": {
+    "q": "La fonction cosinus est-elle paire ou impaire ? Et sinus ?",
+    "etat": "ok",
+    "sig": "2j6peg",
+    "le": "2026-12-23"
+  },
+  "t-c12.q.11vjnqb": {
+    "q": "Comment s’écrivent toutes les primitives de $f$ si $F$ en est une ?",
+    "etat": "ok",
+    "sig": "1p41lr3",
+    "le": "2026-12-23"
+  },
+  "t-c12.q.1881ik3": {
+    "q": "Quelle est une primitive de $u'\\times v'\\circ u$ ?",
+    "etat": "ok",
+    "sig": "36068k",
+    "le": "2026-12-23"
+  },
+  "t-c12.q.1bdt3p7": {
+    "q": "Qu’est-ce qu’une équation différentielle ?",
+    "etat": "ok",
+    "sig": "z7njdt",
+    "le": "2026-12-23"
+  },
+  "t-c12.q.1fznzse": {
+    "q": "Quelle est une primitive de $x^n$ ?",
+    "etat": "ok",
+    "sig": "1ladqfx",
+    "le": "2026-12-23"
+  },
+  "t-c12.q.1irmxmw": {
+    "q": "Combien de primitives de $f$ vérifient $F(x_0)=y_0$ ?",
+    "etat": "ok",
+    "sig": "1w57ykx",
+    "le": "2026-12-23"
+  },
+  "t-c12.q.1lj1rgf": {
+    "q": "Quelles sont les solutions de $y'=ay$ ?",
+    "etat": "ok",
+    "sig": "15i4ps2",
+    "le": "2026-12-23"
+  },
+  "t-c12.q.1mpwdra": {
+    "q": "Qu’est-ce qu’une primitive de $f$ sur $I$ ?",
+    "etat": "ok",
+    "sig": "1661b37",
+    "le": "2026-12-23"
+  },
+  "t-c12.q.1os47ef": {
+    "q": "Quelle est une primitive de $\\dfrac{u'}{u^2}$ ?",
+    "etat": "ok",
+    "sig": "o0zlxf",
+    "le": "2026-12-23"
+  },
+  "t-c12.q.1p5oop3": {
+    "q": "Quelle est une primitive de $u'u^n$ ?",
+    "etat": "ok",
+    "sig": "1v7equr",
+    "le": "2026-12-23"
+  },
+  "t-c12.q.1suv4i2": {
+    "q": "Combien de solutions de $y'=ay+b$ vérifient $f(x_0)=y_0$ ?",
+    "etat": "ok",
+    "sig": "1dqkb89",
+    "le": "2026-12-23"
+  },
+  "t-c12.q.1vw61qy": {
+    "q": "Quelle est une primitive de $u'\\e^u$ ?",
+    "etat": "ok",
+    "sig": "1aw0sjv",
+    "le": "2026-12-23"
+  },
+  "t-c12.q.1xjzasn": {
+    "q": "Quelle est une primitive de $\\dfrac1{x^n}$ ($n\\geqslant2$) ?",
+    "etat": "ok",
+    "sig": "eb4mzl",
+    "le": "2026-12-23"
+  },
+  "t-c12.q.3bssos": {
+    "q": "Comment s’écrivent les solutions de $y'=ay+f$ si $g$ est une solution particulière ?",
+    "etat": "ok",
+    "sig": "7hufd8",
+    "le": "2026-12-23"
+  },
+  "t-c12.q.4r1wtw": {
+    "q": "Comment vérifier que $F$ est une primitive de $f$ ?",
+    "etat": "ok",
+    "sig": "aha3it",
+    "le": "2026-12-23"
+  },
+  "t-c12.q.51xrun": {
+    "q": "Quelles sont des primitives de $\\cos(x)$ et de $\\sin(x)$ ?",
+    "etat": "ok",
+    "sig": "1v4c1eu",
+    "le": "2026-12-23"
+  },
+  "t-c12.q.6eme7l": {
+    "q": "Quelles sont des primitives de $u'\\cos(u)$ et de $u'\\sin(u)$ ?",
+    "etat": "ok",
+    "sig": "21f478",
+    "le": "2026-12-23"
+  },
+  "t-c12.q.a7uo6a": {
+    "q": "Quelle est une primitive de $\\dfrac{u'}{u}$ (avec $u>0$) ?",
+    "etat": "ok",
+    "sig": "1551tsr",
+    "le": "2026-12-23"
+  },
+  "t-c12.q.anju5p": {
+    "q": "Quelle est une primitive de $\\dfrac1x$ sur $]0\\,;+\\infty[$ ?",
+    "etat": "ok",
+    "sig": "1k0x1j5",
+    "le": "2026-12-23"
+  },
+  "t-c12.q.bixe4r": {
+    "q": "Quelle est une primitive de $\\dfrac1{\\sqrt x}$ sur $]0\\,;+\\infty[$ ?",
+    "etat": "ok",
+    "sig": "1jk8y7g",
+    "le": "2026-12-23"
+  },
+  "t-c12.q.idosp9": {
+    "q": "Quelle est une primitive de $\\dfrac{u'}{\\sqrt u}$ ?",
+    "etat": "ok",
+    "sig": "1ftquj7",
+    "le": "2026-12-23"
+  },
+  "t-c12.q.mthupk": {
+    "q": "Quelle est l’équation homogène associée à $y'=ay+b$ ?",
+    "etat": "ok",
+    "sig": "13srprg",
+    "le": "2026-12-23"
+  },
+  "t-c12.q.xoznme": {
+    "q": "Quelles sont les solutions de $y'=ay+b$ ($a\\neq0$) ?",
+    "etat": "ok",
+    "sig": "sb3p8d",
+    "le": "2026-12-23"
+  },
+  "t-c12.q.yq7u1c": {
+    "q": "Quelle est la solution constante de $y'=ay+b$ ($a\\neq0$) ?",
+    "etat": "ok",
+    "sig": "2km8p6",
+    "le": "2026-12-23"
+  },
+  "t-c12.q.zwukw0": {
+    "q": "Quelles fonctions admettent des primitives ?",
+    "etat": "ok",
+    "sig": "1j79n6c",
+    "le": "2026-12-23"
+  },
+  "t-c13.q.180l3s8": {
+    "q": "Comment définit-on $n!$, et que vaut $0!$ ?",
+    "etat": "ok",
+    "sig": "7orcwg",
+    "le": "2026-12-23"
+  },
+  "t-c13.q.18llxpm": {
+    "q": "Qu’est-ce qu’un arrangement de $k$ éléments parmi $n$ ?",
+    "etat": "ok",
+    "sig": "cu78rc",
+    "le": "2026-12-23"
+  },
+  "t-c13.q.19cne36": {
+    "q": "Combien y a-t-il d’arrangements de $k$ éléments parmi $n$ ?",
+    "etat": "ok",
+    "sig": "17ddydm",
+    "le": "2026-12-23"
+  },
+  "t-c13.q.1kg4028": {
+    "q": "Que dit le principe additif ?",
+    "etat": "ok",
+    "sig": "1u133rd",
+    "le": "2026-12-23"
+  },
+  "t-c13.q.1lcikoe": {
+    "q": "Que valent $\\dbinom n0$, $\\dbinom n1$ et $\\dbinom nn$ ?",
+    "etat": "ok",
+    "sig": "8nucrm",
+    "le": "2026-12-23"
+  },
+  "t-c13.q.1n5iavy": {
+    "q": "Quelle est la formule de $\\dbinom nk$ ?",
+    "etat": "ok",
+    "sig": "1sth5gl",
+    "le": "2026-12-23"
+  },
+  "t-c13.q.1qr79q0": {
+    "q": "Que dit la relation de Pascal ?",
+    "etat": "ok",
+    "sig": "m2dqkd",
+    "le": "2026-12-23"
+  },
+  "t-c13.q.1rg1p8l": {
+    "q": "Combien y a-t-il de $k$-uplets d’un ensemble à $n$ éléments (avec répétition) ?",
+    "etat": "ok",
+    "sig": "1sjrdkx",
+    "le": "2026-12-23"
+  },
+  "t-c13.q.1tr7ui0": {
+    "q": "Quelles deux questions permettent de choisir la bonne formule de dénombrement ?",
+    "etat": "ok",
+    "sig": "rz2w4w",
+    "le": "2026-12-23"
+  },
+  "t-c13.q.4anm3a": {
+    "q": "Qu’est-ce qu’une combinaison de $k$ éléments d’un ensemble $E$ ?",
+    "etat": "ok",
+    "sig": "hxywxi",
+    "le": "2026-12-23"
+  },
+  "t-c13.q.5md5f3": {
+    "q": "Dans un $k$-uplet, l’ordre compte-t-il ?",
+    "etat": "ok",
+    "sig": "r60imi",
+    "le": "2026-12-23"
+  },
+  "t-c13.q.6neelc": {
+    "q": "Quelle est la propriété de symétrie des coefficients binomiaux ?",
+    "etat": "ok",
+    "sig": "2ml31l",
+    "le": "2026-12-23"
+  },
+  "t-c13.q.myybqn": {
+    "q": "Combien un ensemble à $n$ éléments a-t-il de parties ?",
+    "etat": "ok",
+    "sig": "lw2w9t",
+    "le": "2026-12-23"
+  },
+  "t-c13.q.o2sge2": {
+    "q": "Qu’est-ce que le produit cartésien $E\\times F$ ?",
+    "etat": "ok",
+    "sig": "193apnd",
+    "le": "2026-12-23"
+  },
+  "t-c13.q.ts8kky": {
+    "q": "Que dit le principe multiplicatif ?",
+    "etat": "ok",
+    "sig": "6d2u94",
+    "le": "2026-12-23"
+  },
+  "t-c13.q.woxws8": {
+    "q": "Combien y a-t-il de permutations d’un ensemble à $n$ éléments ?",
+    "etat": "ok",
+    "sig": "17zrwr0",
+    "le": "2026-12-23"
+  },
+  "t-c13.q.yp7w7j": {
+    "q": "Qu’est-ce que le cardinal d’un ensemble fini ?",
+    "etat": "ok",
+    "sig": "18x20fb",
+    "le": "2026-12-23"
+  },
+  "t-c14.q.12vavp6": {
+    "q": "Que se passe-t-il pour $V(M_n)$ quand $n$ augmente ?",
+    "etat": "ok",
+    "sig": "1v46y1o",
+    "le": "2026-12-23"
+  },
+  "t-c14.q.131emw9": {
+    "q": "Que valent $V(X+Y)$  et $V(aX+b)$ avec $X$ et $Y$ indépendantes?",
+    "etat": "ok",
+    "sig": "17oajv2",
+    "le": "2026-12-23"
+  },
+  "t-c14.q.1au9l94": {
+    "q": "Qu’est-ce qu’un échantillon de taille $n$ de la loi de $X$ ?",
+    "etat": "ok",
+    "sig": "1r0370a",
+    "le": "2026-12-23"
+  },
+  "t-c14.q.1jcpu7g": {
+    "q": "Comment retrouver $E(X)=np$ pour $X$ suit $\\mathcal{B}(n,p)$ ?",
+    "etat": "ok",
+    "sig": "ml0dy",
+    "le": "2026-12-23"
+  },
+  "t-c14.q.1og0be8": {
+    "q": "Que valent $E(X+Y)$ et $E(aX+b)$ ?",
+    "etat": "ok",
+    "sig": "1663pbp",
+    "le": "2026-12-23"
+  },
+  "t-c14.q.1xew92s": {
+    "q": "Comment sont définies la somme $S_n$ et la moyenne $M_n$ d’un échantillon ?",
+    "etat": "ok",
+    "sig": "38ndzb",
+    "le": "2026-12-23"
+  },
+  "t-c14.q.1y77dm7": {
+    "q": "Comment calculer $P(X+Y=k)$ si $X$ et $Y$ sont indépendantes ?",
+    "etat": "ok",
+    "sig": "qd56m2",
+    "le": "2026-12-23"
+  },
+  "t-c14.q.bcc3yu": {
+    "q": "$E(X)=5$ et $V(X)=4$. Que valent $E(2X+3)$ et $V(2X+3)$ ?",
+    "etat": "ok",
+    "sig": "2lyweh",
+    "le": "2026-12-23"
+  },
+  "t-c14.q.bjqaf3": {
+    "q": "Que valent $E(S_n)$ et $V(S_n)$ ?",
+    "etat": "ok",
+    "sig": "13y2uvs",
+    "le": "2026-12-23"
+  },
+  "t-c14.q.dbso8q": {
+    "q": "Que valent $V(-X)$ et $V(X+b)$ ?",
+    "etat": "ok",
+    "sig": "1mp868z",
+    "le": "2026-12-23"
+  },
+  "t-c14.q.f5qvqr": {
+    "q": "Que valent $E(M_n)$ et $V(M_n)$ ?",
+    "etat": "ok",
+    "sig": "1bju7ga",
+    "le": "2026-12-23"
+  },
+  "t-c14.q.ywa122": {
+    "q": "La formule $V(X+Y)=V(X)+V(Y)$ est-elle toujours vraie ?",
+    "etat": "ok",
+    "sig": "1dibsa6",
+    "le": "2026-12-23"
+  },
+  "t-c15.q.14b8vma": {
+    "q": "Que dit la loi des grands nombres ?",
+    "etat": "ok",
+    "sig": "e4d45d",
+    "le": "2026-12-23"
+  },
+  "t-c15.q.16bh1g1": {
+    "q": "Avec $V(X)=65$ et $\\delta=3$, à partir de quel $n$ a-t-on $\\dfrac{V(X)}{n\\delta^2}<0{,}01$ ?",
+    "etat": "ok",
+    "sig": "113m6px",
+    "le": "2026-12-23"
+  },
+  "t-c15.q.1bj95n4": {
+    "q": "Avec $V(M_{50})=1{,}3$, majorer $P\\big(|M_{50}-22|\\geqslant3\\big)$.",
+    "etat": "ok",
+    "sig": "urj6h2",
+    "le": "2026-12-23"
+  },
+  "t-c15.q.1cb3mqr": {
+    "q": "Comment passer de $P(|M_n-\\mu|\\geqslant\\delta)\\leqslant\\alpha$ à une minoration de $P(\\mu-\\delta<M_n<\\mu+\\delta)$ ?",
+    "etat": "ok",
+    "sig": "8paj0m",
+    "le": "2026-12-23"
+  },
+  "t-c15.q.1juj07a": {
+    "q": "Comment trouver $n$ pour que $P\\big(|M_n-E(X)|\\geqslant\\delta\\big)<\\alpha$ ?",
+    "etat": "ok",
+    "sig": "dxe4xm",
+    "le": "2026-12-23"
+  },
+  "t-c15.q.1mhsjw4": {
+    "q": "Que dit l’inégalité de concentration pour la moyenne $M_n$ d’un échantillon ?",
+    "etat": "ok",
+    "sig": "1pc16fm",
+    "le": "2026-12-23"
+  },
+  "t-c15.q.1mvlh8u": {
+    "q": "D’où vient l’inégalité de concentration ?",
+    "etat": "ok",
+    "sig": "10u5wj6",
+    "le": "2026-12-23"
+  },
+  "t-c15.q.1xfy6zl": {
+    "q": "L’inégalité de Bienaymé-Tchebychev donne-t-elle une valeur exacte ?",
+    "etat": "ok",
+    "sig": "150ort1",
+    "le": "2026-12-23"
+  },
+  "t-c15.q.bovk3i": {
+    "q": "$E(X)=22$ et $V(X)=65$. Que valent $E(M_{50})$ et $V(M_{50})$ ?",
+    "etat": "ok",
+    "sig": "jo9gve",
+    "le": "2026-12-23"
+  },
+  "t-c15.q.g9yoxk": {
+    "q": "Que dit l’inégalité de Bienaymé-Tchebychev ?",
+    "etat": "ok",
+    "sig": "1emzh46",
+    "le": "2026-12-23"
+  },
+  "t-c15.q.lvsss6": {
+    "q": "Que donne Bienaymé-Tchebychev avec $\\delta=k\\,\\sigma(X)$ ?",
+    "etat": "ok",
+    "sig": "13lhqbb",
+    "le": "2026-12-23"
+  },
+  "t-c15.q.ow6m2g": {
+    "q": "En déduire une minoration de $P(19<M_{50}<25)$.",
+    "etat": "ok",
+    "sig": "sc6xmw",
+    "le": "2026-12-23"
+  },
+  "t-c15.q.yeplld": {
+    "q": "Comment interpréter la loi des grands nombres ?",
+    "etat": "ok",
+    "sig": "1ikw2nt",
+    "le": "2026-12-23"
+  },
+  "t-c16.q.19nkn97": {
+    "q": "Que valent $\\displaystyle\\int_a^a f(x)\\,dx$ et $\\displaystyle\\int_b^a f(x)\\,dx$ ?",
+    "etat": "ok",
+    "sig": "1wusaeg",
+    "le": "2026-12-23"
+  },
+  "t-c16.q.1gtin9b": {
+    "q": "Quelle est la formule d’intégration par parties ?",
+    "etat": "ok",
+    "sig": "1vgxuun",
+    "le": "2026-12-23"
+  },
+  "t-c16.q.1jda6kn": {
+    "q": "Qu’est-ce que l’unité d’aire dans un repère orthogonal ?",
+    "etat": "ok",
+    "sig": "1099s8y",
+    "le": "2026-12-23"
+  },
+  "t-c16.q.1norc6b": {
+    "q": "Que dit la relation de Chasles pour les intégrales ?",
+    "etat": "ok",
+    "sig": "1jjt28e",
+    "le": "2026-12-23"
+  },
+  "t-c16.q.1px8n8y": {
+    "q": "Soient $f$ et $g$ deux fonctions continues telles que $f\\leqslant g$ sur $[a\\,;b]$. Comment comparer leurs intégrales de $a$ à $b$ ?",
+    "etat": "ok",
+    "sig": "1j8ig3b",
+    "le": "2026-12-23"
+  },
+  "t-c16.q.1s926ey": {
+    "q": "Que représente $\\displaystyle\\int_a^b f(x)\\,dx$ pour $f$ continue et positive ?",
+    "etat": "ok",
+    "sig": "1tsq6p3",
+    "le": "2026-12-23"
+  },
+  "t-c16.q.5rb3pq": {
+    "q": "Comment calcule-t-on $\\displaystyle\\int_a^b f(x)\\,dx$ avec une primitive $F$ ?",
+    "etat": "ok",
+    "sig": "1o0b4ks",
+    "le": "2026-12-23"
+  },
+  "t-c16.q.8njwzi": {
+    "q": "Comment calculer l’aire entre deux courbes avec $g\\geqslant f$ sur $[a\\,;b]$ ?",
+    "etat": "ok",
+    "sig": "1607asp",
+    "le": "2026-12-23"
+  },
+  "t-c16.q.jv6yw6": {
+    "q": "Si $f\\geqslant0$ sur $[a\\,;b]$ avec $a\\leqslant b$, quel est le signe de l’intégrale ?",
+    "etat": "ok",
+    "sig": "1d93v6q",
+    "le": "2026-12-23"
+  },
+  "t-c16.q.nj881i": {
+    "q": "Quelle est la formule de la valeur moyenne de $f$ sur $[a\\,;b]$ ?",
+    "etat": "ok",
+    "sig": "1469lfu",
+    "le": "2026-12-23"
+  },
+  "t-c16.q.qw4cg4": {
+    "q": "Quelle est la fonction $F(x)=\\displaystyle\\int_a^x f(t)\\,dt$ ?",
+    "etat": "ok",
+    "sig": "1ph3j1u",
+    "le": "2026-12-23"
+  },
+  "t-c16.q.ve3s1c": {
+    "q": "Que représente l’intégrale d’une fonction négative sur $[a\\,;b]$ ?",
+    "etat": "ok",
+    "sig": "mec0hv",
+    "le": "2026-12-23"
+  },
+  "t-c16.q.xp40kv": {
+    "q": "Que dit la linéarité de l’intégrale ?",
+    "etat": "ok",
+    "sig": "1d2tjis",
+    "le": "2026-12-23"
+  },
+  "t-c16.x.integ.chasles": {
+    "q": "Énoncez la relation de Chasles pour les intégrales.",
+    "etat": "ok",
+    "sig": "1y6ed4i",
+    "le": "2026-12-23"
+  },
+  "t-c16.x.integ.def": {
+    "q": "Pour $f$ continue et positive sur $[a\\,;b]$, que représente $\\displaystyle\\int_a^b f(x)\\,\\mathrm dx$ ?",
+    "etat": "ok",
+    "sig": "x6oe89",
+    "le": "2026-12-23"
+  },
+  "t-c16.x.integ.moy": {
+    "q": "Définition de la valeur moyenne de $f$ sur $[a\\,;b]$ ?",
+    "etat": "ok",
+    "sig": "hr1xgs",
+    "le": "2026-12-23"
+  },
+  "t-c16.x.integ.prim": {
+    "q": "Comment calcule-t-on $\\displaystyle\\int_a^b f(x)\\,\\mathrm dx$ à l’aide d’une primitive ?",
+    "etat": "ok",
+    "sig": "tibjxy",
+    "le": "2026-12-23"
+  },
+  "t-c16.x.integ.q1": {
+    "q": "Calculer $\\displaystyle\\int_0^1x^2\\,\\mathrm dx$.",
+    "etat": "ok",
+    "sig": "im1gju",
+    "le": "2026-12-23"
+  },
+  "t-c16.x.integ.q2": {
+    "q": "Calculer $\\displaystyle\\int_1^e\\frac1x\\,\\mathrm dx$.",
+    "etat": "ok",
+    "sig": "w5eh1w",
+    "le": "2026-12-23"
+  },
+  "t-c16.x.integ.q3": {
+    "q": "Valeur moyenne de $x\\mapsto2x$ sur $[0\\,;3]$ ?",
+    "etat": "ok",
+    "sig": "11uq3zv",
+    "le": "2026-12-23"
+  },
+  "t-c16.x.integ.riem": {
+    "q": "Comment approcher une intégrale par la méthode des rectangles ?",
+    "etat": "ok",
+    "sig": "38jtr4",
+    "le": "2026-12-23"
+  },
+  "t-c16.x.integ.signe": {
+    "q": "Que se passe-t-il si $f$ change de signe sur $[a\\,;b]$ ?",
+    "etat": "ok",
+    "sig": "1fc3les",
+    "le": "2026-12-23"
+  },
+  "t-c16.x.integ.v1": {
+    "q": "\\int_a^b f(x)g(x)\\,\\mathrm dx=\\int_a^b f(x)\\,\\mathrm dx\\times\\int_a^b g(x)\\,\\mathrm dx",
+    "etat": "ok",
+    "sig": "r52e9c",
+    "le": "2026-12-23"
+  },
+  "t-c16.x.integ.v2": {
+    "q": "\\int_0^{\\pi}\\sin x\\,\\mathrm dx=2",
+    "etat": "ok",
+    "sig": "1a5y6qj",
+    "le": "2026-12-23"
+  },
+  "t-c2.q.11om1pu": {
+    "q": "Quelle est la limite de $\\sqrt{n}$ en $+\\infty$ ?",
+    "etat": "ok",
+    "sig": "p5wedk",
+    "le": "2026-12-23"
+  },
+  "t-c2.q.1autnm6": {
+    "q": "Quelle méthode utilise-t-on souvent pour lever une indétermination ?",
+    "etat": "ok",
+    "sig": "1hx2mem",
+    "le": "2026-12-23"
+  },
+  "t-c2.q.1cy1cj7": {
+    "q": "Que dit le théorème des gendarmes ?",
+    "etat": "ok",
+    "sig": "1nh7z4u",
+    "le": "2026-12-23"
+  },
+  "t-c2.q.1d0diwi": {
+    "q": "Quelles sont les deux façons pour une suite d’être divergente ?",
+    "etat": "ok",
+    "sig": "skroym",
+    "le": "2026-12-23"
+  },
+  "t-c2.q.1ku7z7x": {
+    "q": "Si $\\lim\\limits_{n\\to+\\infty}u_n=\\ell\\neq0$ et $\\lim\\limits_{n\\to+\\infty}v_n=0$, que vaut la limite de $\\dfrac{u_n}{v_n}$ ?",
+    "etat": "ok",
+    "sig": "4o9xof",
+    "le": "2026-12-23"
+  },
+  "t-c2.q.1lytdvn": {
+    "q": "Quelle différence entre une suite convergente et une suite divergente ?",
+    "etat": "ok",
+    "sig": "1f65xga",
+    "le": "2026-12-23"
+  },
+  "t-c2.q.1t1ybu9": {
+    "q": "Une suite convergente peut-elle avoir deux limites ?",
+    "etat": "ok",
+    "sig": "z091hy",
+    "le": "2026-12-23"
+  },
+  "t-c2.q.1u7iqnq": {
+    "q": "Quelles formes indéterminées peuvent apparaître dans un quotient ?",
+    "etat": "ok",
+    "sig": "szpz2o",
+    "le": "2026-12-23"
+  },
+  "t-c2.q.1w149b6": {
+    "q": "Quelle forme indéterminée peut apparaître dans un produit ?",
+    "etat": "ok",
+    "sig": "u8h1wg",
+    "le": "2026-12-23"
+  },
+  "t-c2.q.1wljkmv": {
+    "q": "Quelle est la limite de $\\dfrac{1}{\\sqrt n}$ en $+\\infty$ ?",
+    "etat": "ok",
+    "sig": "o7j31p",
+    "le": "2026-12-23"
+  },
+  "t-c2.q.8cyow9": {
+    "q": "Le théorème de convergence monotone donne-t-il la valeur de la limite ?",
+    "etat": "ok",
+    "sig": "uem6yh",
+    "le": "2026-12-23"
+  },
+  "t-c2.q.ane0di": {
+    "q": "Quelle est la limite de $n^k$ en $+\\infty$ ($k\\in\\N^*$) ?",
+    "etat": "ok",
+    "sig": "9wq8jr",
+    "le": "2026-12-23"
+  },
+  "t-c2.q.fgsdjq": {
+    "q": "Que signifie $\\lim\\limits_{n\\to+\\infty}u_n=+\\infty$ ?",
+    "etat": "ok",
+    "sig": "d0j9xn",
+    "le": "2026-12-23"
+  },
+  "t-c2.q.ifzy4e": {
+    "q": "Que signifie $\\lim\\limits_{n\\to+\\infty}u_n=\\ell$ ?",
+    "etat": "ok",
+    "sig": "1mebzg",
+    "le": "2026-12-23"
+  },
+  "t-c2.q.p2kcg1": {
+    "q": "Quelle forme indéterminée peut apparaître dans une somme ?",
+    "etat": "ok",
+    "sig": "pzdz4b",
+    "le": "2026-12-23"
+  },
+  "t-c2.q.q72t2": {
+    "q": "Quelle est la limite de $q^n$ selon la valeur de $q$ ?",
+    "etat": "ok",
+    "sig": "ag0ern",
+    "le": "2026-12-23"
+  },
+  "t-c2.q.qh8zrl": {
+    "q": "Que dit le théorème de comparaison pour une limite $+\\infty$ ?",
+    "etat": "ok",
+    "sig": "j2352h",
+    "le": "2026-12-23"
+  },
+  "t-c2.q.spzfir": {
+    "q": "Que dit le théorème de comparaison pour une limite $-\\infty$ ?",
+    "etat": "ok",
+    "sig": "ukd9qs",
+    "le": "2026-12-23"
+  },
+  "t-c2.q.sth3vn": {
+    "q": "Quelle est la limite de $\\dfrac{1}{n^k}$ en $+\\infty$ ($k\\in\\N^*$) ?",
+    "etat": "ok",
+    "sig": "16h3f5o",
+    "le": "2026-12-23"
+  },
+  "t-c2.q.yjzknc": {
+    "q": "Que dit le théorème de convergence monotone ?",
+    "etat": "ok",
+    "sig": "1ekbljq",
+    "le": "2026-12-23"
+  },
+  "t-c2.x.suites.conv": {
+    "q": "Que signifie « la suite $(u_n)$ converge vers $\\ell$ » ?",
+    "etat": "ok",
+    "sig": "17hine3",
+    "le": "2026-12-23"
+  },
+  "t-c2.x.suites.gend": {
+    "q": "Énoncez le théorème des gendarmes.",
+    "etat": "ok",
+    "sig": "1wse249",
+    "le": "2026-12-23"
+  },
+  "t-c2.x.suites.inf": {
+    "q": "Que signifie « la suite $(u_n)$ tend vers $+\\infty$ » ?",
+    "etat": "ok",
+    "sig": "10z1j20",
+    "le": "2026-12-23"
+  },
+  "t-c2.x.suites.mono": {
+    "q": "Énoncez le théorème de convergence monotone.",
+    "etat": "ok",
+    "sig": "1q4a526",
+    "le": "2026-12-23"
+  },
+  "t-c2.x.suites.p1": {
+    "q": "Touchez le point qui représente $u_3$ pour $u_0=0$ et $u_{n+1}=0{,}5\\,u_n+2$.",
+    "etat": "ok",
+    "sig": "zbpz56",
+    "le": "2026-12-23"
+  },
+  "t-c2.x.suites.q1": {
+    "q": "Déterminer $\\lim\\limits_{n\\to+\\infty}\\dfrac{2n^2-3n+1}{n^2+5}$.",
+    "etat": "ok",
+    "sig": "dz5lgy",
+    "le": "2026-12-23"
+  },
+  "t-c2.x.suites.q2": {
+    "q": "La suite $\\left((-1)^n\\right)$ par exemple.",
+    "etat": "ok",
+    "sig": "1cwx3e0",
+    "le": "2026-12-23"
+  },
+  "t-c2.x.suites.q3": {
+    "q": "Déterminer $\\lim\\limits_{n\\to+\\infty}\\left(3-0{,}8^n\\right)$.",
+    "etat": "ok",
+    "sig": "yy5ffm",
+    "le": "2026-12-23"
+  },
+  "t-c2.x.suites.qn": {
+    "q": "Limite de $q^n$ selon les valeurs de $q$ ?",
+    "etat": "ok",
+    "sig": "84ttzz",
+    "le": "2026-12-23"
+  },
+  "t-c2.x.suites.v1": {
+    "q": "(u_n)\\text{ croissante}\\implies\\lim_{n\\to+\\infty}u_n=+\\infty",
+    "etat": "ok",
+    "sig": "15c9vg0",
+    "le": "2026-12-23"
+  },
+  "t-c2.x.suites.v2": {
+    "q": "(u_n)\\text{ croissante et majorée par }4\\implies\\lim_{n\\to+\\infty}u_n=4",
+    "etat": "ok",
+    "sig": "1fx9a68",
+    "le": "2026-12-23"
+  },
+  "t-c2.x.suites.v3": {
+    "q": "\\lim_{n\\to+\\infty}u_n=+\\infty\\implies(u_n)\\text{ croissante}",
+    "etat": "ok",
+    "sig": "1etbjxl",
+    "le": "2026-12-23"
+  },
+  "t-c3.q.10hlb8p": {
+    "q": "Quelle est la dérivée d’un quotient $\\dfrac{u}{v}$ ?",
+    "etat": "ok",
+    "sig": "4ssggq",
+    "le": "2026-12-23"
+  },
+  "t-c3.q.180cv9y": {
+    "q": "Quelle est la dérivée de la composée $u\\circ v$ ?",
+    "etat": "ok",
+    "sig": "4cujro",
+    "le": "2026-12-23"
+  },
+  "t-c3.q.19eggs8": {
+    "q": "Quelle est la dérivée de $\\sqrt{x}$ ?",
+    "etat": "ok",
+    "sig": "bi4w19",
+    "le": "2026-12-23"
+  },
+  "t-c3.q.1b57nmt": {
+    "q": "Donner trois caractérisations d’une fonction convexe sur $I$.",
+    "etat": "ok",
+    "sig": "1aq68v5",
+    "le": "2026-12-23"
+  },
+  "t-c3.q.1c13p7y": {
+    "q": "Quelle est la dérivée de $\\e^{u}$ ?",
+    "etat": "ok",
+    "sig": "uioocp",
+    "le": "2026-12-23"
+  },
+  "t-c3.q.1ekyubh": {
+    "q": "Quelle est la dérivée de $\\dfrac{1}{u^n}$ (avec $u\\neq0$) ?",
+    "etat": "ok",
+    "sig": "ed6lkm",
+    "le": "2026-12-23"
+  },
+  "t-c3.q.1k1iz6i": {
+    "q": "Quel lien entre le signe de $f'$ et les variations de $f$ ?",
+    "etat": "ok",
+    "sig": "1t31doi",
+    "le": "2026-12-23"
+  },
+  "t-c3.q.1q31lgl": {
+    "q": "Qu’est-ce que la dérivée seconde $f''$ ?",
+    "etat": "ok",
+    "sig": "1o1h2jp",
+    "le": "2026-12-23"
+  },
+  "t-c3.q.1q8wds1": {
+    "q": "Comment repérer un point d’inflexion avec $f''$ ?",
+    "etat": "ok",
+    "sig": "toj39x",
+    "le": "2026-12-23"
+  },
+  "t-c3.q.1rfhppu": {
+    "q": "Quelle est la dérivée de $x^n$ ($n\\in\\N^*$) ?",
+    "etat": "ok",
+    "sig": "1sbdr3k",
+    "le": "2026-12-23"
+  },
+  "t-c3.q.1wmja30": {
+    "q": "Donner trois caractérisations d’une fonction concave sur $I$.",
+    "etat": "ok",
+    "sig": "1ceiupk",
+    "le": "2026-12-23"
+  },
+  "t-c3.q.a6h9wx": {
+    "q": "Quelle est la dérivée de $\\dfrac{1}{u}$ (avec $u\\neq0$) ?",
+    "etat": "ok",
+    "sig": "rshjdc",
+    "le": "2026-12-23"
+  },
+  "t-c3.q.c5ttvn": {
+    "q": "Quelle est la dérivée de $\\dfrac{1}{x^n}$ ?",
+    "etat": "ok",
+    "sig": "139wgkf",
+    "le": "2026-12-23"
+  },
+  "t-c3.q.hgyrqj": {
+    "q": "Quelle est la dérivée d’un produit $uv$ ?",
+    "etat": "ok",
+    "sig": "12f05fj",
+    "le": "2026-12-23"
+  },
+  "t-c3.q.ma6gg3": {
+    "q": "Quelle est la dérivée de $u^n$ ?",
+    "etat": "ok",
+    "sig": "1gnxxdr",
+    "le": "2026-12-23"
+  },
+  "t-c3.q.nc3wo4": {
+    "q": "Quelle est l’équation de la tangente à $\\mathcal{C}_f$ au point d’abscisse $a$ ?",
+    "etat": "ok",
+    "sig": "2vqh10",
+    "le": "2026-12-23"
+  },
+  "t-c3.q.o65fow": {
+    "q": "Quelle est la dérivée de $\\sqrt{u}$ (avec $u>0$) ?",
+    "etat": "ok",
+    "sig": "g9icyr",
+    "le": "2026-12-23"
+  },
+  "t-c3.q.pyqbkp": {
+    "q": "Qu’est-ce qu’un point d’inflexion ?",
+    "etat": "ok",
+    "sig": "xxknty",
+    "le": "2026-12-23"
+  },
+  "t-c3.q.sg8w7c": {
+    "q": "Quelle est la dérivée de $x\\mapsto g(ax+b)$ ?",
+    "etat": "ok",
+    "sig": "vx1cii",
+    "le": "2026-12-23"
+  },
+  "t-c3.q.vni02v": {
+    "q": "Quelle est la dérivée de $\\dfrac1x$ ?",
+    "etat": "ok",
+    "sig": "2eyv1h",
+    "le": "2026-12-23"
+  },
+  "t-c3.q.vnxbef": {
+    "q": "Comment est définie la composée $u\\circ v$ ?",
+    "etat": "ok",
+    "sig": "febycn",
+    "le": "2026-12-23"
+  },
+  "t-c4.q.108zldw": {
+    "q": "Quand la courbe de $f$ admet-elle une asymptote horizontale en $+\\infty$ ?",
+    "etat": "ok",
+    "sig": "1ezwuho",
+    "le": "2026-12-23"
+  },
+  "t-c4.q.1f7cjs1": {
+    "q": "Quelles sont les limites de $x^n$ en $-\\infty$ ?",
+    "etat": "ok",
+    "sig": "1sldc63",
+    "le": "2026-12-23"
+  },
+  "t-c4.q.1k6yids": {
+    "q": "Que dit le théorème des gendarmes pour les fonctions ?",
+    "etat": "ok",
+    "sig": "1baohkv",
+    "le": "2026-12-23"
+  },
+  "t-c4.q.1lj67jp": {
+    "q": "Que signifie $\\lim\\limits_{x\\to+\\infty}f(x)=\\ell$ ?",
+    "etat": "ok",
+    "sig": "1ep3f0j",
+    "le": "2026-12-23"
+  },
+  "t-c4.q.1n0e35o": {
+    "q": "Quelle est la limite de $\\sqrt{x}$ en $+\\infty$ ?",
+    "etat": "ok",
+    "sig": "1cb47sg",
+    "le": "2026-12-23"
+  },
+  "t-c4.q.1o9a4op": {
+    "q": "Quelles sont les limites de $\\e^x$ en $-\\infty$ et en $+\\infty$ ?",
+    "etat": "ok",
+    "sig": "gtvc40",
+    "le": "2026-12-23"
+  },
+  "t-c4.q.1pfaqie": {
+    "q": "Que dit le théorème de minoration en $+\\infty$ ?",
+    "etat": "ok",
+    "sig": "1iukwwe",
+    "le": "2026-12-23"
+  },
+  "t-c4.q.1q70ifw": {
+    "q": "Que valent $\\lim\\limits_{x\\to+\\infty}\\dfrac{\\e^x}{x^n}$ et $\\lim\\limits_{x\\to-\\infty}x^n\\e^x$ ?",
+    "etat": "ok",
+    "sig": "1pe3pit",
+    "le": "2026-12-23"
+  },
+  "t-c4.q.3derd": {
+    "q": "Quelles sont les quatre formes indéterminées ?",
+    "etat": "ok",
+    "sig": "11hjeab",
+    "le": "2026-12-23"
+  },
+  "t-c4.q.e9spt3": {
+    "q": "Quelles sont les limites de $\\dfrac1x$ en $-\\infty$ et en $+\\infty$ ?",
+    "etat": "ok",
+    "sig": "18h9ymg",
+    "le": "2026-12-23"
+  },
+  "t-c4.q.j7of56": {
+    "q": "Que dit le théorème de majoration en $+\\infty$ ?",
+    "etat": "ok",
+    "sig": "7mixu3",
+    "le": "2026-12-23"
+  },
+  "t-c4.q.jn5xm5": {
+    "q": "Que signifie $\\lim\\limits_{x\\to+\\infty}f(x)=+\\infty$ ?",
+    "etat": "ok",
+    "sig": "p7fiyj",
+    "le": "2026-12-23"
+  },
+  "t-c4.q.m70chd": {
+    "q": "Que signifie la notation $\\lim\\limits_{x\\to a^+}f(x)$ ?",
+    "etat": "ok",
+    "sig": "1kpezo0",
+    "le": "2026-12-23"
+  },
+  "t-c4.q.n35ryg": {
+    "q": "Quand la courbe de $f$ admet-elle une asymptote verticale ?",
+    "etat": "ok",
+    "sig": "1t21y8s",
+    "le": "2026-12-23"
+  },
+  "t-c4.q.s87dz4": {
+    "q": "Comment lever une indétermination pour un polynôme ou une fraction rationnelle en l’infini ?",
+    "etat": "ok",
+    "sig": "1p85ho0",
+    "le": "2026-12-23"
+  },
+  "t-c4.x.limites.asyH": {
+    "q": "Quand dit-on que la droite $y=\\ell$ est asymptote horizontale à $\\mathcal{C}_f$ en $+\\infty$ ?",
+    "etat": "ok",
+    "sig": "ul8lz1",
+    "le": "2026-12-23"
+  },
+  "t-c4.x.limites.asyV": {
+    "q": "Quand dit-on que la droite $x=a$ est asymptote verticale à $\\mathcal{C}_f$ ?",
+    "etat": "ok",
+    "sig": "qz9jfr",
+    "le": "2026-12-23"
+  },
+  "t-c4.x.limites.cc": {
+    "q": "Croissances comparées, que valent $\\lim\\limits_{x\\to+\\infty}\\dfrac{e^x}{x^n}$ et $\\lim\\limits_{x\\to+\\infty}\\dfrac{\\ln x}{x^n}$ ?",
+    "etat": "ok",
+    "sig": "rh10pw",
+    "le": "2026-12-23"
+  },
+  "t-c4.x.limites.comp": {
+    "q": "Énoncez le théorème sur la limite d’une fonction composée.",
+    "etat": "ok",
+    "sig": "11vi65k",
+    "le": "2026-12-23"
+  },
+  "t-c4.x.limites.gend": {
+    "q": "Énoncez le théorème des gendarmes pour les fonctions.",
+    "etat": "ok",
+    "sig": "gju0lg",
+    "le": "2026-12-23"
+  },
+  "t-c4.x.limites.q1": {
+    "q": "Déterminer $\\lim\\limits_{x\\to+\\infty}\\left(x^2-3x\\right)$.",
+    "etat": "ok",
+    "sig": "5lwgnv",
+    "le": "2026-12-23"
+  },
+  "t-c4.x.limites.q2": {
+    "q": "Déterminer $\\lim\\limits_{x\\to+\\infty}\\dfrac{e^x}{x^3}$.",
+    "etat": "ok",
+    "sig": "uen7gm",
+    "le": "2026-12-23"
+  },
+  "t-c4.x.limites.q3": {
+    "q": "Déterminer $\\lim\\limits_{x\\to0^-}\\dfrac{1}{x}$.",
+    "etat": "ok",
+    "sig": "16cwqw2",
+    "le": "2026-12-23"
+  },
+  "t-c4.x.limites.v1": {
+    "q": "\\lim f=\\lim g=+\\infty\\implies\\lim\\dfrac fg=1",
+    "etat": "ok",
+    "sig": "1kjm31v",
+    "le": "2026-12-23"
+  },
+  "t-c4.x.limites.v2": {
+    "q": "\\lim_{x\\to+\\infty}x\\,e^{-x}=0",
+    "etat": "ok",
+    "sig": "19y2hge",
+    "le": "2026-12-23"
+  },
+  "t-c4.x.limites.v3": {
+    "q": "\\lim_{x\\to+\\infty}f(x)=2\\implies f(x)<2\\text{ pour }x\\text{ assez grand}",
+    "etat": "ok",
+    "sig": "a0ksrk",
+    "le": "2026-12-23"
+  },
+  "t-c5.q.17bbzr4": {
+    "q": "Qu’est-ce qu’une épreuve de Bernoulli ?",
+    "etat": "ok",
+    "sig": "wzcjjn",
+    "le": "2026-12-23"
+  },
+  "t-c5.q.1d3g38n": {
+    "q": "Que compte une variable aléatoire qui suit la loi binomiale $\\mathcal{B}(n,p)$ ?",
+    "etat": "ok",
+    "sig": "pdso7d",
+    "le": "2026-12-23"
+  },
+  "t-c5.q.1djuoic": {
+    "q": "Quelles sont l’espérance et la variance d’une loi de Bernoulli de paramètre $p$ ?",
+    "etat": "ok",
+    "sig": "401ufn",
+    "le": "2026-12-23"
+  },
+  "t-c5.q.1fk7yr4": {
+    "q": "Qu’est-ce qu’un schéma de Bernoulli ?",
+    "etat": "ok",
+    "sig": "heshtu",
+    "le": "2026-12-23"
+  },
+  "t-c5.q.1o2kmi0": {
+    "q": "Quelle est la formule de la probabilité conditionnelle $P_B(A)$ ?",
+    "etat": "ok",
+    "sig": "1rdfhoo",
+    "le": "2026-12-23"
+  },
+  "t-c5.q.1q0b214": {
+    "q": "Si $X$ suit $\\mathcal{B}(10\\,;0{,}3)$, que valent $E(X)$ et $V(X)$ ?",
+    "etat": "ok",
+    "sig": "16cq9v2",
+    "le": "2026-12-23"
+  },
+  "t-c5.q.1q2w0ut": {
+    "q": "Que dit la formule des probabilités totales avec $A$ et $\\overline{A}$ ?",
+    "etat": "ok",
+    "sig": "1yhuhyj",
+    "le": "2026-12-23"
+  },
+  "t-c5.q.5kr1gg": {
+    "q": "Que représente $\\dbinom{n}{k}$ dans un arbre de Bernoulli ?",
+    "etat": "ok",
+    "sig": "ojm8ya",
+    "le": "2026-12-23"
+  },
+  "t-c5.q.af680t": {
+    "q": "Quelles sont l’espérance, la variance et l’écart-type de $X$ suit $\\mathcal{B}(n,p)$ ?",
+    "etat": "ok",
+    "sig": "59wvw6",
+    "le": "2026-12-23"
+  },
+  "t-c5.q.axv1f7": {
+    "q": "Comment calculer $P(X>k)$ avec la calculatrice qui donne $P(X\\leqslant k)$ ?",
+    "etat": "ok",
+    "sig": "1syd4c1",
+    "le": "2026-12-23"
+  },
+  "t-c5.q.c1hyd0": {
+    "q": "Comment justifier qu’une variable aléatoire suit une loi binomiale ?",
+    "etat": "ok",
+    "sig": "1uevgkh",
+    "le": "2026-12-23"
+  },
+  "t-c5.q.efgvsl": {
+    "q": "Si $X$ suit $\\mathcal{B}(n,p)$, que vaut $P(X=0)$ ?",
+    "etat": "ok",
+    "sig": "1k0a4j0",
+    "le": "2026-12-23"
+  },
+  "t-c5.q.fl4khc": {
+    "q": "Si $X$ suit $\\mathcal{B}(n,p)$, que vaut $P(X=k)$ ?",
+    "etat": "ok",
+    "sig": "1iikc9h",
+    "le": "2026-12-23"
+  },
+  "t-c5.q.iwjpaw": {
+    "q": "Comment calculer la probabilité d’obtenir au moins un succès ?",
+    "etat": "ok",
+    "sig": "lk3dbv",
+    "le": "2026-12-23"
+  },
+  "t-c5.q.qninqz": {
+    "q": "Quand deux événements $A$ et $B$ sont-ils indépendants ?",
+    "etat": "ok",
+    "sig": "7xf39r",
+    "le": "2026-12-23"
+  },
+  "t-c6.q.15nphue": {
+    "q": "Quelle est l’idée intuitive d’une fonction continue sur un intervalle ?",
+    "etat": "ok",
+    "sig": "1h3gvde",
+    "le": "2026-12-23"
+  },
+  "t-c6.q.16lhq4": {
+    "q": "Quel lien entre dérivabilité et continuité ?",
+    "etat": "ok",
+    "sig": "1hcuqk1",
+    "le": "2026-12-23"
+  },
+  "t-c6.q.16pqmsl": {
+    "q": "Une fonction continue est-elle forcément dérivable ?",
+    "etat": "ok",
+    "sig": "702iqq",
+    "le": "2026-12-23"
+  },
+  "t-c6.q.1eo101g": {
+    "q": "Sous quelles conditions $\\dfrac uv$ et $\\sqrt{u}$ sont-elles continues ($u$, $v$ continues) ?",
+    "etat": "ok",
+    "sig": "nf85gd",
+    "le": "2026-12-23"
+  },
+  "t-c6.q.1us2ppj": {
+    "q": "Quand $f$ est-elle continue en $a$ ?",
+    "etat": "ok",
+    "sig": "1q91a0c",
+    "le": "2026-12-23"
+  },
+  "t-c6.q.2b96qj": {
+    "q": "$u_{n+1}=0{,}5u_n+3$ converge. Quelle est sa limite ?",
+    "etat": "ok",
+    "sig": "12frd0o",
+    "le": "2026-12-23"
+  },
+  "t-c6.q.3l64lq": {
+    "q": "Que dit le théorème de la bijection ?",
+    "etat": "ok",
+    "sig": "ehmzhe",
+    "le": "2026-12-23"
+  },
+  "t-c6.q.jswdki": {
+    "q": "Pourquoi $x^3+x-1=0$ a-t-elle une unique solution sur $[0\\,;1]$ ?",
+    "etat": "ok",
+    "sig": "167wmg1",
+    "le": "2026-12-23"
+  },
+  "t-c6.q.kxc72c": {
+    "q": "Comment rédiger que $f(x)=k$ a une unique solution sur $[a\\,;b]$ ?",
+    "etat": "ok",
+    "sig": "1cl69y4",
+    "le": "2026-12-23"
+  },
+  "t-c6.q.l3qx2o": {
+    "q": "Que dit le théorème du point fixe ?",
+    "etat": "ok",
+    "sig": "hj87fi",
+    "le": "2026-12-23"
+  },
+  "t-c6.q.n6fnof": {
+    "q": "Si $\\lim\\limits_{n\\to+\\infty}u_n=\\ell$ et $f$ est continue en $\\ell$, que vaut la limite de $f(u_n)$ ?",
+    "etat": "ok",
+    "sig": "1gledya",
+    "le": "2026-12-23"
+  },
+  "t-c6.q.p4k3a7": {
+    "q": "Comment calculer la limite $\\ell$ d’une suite $u_{n+1}=f(u_n)$ qui converge ?",
+    "etat": "ok",
+    "sig": "xocp4a",
+    "le": "2026-12-23"
+  },
+  "t-c6.q.ptjoe7": {
+    "q": "Comment obtenir un encadrement de la solution $\\alpha$ d’une équation ?",
+    "etat": "ok",
+    "sig": "97e1yc",
+    "le": "2026-12-23"
+  },
+  "t-c6.q.xlxhlk": {
+    "q": "Que dit le théorème des valeurs intermédiaires ?",
+    "etat": "ok",
+    "sig": "1nav027",
+    "le": "2026-12-23"
+  },
+  "t-c6.x.continuite.def": {
+    "q": "Quand dit-on qu’une fonction $f$ est continue en $a$ ?",
+    "etat": "ok",
+    "sig": "1h6jbde",
+    "le": "2026-12-23"
+  },
+  "t-c6.x.continuite.der": {
+    "q": "Quel lien entre dérivabilité et continuité ?",
+    "etat": "ok",
+    "sig": "6gj1ru",
+    "le": "2026-12-23"
+  },
+  "t-c6.x.continuite.pf": {
+    "q": "Si $u_{n+1}=f(u_n)$ et $(u_n)$ converge vers $\\ell$, que peut-on dire de $\\ell$ ?",
+    "etat": "ok",
+    "sig": "jc0z3t",
+    "le": "2026-12-23"
+  },
+  "t-c6.x.continuite.q1": {
+    "q": "Combien de solutions l’équation $x^3+x-1=0$ admet-elle sur $\\mathbb{R}$ ?",
+    "etat": "ok",
+    "sig": "fyetyb",
+    "le": "2026-12-23"
+  },
+  "t-c6.x.continuite.tvi": {
+    "q": "Énoncez le théorème des valeurs intermédiaires.",
+    "etat": "ok",
+    "sig": "bs3yb8",
+    "le": "2026-12-23"
+  },
+  "t-c6.x.continuite.v2": {
+    "q": "f\\text{ continue en }a\\implies f\\text{ dérivable en }a",
+    "etat": "ok",
+    "sig": "5nk393",
+    "le": "2026-12-23"
+  },
+  "t-c7.q.1oxm5gc": {
+    "q": "Qu’est-ce que $\\ln(a)$ pour $a>0$ ?",
+    "etat": "ok",
+    "sig": "jkhzpz",
+    "le": "2026-12-23"
+  },
+  "t-c7.q.1qpedbm": {
+    "q": "Que valent $\\ln(x^n)$ et $\\ln(\\sqrt x)$ ?",
+    "etat": "ok",
+    "sig": "34ttzw",
+    "le": "2026-12-23"
+  },
+  "t-c7.q.1uedbbw": {
+    "q": "Que valent $\\e^0$, $\\e^1$ et le signe de $\\e^x$ ?",
+    "etat": "ok",
+    "sig": "mh1uzp",
+    "le": "2026-12-23"
+  },
+  "t-c7.q.1xii6hi": {
+    "q": "Que valent $\\e^{\\ln(x)}$ et $\\ln(\\e^x)$ ?",
+    "etat": "ok",
+    "sig": "1mr2yup",
+    "le": "2026-12-23"
+  },
+  "t-c7.q.4pbrco": {
+    "q": "Quelle est la relation fonctionnelle du logarithme ?",
+    "etat": "ok",
+    "sig": "1wt9xhs",
+    "le": "2026-12-23"
+  },
+  "t-c7.q.8ehi5l": {
+    "q": "Sur quel intervalle la fonction $\\ln$ est-elle définie ?",
+    "etat": "ok",
+    "sig": "rlnorw",
+    "le": "2026-12-23"
+  },
+  "t-c7.q.dl4f8h": {
+    "q": "Quelle est la dérivée de $\\ln(x)$ ?",
+    "etat": "ok",
+    "sig": "tg8gy",
+    "le": "2026-12-23"
+  },
+  "t-c7.q.euday5": {
+    "q": "Quelles sont les variations et la convexité de $\\ln$ ?",
+    "etat": "ok",
+    "sig": "85np3t",
+    "le": "2026-12-23"
+  },
+  "t-c7.q.fhrhay": {
+    "q": "Que valent $\\lim\\limits_{x\\to+\\infty}\\dfrac{\\ln(x)}{x}$ et $\\lim\\limits_{x\\to0^+}x\\ln(x)$ ?",
+    "etat": "ok",
+    "sig": "1kkkf9f",
+    "le": "2026-12-23"
+  },
+  "t-c7.q.j5uen6": {
+    "q": "Que valent $\\ln(1)$ et $\\ln(\\e)$ ?",
+    "etat": "ok",
+    "sig": "357018",
+    "le": "2026-12-23"
+  },
+  "t-c7.q.kswonc": {
+    "q": "Quelles sont les propriétés principales de la fonction exponentielle ?",
+    "etat": "ok",
+    "sig": "vktgk6",
+    "le": "2026-12-23"
+  },
+  "t-c7.q.lkrzwk": {
+    "q": "Que valent $\\ln\\left(\\dfrac1x\\right)$ et $\\ln\\left(\\dfrac xy\\right)$ ?",
+    "etat": "ok",
+    "sig": "14cn6o5",
+    "le": "2026-12-23"
+  },
+  "t-c7.q.ltn2ef": {
+    "q": "Quelles sont les limites de $\\ln(x)$ en $0^+$ et en $+\\infty$ ?",
+    "etat": "ok",
+    "sig": "19s4o36",
+    "le": "2026-12-23"
+  },
+  "t-c7.q.y9n5db": {
+    "q": "Quelle est la dérivée de $\\ln(u)$ pour $u>0$ ?",
+    "etat": "ok",
+    "sig": "rv72zu",
+    "le": "2026-12-23"
+  },
+  "t-c7.q.z20isa": {
+    "q": "Que valent $\\e^{x+y}$, $\\e^{x-y}$ et $\\e^{-x}$ ?",
+    "etat": "ok",
+    "sig": "z2fc38",
+    "le": "2026-12-23"
+  },
+  "t-c7.x.ln.eqk": {
+    "q": "Comment résoudre $e^x=k$ et $\\ln x=k$ ?",
+    "etat": "ok",
+    "sig": "1kfufx9",
+    "le": "2026-12-23"
+  },
+  "t-c7.x.ln.pt0": {
+    "q": "Touchez le point où la courbe coupe l'axe des abscisses.",
+    "etat": "ok",
+    "sig": "1v3tylm",
+    "le": "2026-12-23"
+  },
+  "t-c7.x.ln.pt1": {
+    "q": "Touchez le point de la courbe d'ordonnée 1.",
+    "etat": "ok",
+    "sig": "1d8ktrw",
+    "le": "2026-12-23"
+  },
+  "t-c7.x.ln.q1": {
+    "q": "Simplifier $\\ln8-\\ln2$.",
+    "etat": "ok",
+    "sig": "1n4bpdh",
+    "le": "2026-12-23"
+  },
+  "t-c7.x.ln.q2": {
+    "q": "Résoudre $\\ln x=2$.",
+    "etat": "ok",
+    "sig": "f1fuvn",
+    "le": "2026-12-23"
+  },
+  "t-c7.x.ln.q3": {
+    "q": "Plus petit entier $n$ tel que $0{,}5^n<0{,}01$ ?",
+    "etat": "ok",
+    "sig": "16i0os8",
+    "le": "2026-12-23"
+  },
+  "t-c7.x.ln.vf0": {
+    "q": "\\ln(a+b)=\\ln a+\\ln b",
+    "etat": "ok",
+    "sig": "1k0q9yx",
+    "le": "2026-12-23"
+  },
+  "t-c7.x.ln.vf1": {
+    "q": "\\ln(-2)=-\\ln2",
+    "etat": "ok",
+    "sig": "1ihc9z1",
+    "le": "2026-12-23"
+  },
+  "t-c7.x.ln.vf2": {
+    "q": "\\ln\\dfrac1x=-\\ln x",
+    "etat": "ok",
+    "sig": "kai7qa",
+    "le": "2026-12-23"
+  },
+  "t-c7.x.ln.vf3": {
+    "q": "\\ln x<0 \\iff x<0",
+    "etat": "ok",
+    "sig": "1gcgo80",
+    "le": "2026-12-23"
+  },
+  "t-c8.q.147bhcn": {
+    "q": "Comment montrer que $\\vec w$ est coplanaire à deux vecteurs non colinéaires $\\vec u$ et $\\vec v$ ?",
+    "etat": "ok",
+    "sig": "kq9hu2",
+    "le": "2026-12-23"
+  },
+  "t-c8.q.18hssm9": {
+    "q": "Quelles sont les coordonnées du milieu $I$ de $[AB]$ dans l’espace ?",
+    "etat": "ok",
+    "sig": "1b5oxq7",
+    "le": "2026-12-23"
+  },
+  "t-c8.q.18uqxso": {
+    "q": "Comment reconnaître deux vecteurs colinéaires avec leurs coordonnées dans l’espace ?",
+    "etat": "ok",
+    "sig": "16awn9l",
+    "le": "2026-12-23"
+  },
+  "t-c8.q.1a1h838": {
+    "q": "Qu’est-ce qu’une combinaison linéaire de $\\vec{u_1},\\dots,\\vec{u_n}$ ?",
+    "etat": "ok",
+    "sig": "zknbvv",
+    "le": "2026-12-23"
+  },
+  "t-c8.q.1b4sgl6": {
+    "q": "Quand deux droites de l’espace sont-elles parallèles ?",
+    "etat": "ok",
+    "sig": "10wtb36",
+    "le": "2026-12-23"
+  },
+  "t-c8.q.1bmlp3e": {
+    "q": "Quelles sont les positions relatives possibles de deux droites de l’espace ?",
+    "etat": "ok",
+    "sig": "1hls9h8",
+    "le": "2026-12-23"
+  },
+  "t-c8.q.1itqlov": {
+    "q": "Comment caractériser la droite $(AB)$ avec des vecteurs ?",
+    "etat": "ok",
+    "sig": "1c4gdvq",
+    "le": "2026-12-23"
+  },
+  "t-c8.q.1mav9iz": {
+    "q": "Quelles sont les positions relatives de deux plans ?",
+    "etat": "ok",
+    "sig": "rxte7c",
+    "le": "2026-12-23"
+  },
+  "t-c8.q.1pd1gtu": {
+    "q": "Comment construit-on $\\vec u+\\vec v$ avec $\\vect{AB}=\\vec u$ et $\\vect{AC}=\\vec v$ ?",
+    "etat": "ok",
+    "sig": "1e9he9g",
+    "le": "2026-12-23"
+  },
+  "t-c8.q.1xqe4pa": {
+    "q": "Quelles sont les positions relatives d’une droite et d’un plan ?",
+    "etat": "ok",
+    "sig": "2d0uhh",
+    "le": "2026-12-23"
+  },
+  "t-c8.q.4c6flm": {
+    "q": "Comment caractériser le plan passant par $A$ de direction $(\\vec u\\,;\\vec v)$ ?",
+    "etat": "ok",
+    "sig": "iwk5hj",
+    "le": "2026-12-23"
+  },
+  "t-c8.q.avjjs9": {
+    "q": "Qu’est-ce que la translation de vecteur $\\vec u$ ?",
+    "etat": "ok",
+    "sig": "ev3yyh",
+    "le": "2026-12-23"
+  },
+  "t-c8.q.fwt9ts": {
+    "q": "Quelles sont les coordonnées de $\\vect{AB}$ dans l’espace ?",
+    "etat": "ok",
+    "sig": "g957mr",
+    "le": "2026-12-23"
+  },
+  "t-c8.q.pkwnt1": {
+    "q": "Qu’est-ce qu’une base de l’espace ?",
+    "etat": "ok",
+    "sig": "w2w26o",
+    "le": "2026-12-23"
+  },
+  "t-c8.q.wi6eh": {
+    "q": "Quand trois vecteurs $\\vec u$, $\\vec v$, $\\vec w$ sont-ils coplanaires ?",
+    "etat": "ok",
+    "sig": "3647fh",
+    "le": "2026-12-23"
+  },
+  "t-c8.q.zdoblz": {
+    "q": "Que signifie $\\vec u\\vcoord{x\\\\y\\\\z}$ dans la base $(\\vec\\imath,\\vec\\jmath,\\vec k)$ ?",
+    "etat": "ok",
+    "sig": "11rif7e",
+    "le": "2026-12-23"
+  },
+  "t-c8.q.zpkh9q": {
+    "q": "Quand deux vecteurs de l’espace sont-ils colinéaires ?",
+    "etat": "ok",
+    "sig": "1sdfcxv",
+    "le": "2026-12-23"
+  },
+  "t-c9.q.17if58m": {
+    "q": "Qu’est-ce que le projeté orthogonal de $M$ sur un plan $\\mathcal{P}$ ?",
+    "etat": "ok",
+    "sig": "1oaumur",
+    "le": "2026-12-23"
+  },
+  "t-c9.q.19725nn": {
+    "q": "Que représente la distance $MH$ quand $H$ est le projeté orthogonal de $M$ ?",
+    "etat": "ok",
+    "sig": "9byt8q",
+    "le": "2026-12-23"
+  },
+  "t-c9.q.1h6453": {
+    "q": "Dans un repère orthonormé, on donne $\\vec u\\vcoord{x\\\\y\\\\z}$ et $\\vec v\\vcoord{x'\\\\y'\\\\z'}$. Que vaut $\\vec u\\cdot\\vec v$ ?",
+    "etat": "ok",
+    "sig": "6pl77g",
+    "le": "2026-12-23"
+  },
+  "t-c9.q.1ix6u7z": {
+    "q": "Quelle condition sur le produit scalaire traduit l’orthogonalité de $\\vec u$ et $\\vec v$ ?",
+    "etat": "ok",
+    "sig": "ctc0tr",
+    "le": "2026-12-23"
+  },
+  "t-c9.q.1r02n3h": {
+    "q": "Comment définit-on le produit scalaire $\\vec u\\cdot\\vec v$ dans l’espace ?",
+    "etat": "ok",
+    "sig": "gh560e",
+    "le": "2026-12-23"
+  },
+  "t-c9.q.1syr3gi": {
+    "q": "Quelle est la norme de $\\vec u\\vcoord{x\\\\y\\\\z}$ dans un repère orthonormé ?",
+    "etat": "ok",
+    "sig": "kdilir",
+    "le": "2026-12-23"
+  },
+  "t-c9.q.1v81da3": {
+    "q": "Qu’est-ce qu’un vecteur normal à un plan ?",
+    "etat": "ok",
+    "sig": "rvhmt0",
+    "le": "2026-12-23"
+  },
+  "t-c9.q.4m4sx3": {
+    "q": "Comment montrer qu’une droite de vecteur directeur $\\vec u$ est orthogonale au plan de direction $(\\vec v\\,;\\vec w)$ ?",
+    "etat": "ok",
+    "sig": "aei0eg",
+    "le": "2026-12-23"
+  },
+  "t-c9.q.5piikb": {
+    "q": "Que vaut $\\vec u\\cdot\\vec u$ ?",
+    "etat": "ok",
+    "sig": "1czt7w5",
+    "le": "2026-12-23"
+  },
+  "t-c9.q.g7zhch": {
+    "q": "Quel ensemble de points vérifie $\\vect{AM}\\cdot\\vec n=0$ ?",
+    "etat": "ok",
+    "sig": "jxgj8f",
+    "le": "2026-12-23"
+  },
+  "t-c9.q.hv0zae": {
+    "q": "Que vaut $\\norme{\\vec u+\\vec v}^2$ ?",
+    "etat": "ok",
+    "sig": "1gjwpst",
+    "le": "2026-12-23"
+  },
+  "t-c9.q.jemnr": {
+    "q": "Quand une droite est-elle orthogonale à un plan ?",
+    "etat": "ok",
+    "sig": "1curm4w",
+    "le": "2026-12-23"
+  },
+  "t-c9.q.qci8sa": {
+    "q": "Quand une base $(\\vec\\imath,\\vec\\jmath,\\vec k)$ est-elle orthonormée ?",
+    "etat": "ok",
+    "sig": "1v9c1hq",
+    "le": "2026-12-23"
+  },
+  "t-c9.q.qrgoh": {
+    "q": "Quelle formule de polarisation exprime $\\vec u\\cdot\\vec v$ avec $\\norme{\\vec u+\\vec v}$ ?",
+    "etat": "ok",
+    "sig": "1b5l9r",
+    "le": "2026-12-23"
+  },
+  "t-c9.q.ypcix3": {
+    "q": "Comment calculer $\\vect{AB}\\cdot\\vect{AC}$ avec le projeté orthogonal $H$ de $C$ sur $(AB)$ ?",
+    "etat": "ok",
+    "sig": "1k3qkm3",
+    "le": "2026-12-23"
+  },
+  "t-c9.q.zhxw6o": {
+    "q": "Deux droites orthogonales sont-elles forcément sécantes ?",
+    "etat": "ok",
+    "sig": "v8yqjg",
+    "le": "2026-12-23"
+  }
+}

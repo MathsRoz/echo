@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "verif": "vite --open /verif/",
     "build": "vite build",
     "preview": "vite preview",
     "format": "prettier --write ."

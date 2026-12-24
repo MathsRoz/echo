@@ -2,6 +2,8 @@
    Tirées des exemples, applications, exercices et démonstrations des cours.
    Elles s'ajoutent à la fin du chapitre correspondant (fichiers questions_*.js).
    Style : pas de deux-points dans les cartes, limites toujours écrites avec lim. */
+import { tirAppart } from './hasard.js';
+
 export default {
 
 '2d': {
@@ -149,11 +151,10 @@ export default {
 't': {
 't-c5': [
   { k: 'meth', q: 'Comment justifier qu’une variable aléatoire suit une loi binomiale\u00a0?', a: ['On répète $n$ fois, de façon identique et indépendante, une épreuve à deux issues, et $X$ compte le nombre de succès.'] },
-  { k: 'form', q: 'Si $X\\sim\\mathcal{B}(n,p)$, que vaut $P(X=0)$\u00a0?', a: ['=P(X=0)=(1-p)^n'] },
+  { id: 'efgvsl', k: 'form', q: 'Si $X$ suit $\\mathcal{B}(n,p)$, que vaut $P(X=0)$\u00a0?', a: ['=P(X=0)=(1-p)^n'] },
   { k: 'meth', q: 'Comment calculer la probabilité d’obtenir au moins un succès\u00a0?', a: ['Par l’événement contraire.', '=P(X\\geqslant1)=1-P(X=0)=1-(1-p)^n'] },
-  { k: 'ex', q: 'Si $X\\sim\\mathcal{B}(10\\,;0{,}3)$, que valent $E(X)$ et $V(X)$\u00a0?', a: ['=E(X)=10\\times0{,}3=3\\qquad V(X)=10\\times0{,}3\\times0{,}7=2{,}1'] },
-  { k: 'form', q: 'Comment calculer $P(X>k)$ avec la calculatrice qui donne $P(X\\leqslant k)$\u00a0?', a: ['=P(X>k)=1-P(X\\leqslant k)'] },
-  { k: 'meth', q: 'Comment trouver le plus petit $n$ tel que $1-(1-p)^n\\geqslant0{,}99$\u00a0?', a: ['On résout $(1-p)^n\\leqslant0{,}01$ avec le logarithme (attention, $\\ln(1-p)<0$ change le sens), ou on tabule à la calculatrice.'] }
+  { id: '1q0b214', k: 'ex', q: 'Si $X$ suit $\\mathcal{B}(10\\,;0{,}3)$, que valent $E(X)$ et $V(X)$\u00a0?', a: ['=E(X)=10\\times0{,}3=3\\qquad V(X)=10\\times0{,}3\\times0{,}7=2{,}1'] },
+  { k: 'form', q: 'Comment calculer $P(X>k)$ avec la calculatrice qui donne $P(X\\leqslant k)$\u00a0?', a: ['=P(X>k)=1-P(X\\leqslant k)'] }
 ],
 't-c6': [
   { k: 'meth', q: 'Comment rédiger que $f(x)=k$ a une unique solution sur $[a\\,;b]$\u00a0?', a: ['$f$ est continue et strictement monotone sur $[a\\,;b]$, et $k$ est compris entre $f(a)$ et $f(b)$. Par le théorème de la bijection, il existe une unique solution.'] },
@@ -161,23 +162,22 @@ export default {
   { k: 'meth', q: 'Comment obtenir un encadrement de la solution $\\alpha$ d’une équation\u00a0?', a: ['Par balayage à la calculatrice (pas de $0{,}1$, puis $0{,}01$…) ou par dichotomie.'] },
   { k: 'meth', q: 'Comment calculer la limite $\\ell$ d’une suite $u_{n+1}=f(u_n)$ qui converge\u00a0?', a: ['Si $f$ est continue, on résout l’équation $f(\\ell)=\\ell$.'] },
   { k: 'ex', q: '$u_{n+1}=0{,}5u_n+3$ converge. Quelle est sa limite\u00a0?', a: ['On résout $\\ell=0{,}5\\ell+3$.', '=\\ell=6'] },
-  { k: 'prop', q: 'Une fonction continue est-elle forcément dérivable\u00a0?', a: ['Non, $x\\mapsto|x|$ est continue en $0$ mais pas dérivable en $0$.'] },
-  { k: 'prop', q: 'Comment se traduit, dans un tableau de variation, la continuité et la stricte monotonie\u00a0?', a: ['Par convention, une flèche oblique indique que la fonction est continue et strictement monotone sur l’intervalle.'] }
+  { k: 'prop', q: 'Une fonction continue est-elle forcément dérivable\u00a0?', a: ['Non, $x\\mapsto|x|$ est continue en $0$ mais pas dérivable en $0$.'] }
 ],
 't-c10': [
   { k: 'meth', q: 'Comment vérifier qu’un point appartient à une droite donnée par une représentation paramétrique\u00a0?', a: ['On cherche un **même** réel $t$ qui vérifie les trois équations.'] },
   { k: 'ex', q: 'Représentation paramétrique de $(AB)$ avec $A(1\\,;2\\,;-3)$ et $B(7\\,;2\\,;0)$\u00a0?', a: ['$\\vect{AB}\\vcoord{6\\\\0\\\\3}$ est un vecteur directeur.', '=\\begin{cases}x=1+6t\\\\y=2\\\\z=-3+3t\\end{cases}\\quad t\\in\\R'] },
   { k: 'ex', q: 'Donner un vecteur normal au plan $2x-y+3z+2=0$.', a: ['=\\vec n\\vcoord{2\\\\-1\\\\3}'] },
-  { k: 'meth', q: 'Comment vérifier qu’un point appartient à un plan d’équation $ax+by+cz+d=0$\u00a0?', a: ['On remplace $x$, $y$, $z$ par ses coordonnées et on vérifie qu’on obtient $0$.'] },
-  { k: 'meth', q: 'Comment savoir si une droite est parallèle à un plan\u00a0?', a: ['Son vecteur directeur est orthogonal au vecteur normal du plan, $\\vec u\\cdot\\vec n=0$.'] },
+  { id: '1k59g2j', k: 'ex', q: 'Le point $A<A>$ appartient-il au plan d’équation $<P>=0$\u00a0?', a: ['On remplace $x$, $y$ et $z$ par les coordonnées de $A$.', '=<calc>=<r>', '<concl>'], al: tirAppart },
+  { id: '1d1fmp1', k: 'meth', q: 'Soit $\\mathcal{D}$ une droite de vecteur directeur $\\vec u$ et $\\mathcal{P}$ un plan de vecteur normal $\\vec n$. Comment savoir si $\\mathcal{D}$ est parallèle à $\\mathcal{P}$\u00a0?', a: ['On vérifie que $\\vec u$ et $\\vec n$ sont orthogonaux, c’est-à-dire que $\\vec u\\cdot\\vec n=0$.'] },
   { k: 'prop', q: 'Quand deux plans sont-ils parallèles\u00a0?', a: ['Quand leurs vecteurs normaux sont colinéaires.'] },
   { k: 'meth', q: 'Quel vecteur normal prend-on pour le plan passant par $A$ et orthogonal à une droite $\\mathcal{D}$\u00a0?', a: ['Un vecteur directeur de $\\mathcal{D}$.'] },
   { k: 'ex', q: 'Équation du plan passant par $A(3\\,;5\\,;4)$ de vecteur normal $\\vec n\\vcoord{2\\\\-1\\\\2}$\u00a0?', a: ['$2x-y+2z+d=0$ et $A$ donne $d=-9$.', '=2x-y+2z-9=0'] }
 ],
 't-c11': [
-  { k: 'ex', q: 'Résoudre $\\cos(x)=\\dfrac{\\sqrt3}{2}$ dans $[-\\pi\\,;\\pi]$.', a: ['=x=\\dfrac\\pi6\\quad\\text{ou}\\quad x=-\\dfrac\\pi6'] },
-  { k: 'ex', q: 'Résoudre $\\cos(x)>\\dfrac{\\sqrt2}{2}$ dans $[-\\pi\\,;\\pi]$.', a: ['=x\\in\\left]-\\dfrac\\pi4\\,;\\dfrac\\pi4\\right['] },
-  { k: 'ex', q: 'Résoudre $\\sin(x)\\leqslant\\dfrac{\\sqrt3}{2}$ dans $[-\\pi\\,;\\pi]$.', a: ['=x\\in\\left[-\\pi\\,;\\dfrac\\pi6\\right]\\cup\\left[\\dfrac{5\\pi}6\\,;\\pi\\right]'] },
+  { k: 'ex', q: 'Résoudre $\\cos(x)=\\dfrac{\\sqrt3}{2}$ dans $[-\\pi\\,;\\pi]$.', a: ['=x=\\dfrac\\pi6\\quad\\text{ou}\\quad x=-\\dfrac\\pi6', '!cercle-cos-egal'] },
+  { k: 'ex', q: 'Résoudre $\\cos(x)>\\dfrac{\\sqrt2}{2}$ dans $[-\\pi\\,;\\pi]$.', a: ['=x\\in\\left]-\\dfrac\\pi4\\,;\\dfrac\\pi4\\right[', '!cercle-cos-superieur Points vides, bornes exclues'] },
+  { k: 'ex', q: 'Résoudre $\\sin(x)\\leqslant\\dfrac{\\sqrt3}{2}$ dans $[-\\pi\\,;\\pi]$.', a: ['=x\\in\\left[-\\pi\\,;\\dfrac\\pi3\\right]\\cup\\left[\\dfrac{2\\pi}3\\,;\\pi\\right]', '!cercle-sin-inferieur Points pleins, bornes comprises'] },
   { k: 'prop', q: 'Quelles sont les variations de cosinus sur $[0\\,;\\pi]$ et de sinus sur $\\left[-\\dfrac\\pi2\\,;\\dfrac\\pi2\\right]$\u00a0?', a: ['Cosinus est décroissante sur $[0\\,;\\pi]$, sinus est croissante sur $\\left[-\\dfrac\\pi2\\,;\\dfrac\\pi2\\right]$.'] },
   { k: 'meth', q: 'Pourquoi peut-on étudier cosinus seulement sur $[0\\,;\\pi]$\u00a0?', a: ['Elle est paire, on complète par symétrie sur $[-\\pi\\,;0]$, puis elle est $2\\pi$-périodique.'] },
   { k: 'ex', q: 'Montrer que $f(x)=1+\\cos(2x)$ est $\\pi$-périodique.', a: ['=f(x+\\pi)=1+\\cos(2x+2\\pi)=1+\\cos(2x)=f(x)'] },
@@ -187,14 +187,11 @@ export default {
 't-c14': [
   { k: 'ex', q: '$E(X)=5$ et $V(X)=4$. Que valent $E(2X+3)$ et $V(2X+3)$\u00a0?', a: ['=E(2X+3)=13\\qquad V(2X+3)=4\\times4=16'] },
   { k: 'prop', q: 'Que valent $V(-X)$ et $V(X+b)$\u00a0?', a: ['$V(-X)=V(X)$ et $V(X+b)=V(X)$, une translation ne change pas la dispersion.'] },
-  { k: 'form', q: 'Que vaut $\\sigma(aX+b)$\u00a0?', a: ['=\\sigma(aX+b)=|a|\\,\\sigma(X)'] },
-  { k: 'demo', q: 'Comment retrouver $E(X)=np$ pour $X\\sim\\mathcal{B}(n,p)$\u00a0?', a: ['$X=X_1+\\dots+X_n$ avec des $X_i$ de Bernoulli, $E(X_i)=p$, et par linéarité $E(X)=np$.'] },
-  { k: 'demo', q: 'Comment retrouver $V(X)=np(1-p)$ pour $X\\sim\\mathcal{B}(n,p)$\u00a0?', a: ['Les $X_i$ sont indépendantes avec $V(X_i)=p(1-p)$, donc les variances s’additionnent.'] },
-  { k: 'form', q: 'Que vaut $\\sigma(M_n)$ pour un échantillon de taille $n$\u00a0?', a: ['=\\sigma(M_n)=\\dfrac{\\sigma(X)}{\\sqrt n}'] }
+  { id: '1jcpu7g', k: 'demo', q: 'Comment retrouver $E(X)=np$ pour $X$ suit $\\mathcal{B}(n,p)$\u00a0?', a: ['$X=X_1+\\dots+X_n$ avec des $X_i$ de Bernoulli, $E(X_i)=p$, et par linéarité $E(X)=np$.'] }
 ],
 't-c15': [
   { k: 'ex', q: '$E(X)=22$ et $V(X)=65$. Que valent $E(M_{50})$ et $V(M_{50})$\u00a0?', a: ['=E(M_{50})=22\\qquad V(M_{50})=\\dfrac{65}{50}=1{,}3'] },
-  { k: 'ex', q: 'Avec $V(M_{50})=1{,}3$, majorer $P\\big(|M_{50}-22|\\geqslant3\\big)$.', a: ['Par Bienaymé-Tchebychev appliquée à $M_{50}$.', '=P\\big(|M_{50}-22|\\geqslant3\\big)\\leqslant\\dfrac{1{,}3}{9}=\\dfrac{13}{90}'] },
+  { k: 'ex', q: 'Avec $V(M_{50})=1{,}3$, majorer $P\\big(|M_{50}-22|\\geqslant3\\big)$.', a: ['Par Bienaymé-Tchebychev appliquée à $M_{50}$.', '=P\\big(|M_{50}-22|\\geqslant3\\big)\\leqslant\\dfrac{1{,}3}{3^2}=\\dfrac{1{,}3}{9}=\\dfrac{13}{90}'] },
   { k: 'ex', q: 'En déduire une minoration de $P(19<M_{50}<25)$.', a: ['=P(19<M_{50}<25)\\geqslant1-\\dfrac{13}{90}=\\dfrac{77}{90}\\approx0{,}856'] },
   { k: 'meth', q: 'Comment trouver $n$ pour que $P\\big(|M_n-E(X)|\\geqslant\\delta\\big)<\\alpha$\u00a0?', a: ['On cherche $n$ tel que $\\dfrac{V(X)}{n\\delta^2}<\\alpha$, soit $n>\\dfrac{V(X)}{\\alpha\\,\\delta^2}$.'] },
   { k: 'ex', q: 'Avec $V(X)=65$ et $\\delta=3$, à partir de quel $n$ a-t-on $\\dfrac{V(X)}{n\\delta^2}<0{,}01$\u00a0?', a: ['$n>\\dfrac{65}{0{,}09}\\approx722{,}2$, donc à partir de $n=723$.'] },

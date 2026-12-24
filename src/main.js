@@ -17,19 +17,16 @@ import './styles/ordinateur.css';
 import './styles/serie.css';
 import './styles/sans-contours.css';
 import './styles/album.css';
+import './styles/accueil.css';
+import './styles/jeux.css';
 
 /* modules ; chacun branche ses propres événements à son chargement */
-import { S, FN, avail } from './js/etat.js';
 import { render, applyHash } from './js/app.js';
-import { list } from './js/fonctions/fiche.js';
 import './js/fonctions/graphique.js';
 import './js/aujourdhui.js';
 import './js/chapitres.js';
 import './js/album/rendu.js';
 
 /* premier affichage, en tenant compte d'un lien direct (#…) */
-if (FN[S.fi].lv > S.lv) S.fi = FN.indexOf(avail()[0]);
 applyHash();
 render();
-const a0 = list.querySelector('.prop.on');
-if (a0) a0.scrollIntoView({ block: 'center' });

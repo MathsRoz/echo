@@ -1,2 +1,4 @@
 node_modules
 dist
+# historique local de l’atelier de vérification (retour en arrière)
+verif/historique.json

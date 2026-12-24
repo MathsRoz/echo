@@ -1,0 +1,31 @@
+/* cadre de l'atelier : seul le graphique de l'app est visible */
+body {
+  margin: 0;
+  overflow: hidden;
+}
+.top,
+.side,
+.cnav {
+  display: none !important;
+}
+.wrap {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+.stage {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  border: 0;
+  border-radius: 0;
+}
+.gbox {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+}
+#g {
+  touch-action: pan-y;
+}

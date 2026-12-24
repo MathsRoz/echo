@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Écho, vérification des cartes</title>
+    <script>
+      try {
+        if (localStorage.getItem('allure.theme') === 'light') document.documentElement.dataset.theme = 'light';
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <header class="vtop">
+      <h1>Vérification des cartes</h1>
+      <input
+        id="rech"
+        type="search"
+        placeholder="Chercher dans toutes les cartes"
+        aria-label="Chercher dans toutes les cartes"
+      />
+      <button id="retour" disabled>Revenir en arrière</button>
+      <p id="total" aria-live="polite"></p>
+    </header>
+    <div class="vcorps">
+      <nav id="nav" aria-label="Chapitres"></nav>
+      <main id="liste"><p class="vvide">Chargement des cartes…</p></main>
+    </div>
+    <dialog id="conf" aria-labelledby="conft">
+      <h2 id="conft">Supprimer cette carte ?</h2>
+      <p id="confq"></p>
+      <p class="confn">Les élèves ne la verront plus. Vous pourrez encore revenir en arrière.</p>
+      <div>
+        <button data-conf="non" autofocus>Garder la carte</button>
+        <button data-conf="oui" class="ko">Supprimer</button>
+      </div>
+    </dialog>
+    <div id="msg" role="status"></div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

@@ -21,19 +21,12 @@
 }
 .prop,
 .card,
-.chl,
-.chr,
 .stage,
 .cnav,
-.strb,
-.fpop,
-details.ex,
-.stat,
 .tog,
 .thm,
 .strk,
 .step button,
-.chips button,
 .opts button,
 .g4 button,
 .two .alt,
@@ -48,19 +41,11 @@ textarea,
 pre.code,
 code,
 kbd,
-.fgr button,
-.sw,
-.pal,
 .fb {
   border-color: transparent !important;
 }
-details.demo,
 details.sv {
   border-top: 0;
-}
-details.demo {
-  margin-top: 8px;
-  padding-top: 2px;
 }
 details.sv {
   margin-top: 18px;
@@ -71,48 +56,27 @@ details.sv {
 }
 /* surfaces */
 .prop,
-.chl,
-.chr,
 .card,
 .stage,
-.cnav,
-.strb,
-details.ex,
-.stat {
+.cnav {
   background: var(--surf);
   box-shadow: var(--ombre);
 }
 .prop {
   transition: background-color 0.15s;
 }
-.prop:hover,
-.chl:hover,
-.chr:hover {
+.prop:hover {
   background: color-mix(in srgb, var(--act) 6%, var(--surf));
 }
 .prop.on {
   background: color-mix(in srgb, var(--act) 9%, var(--surf));
   box-shadow: var(--ombre);
 }
-.chr[aria-pressed='true'] {
-  background: color-mix(in srgb, var(--act) 13%, var(--surf));
-}
-.chr[aria-pressed='true']:hover {
-  background: color-mix(in srgb, var(--act) 17%, var(--surf));
-}
-.sw {
-  background: var(--surf2);
-}
-.chr[aria-pressed='true'] .sw,
-.sw[aria-pressed='true'] {
-  background: var(--act);
-}
 /* boutons secondaires */
 .tog,
 .step button,
 .thm,
 .strk,
-.chips button,
 .gbt button,
 .pks button,
 .chs button,
@@ -123,14 +87,6 @@ kbd,
 code,
 pre.code {
   background: var(--surf2);
-}
-.chips button.fmb,
-.chips button.fnav {
-  background: var(--surf);
-  box-shadow: var(--ombre);
-}
-.fmb[aria-expanded='true'] {
-  background: color-mix(in srgb, var(--act) 12%, var(--surf)) !important;
 }
 .tog:hover,
 .step button:hover,
@@ -158,16 +114,6 @@ pre.code {
 .act.sub {
   background: var(--surf2);
   color: var(--sec);
-}
-/* menu des fonctions */
-.fpop {
-  box-shadow: 0 20px 50px rgb(0 0 0/0.28);
-}
-.fgr button {
-  background: var(--surf2);
-}
-.fgr button[aria-pressed='true'] {
-  background: color-mix(in srgb, var(--or) 20%, var(--surf2));
 }
 /* réponses */
 .opts button,
@@ -211,57 +157,6 @@ pre.code {
   background: color-mix(in srgb, var(--neg) 16%, var(--surf));
 }
 /* série de jours */
-.strb {
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--or) 17%, var(--surf)) 0%,
-    color-mix(in srgb, var(--or) 7%, var(--surf)) 100%
-  ) !important;
-}
-.strb.ok {
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--or) 28%, var(--surf)) 0%,
-    color-mix(in srgb, var(--or) 12%, var(--surf)) 100%
-  ) !important;
-}
-.strb .wd i,
-.strb .pal,
-.strb .obj .pb {
-  background: color-mix(in srgb, var(--texte) 9%, transparent);
-}
-.strb .pal.on {
-  background: var(--or);
-}
-.strb .wd.on i {
-  background: color-mix(in srgb, var(--or) 32%, transparent);
-}
-.strb .wd.auj i {
-  background: color-mix(in srgb, var(--act) 30%, transparent);
-}
-.strb .wd.on.auj i {
-  background: color-mix(in srgb, var(--or) 45%, transparent);
-}
-.strb .strh > .flm {
-  color: color-mix(in srgb, var(--or) 55%, var(--sec));
-}
-.strb.ok .strh > .flm {
-  color: var(--or);
-}
-.wd.auj i {
-  box-shadow: none;
-  background: color-mix(in srgb, var(--act) 24%, var(--surf));
-}
-.wd.on.auj i {
-  background: color-mix(in srgb, var(--or) 30%, var(--surf));
-}
-.pal {
-  background: var(--surf2);
-}
-.pal.on {
-  background: var(--or);
-  color: #fff;
-}
 /* contrôles segmentés */
 .seg button[aria-pressed='true'],
 .seg.sl button[aria-pressed='true'] {

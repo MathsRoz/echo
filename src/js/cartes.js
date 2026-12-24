@@ -1,28 +1,14 @@
 /* Cartes de révision du programme : construction, affichage, répétition espacée (SM-2). */
+import { KIND, TYL, construire } from '../donnees/assemblage.js';
+import { remplir } from '../donnees/hasard.js';
 import { NIVEAUX, QUESTIONS } from '../donnees/index.js';
+import { JEUX } from '../donnees/jeux.js';
 import { render } from './app.js';
 import { FN, PG, S, saveSrs } from './etat.js';
-import { tab } from './fonctions/tableau.js';
-import { K, defP, esc, fmtN, lines, mixed, shuffle, today } from './util.js';
+import { K, defP, desQ, esc, fmtN, lineH, mixed, shuffle, today } from './util.js';
 
 /* ---------- programme : cartes et répétition espacée ---------- */
-export const KIND = {
-  def: 'Définition',
-  thm: 'Théorème',
-  prop: 'Propriété',
-  cor: 'Corollaire',
-  form: 'Formule',
-  meth: 'Méthode',
-  demo: 'Démonstration',
-  ex: 'Exercice',
-  exm: 'Exemple',
-};
-export const TYL = {
-  vf: 'Vrai ou faux',
-  qcm: 'QCM',
-  ordre: 'Remettre dans l’ordre',
-  pt: 'Graphique',
-};
+export { KIND, TYL };
 export const ORD = { '2d': 0, '1s': 1, t: 2 },
   NIV = NIVEAUX.slice().sort((a, b) => ORD[a.id] - ORD[b.id]),
   CHI = {},
@@ -36,78 +22,33 @@ NIV.forEach(n =>
 if (!NIV.some(n => n.id === S.srs.niv)) S.srs.niv = 't';
 export const co = () => NIV.find(n => n.id === S.srs.niv) || NIV[NIV.length - 1],
   CHSf = () => co().chapitres.map(c => c.id);
-const CARDS = [];
-const QS = QUESTIONS,
-  hsh = t => {
-    let h = 5381;
-    for (const ch of t) h = ((h << 5) + h + ch.charCodeAt(0)) | 0;
-    return (h >>> 0).toString(36);
-  };
+const CARDS = construire({
+  niveaux: NIV,
+  questions: QUESTIONS,
+  programme: PG,
+  fonctions: FN,
+});
 NIV.forEach(n =>
   n.chapitres.forEach(c => {
-    const Q = QS[n.id] && QS[n.id][c.id];
-    if (Q)
-      Q.forEach(x =>
-        CARDS.push({ ...x, ch: c.id, id: c.id + '.q.' + hsh(x.q), ty: x.ty || 'flash', own: 1 }),
-      );
-    else c.cards.forEach(k => CARDS.push({ ...k, ch: c.id, ty: 'flash', own: 1 }));
+    if (QUESTIONS[n.id] && QUESTIONS[n.id][c.id]) c.ncards = QUESTIONS[n.id][c.id].length;
   }),
 );
-NIV.forEach(n =>
-  n.chapitres.forEach(c => {
-    if (QS[n.id] && QS[n.id][c.id]) c.ncards = QS[n.id][c.id].length;
-  }),
-);
-/* cartes interactives (QCM, vrai/faux, illustrations…) rangées dans les chapitres du cours */
-const XMAP = { suites: 't-c2', limites: 't-c4', continuite: 't-c6', ln: 't-c7', integ: 't-c16' },
-  XOVR = { 'suites.rec': 't-c1' };
-for (const [old, def] of Object.entries(PG.CH)) {
-  def.cards.forEach(c => {
-    if (c.ty === 'flash' && !c.sc) return;
-    const ch = XOVR[old + '.' + c.id] || XMAP[old];
-    CARDS.push({ ...c, ch, id: ch + '.x.' + old + '.' + c.id });
-  });
-  const ch = XMAP[old];
-  (def.gen || []).forEach(g => {
-    const F = FN.find(f => f.id === g.fn),
-      P = defP(F);
-    if (g.vf)
-      (F.vf || []).forEach((v, i) =>
-        CARDS.push({
-          ch,
-          id: `${ch}.x.${F.id}.vf${i}`,
-          k: 'ex',
-          ty: 'vf',
-          s: v.s,
-          ok: v.ok,
-          why: v.why,
-        }),
-      );
-    if (g.pts)
-      (F.pts || []).forEach((q, i) =>
-        CARDS.push({
-          ch,
-          id: `${ch}.x.${F.id}.pt${i}`,
-          k: 'ex',
-          ty: 'pt',
-          q: q.q,
-          p: q.p(P),
-          sc: { fn: F.id, il: () => [] },
-        }),
-      );
-  });
+/* cartes à nombres au hasard : nouveau tirage, à partir du texte d'origine */
+function tirer(c) {
+  if (!c?.al) return;
+  const v = c.al();
+  c.mod ||= { q: c.q, a: c.a };
+  c.q = remplir(c.mod.q, v);
+  c.a = c.mod.a.map(l => remplir(l, v));
 }
+CARDS.forEach(tirer);
 export const chCards = ch => CARDS.filter(c => c.ch === ch);
-export const chName = ch => {
-  const c = CHI[ch];
-  return c ? `${c.num}. ${c.title}` : ch;
-};
+/* titre d'un chapitre, sans son numéro : l'ordre change d'un professeur à l'autre */
+export const titre = ch => (JEUX[ch] && JEUX[ch][3]) || (CHI[ch] ? CHI[ch].title : ch);
 const PSE = {};
 export function setScene(c) {
   S.view = null;
-  S.anim = null;
-  S.mx = null;
-  const sc = c && (c.gen ? { fn: c.gen.F.id, il: c.gen.p.il } : c.sc);
+  const sc = c && c.sc;
   if (!sc) {
     S.scnF = null;
     S.scnIl = null;
@@ -116,8 +57,9 @@ export function setScene(c) {
   if (sc.fn) {
     const F = FN.find(f => f.id === sc.fn);
     S.p[F.id] = defP(F);
-    S.pk[F.id] = F.params[0] && F.params[0].k;
-    S.scnF = F;
+    S.pk[F.id] = sc.pk || (F.params[0] && F.params[0].k);
+    /* `fixe` : la carte n'utilise pas les curseurs de la fonction */
+    S.scnF = sc.fixe ? { ...F, params: [] } : F;
   } else {
     let F = PSE[c.id];
     if (!F) {
@@ -126,12 +68,13 @@ export function setScene(c) {
         name: '',
         lv: 0,
         params: sc.params || [],
-        f: () => sc.f,
+        f: P => (sc.fP ? sc.fP(P) : sc.f),
         d: null,
         formula: () => '',
-        fx: () => sc.fx || '',
+        fx: P => (typeof sc.fx === 'function' ? sc.fx(P) : sc.fx || ''),
         view: sc.view,
         disc: sc.disc,
+        coupe: sc.coupe,
       };
       S.p[F.id] = defP(F);
       S.pk[F.id] = F.params[0] && F.params[0].k;
@@ -140,29 +83,11 @@ export function setScene(c) {
   }
   S.scnIl = sc.il ? P => (typeof sc.il === 'function' ? sc.il(P) : sc.il) : null;
 }
-export const lineH = l => {
-  if (l.startsWith('```')) return `<pre class="code">${esc(l.slice(3))}</pre>`;
-  if (l[0] === '§') return `<div class="rp">${lineH(l.slice(1))}</div>`;
-  if (l === '…') return '<p class="blank">…………</p>';
-  return l[0] === '='
-    ? `<div class="dm">${K(l.slice(1), 1)}</div>`
-    : `<p class="dl">${mixed(l)}</p>`;
-};
-const demoH = d =>
-  `<details class="demo"><summary>Pourquoi ?</summary>${d.map(lineH).join('')}</details>`;
-export function cardBack(c) {
-  if (c.gen) {
-    const F = c.gen.F,
-      p = c.gen.p,
-      P = S.p[F.id] || defP(F);
-    let h = `<div class="pm">${lines(p.tex(P, 2))}</div>`;
-    if (p.txt) h += `<p class="tx">${esc(p.txt(P))}</p>`;
-    const t = p.tab && p.tab(P, 2);
-    if (t) h += tab(t);
-    if (p.demo) h += demoH(p.demo);
-    return h;
-  }
-  let h = (c.a || []).map(lineH).join('');
+export function cardBack(c, sansFig) {
+  let h = (c.a || [])
+    .filter(l => !sansFig || !desQ(l))
+    .map(lineH)
+    .join('');
   if (c.code) h += `<pre class="code">${esc(c.code)}</pre>`;
   return h;
 }
@@ -170,15 +95,16 @@ const fbH = (ok, t) =>
   `<div class="fb ${ok ? 'ok' : 'ko'}"><b>${ok ? 'Bonne réponse !' : 'Pas tout à fait.'}</b><span>${t}</span></div>`;
 export function cardHTML(c, X) {
   const ask = X.phase === 'ask';
-  let h = `<p class="cf"><span>${esc(chName(c.ch))}</span><span class="kd">${c.ty === 'flash' ? KIND[c.k] : TYL[c.ty]}</span></p>`;
+  let h = `<p class="cf"><span>${esc(titre(c.ch))}</span><span class="kd">${c.ty === 'flash' ? KIND[c.k] : TYL[c.ty]}</span></p>`;
   if (c.sec && !(c.q || '').includes(c.sec)) h += `<p class="sec2">${mixed(c.sec)}</p>`;
   if (c.ty === 'flash')
     h +=
       (c.q ? `<h3 class="cq">${mixed(c.q)}</h3>` : '') +
+      (c.a || []).filter(desQ).map(lineH).join('') +
       (ask
         ? (c.qa ? c.qa.map(lineH).join('') : '') +
           `<p class="q">${c.qa ? 'Retrouvez ce qui est masqué, puis retournez la carte.' : 'Cherchez la réponse de tête, puis retournez la carte.'}</p>`
-        : cardBack(c));
+        : cardBack(c, 1));
   else if (c.ty === 'vf')
     h +=
       `<div class="stmt">${K(c.s, 1)}</div>` +
@@ -237,11 +163,43 @@ export function sched(st, g) {
   return st;
 }
 export const ivl = i => (i < 1 ? '< 10 min' : i < 30 ? i + ' j' : Math.round(i / 30) + ' mois');
+/* Chapitres posés sur la table, par niveau (S.srs.act). Rien n'est choisi d'avance pour un nouvel élève.
+   Avant, les 6 premiers chapitres l'étaient d'office : un élève qui a déjà révisé un niveau les garde. */
+export function migrer() {
+  if (!S.srs.act || Array.isArray(S.srs.act)) S.srs.act = {};
+  if (S.srs.tbl) return;
+  S.srs.tbl = 1;
+  for (const n of NIV) {
+    const L = n.chapitres.map(c => c.id);
+    if (!S.srs.act[n.id] && CARDS.some(c => L.includes(c.ch) && S.srs.st[c.id]))
+      S.srs.act[n.id] = L.slice(0, 6);
+  }
+  saveSrs();
+}
+migrer();
 export const actCh = () => {
-  const L = CHSf(),
-    A = S.srs.act && !Array.isArray(S.srs.act) ? S.srs.act[S.srs.niv] : null;
-  return A ? A.filter(x => L.includes(x)) : L.slice(0, 6);
+  const L = CHSf();
+  return (S.srs.act[S.srs.niv] || []).filter(x => L.includes(x));
 };
+/* pose un chapitre sur la table, ou le retire ; renvoie vrai s'il y est */
+export function basculer(ch) {
+  const a = actCh(),
+    i = a.indexOf(ch);
+  i < 0 ? a.push(ch) : a.splice(i, 1);
+  S.srs.act[S.srs.niv] = a;
+  saveSrs();
+  return i < 0;
+}
+/* cartes de la révision du jour : celles à revoir, puis les nouvelles dans la limite du jour */
+export function duJour() {
+  const C = counts(actCh());
+  return { due: C.due, nw: C.nw.slice(0, C.newLeft) };
+}
+export function reviserJour() {
+  const { due, nw } = duJour();
+  S.top = 'today';
+  startSes([...shuffle(due.slice()), ...nw], 'today');
+}
 export const nivSeg = () =>
   `<div class="seg sl nv" id="niv" role="group" aria-label="Niveau">${NIV.map(n => `<button data-nv="${n.id}" aria-pressed="${n.id === S.srs.niv}">${{ '2d': 'Seconde', '1s': 'Première', t: 'Terminale' }[n.id]}</button>`).join('')}</div>`;
 export function counts(chs) {
@@ -281,6 +239,7 @@ export function prepCard() {
   X.ans = [];
   X.tap = null;
   X.res = undefined;
+  tirer(c);
   if (c && c.ty === 'ordre') X.order = shuffle(c.steps.map((_, i) => i));
   setScene(c || null);
 }

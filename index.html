@@ -10,12 +10,64 @@
         if (th === 'light' || th === 'dark') document.documentElement.dataset.theme = th;
       } catch (e) {}
     </script>
-    <title>Écho — révisions de maths</title>
+    <title>Réviser les maths du lycée en cartes, répétition espacée — Écho</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <meta
       name="claude:search"
       content="Application mobile de révision des fonctions usuelles de lycée (affine, carré, inverse, racine, cube, second degré, exponentielle, cosinus, sinus, puissances, logarithme). On touche une propriété et elle s'illustre sur la courbe, avec point mobile, animations et cercle trigonométrique. La révision du jour propose des cartes rangées par chapitre (Seconde, Première, Terminale), avec répétition espacée, série de jours et album de cartes à collectionner."
     />
     <script type="module" src="/src/main.js"></script>
+
+    <!-- referencement -->
+    <meta
+      name="description"
+      content="Révisions de maths de la Seconde à la Terminale : cartes de cours, propriétés des fonctions illustrées sur les courbes, révision du jour en répétition espacée. Gratuit, sans compte."
+    />
+    <link rel="canonical" href="https://mathsroz.fr/echo/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mathsroz" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="Réviser les maths du lycée en cartes, répétition espacée — Écho" />
+    <meta
+      property="og:description"
+      content="Révisions de maths de la Seconde à la Terminale : cartes de cours, propriétés des fonctions illustrées sur les courbes, révision du jour en répétition espacée. Gratuit, sans compte."
+    />
+    <meta property="og:url" content="https://mathsroz.fr/echo/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Écho",
+        "url": "https://mathsroz.fr/echo/",
+        "description": "Révisions de maths de la Seconde à la Terminale : cartes de cours, propriétés des fonctions illustrées sur les courbes, révision du jour en répétition espacée. Gratuit, sans compte.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Navigateur web",
+        "inLanguage": "fr",
+        "isAccessibleForFree": true,
+        "educationalLevel": "Lycée (2nde, 1ère, Terminale spécialité)",
+        "featureList": [
+          "Cartes de révision par chapitre",
+          "Révision du jour en répétition espacée",
+          "Fonctions usuelles illustrées sur la courbe",
+          "Série de jours consécutifs",
+          "Album de cartes à collectionner",
+          "Fonctionne sur téléphone, sans compte"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        },
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Mathsroz",
+          "url": "https://mathsroz.fr/"
+        }
+      }
+    </script>
+    <!-- /referencement -->
   </head>
   <body>
     <header class="top">
@@ -25,20 +77,12 @@
       <div class="ctl">
         <div class="seg" id="top" role="group" aria-label="Section">
           <button data-t="today">Aujourd’hui</button><button data-t="chap">Chapitres</button
-          ><button data-t="fn">Fonctions</button
           ><button data-t="album">Album<i class="albg" id="albg" hidden></i></button>
         </div>
         <button class="strk zero" id="strk" aria-label="Série de jours"></button
         ><button class="thm" id="thm" aria-label="Passer en thème clair"></button>
       </div>
     </header>
-    <div class="fnbar" id="fnbar">
-      <div class="seg sl" id="lv" role="group" aria-label="Niveau">
-        <button data-l="0">2de</button><button data-l="1">1re</button><button data-l="2">Tle</button>
-      </div>
-    </div>
-    <nav class="chips" id="chips" aria-label="Fonctions"></nav>
-
     <main class="wrap">
       <div class="rcol">
         <section class="stage">
@@ -47,7 +91,6 @@
             <div class="fx" id="fx"></div>
             <div class="ro" id="ro" hidden></div>
             <div class="gbt">
-              <button id="pm" aria-pressed="false" aria-label="Point mobile" title="Point mobile">●</button>
               <button id="reset" aria-label="Recentrer la vue" title="Recentrer">⟲</button>
             </div>
           </div>
@@ -57,7 +100,6 @@
       </div>
 
       <section class="side">
-        <div id="list"></div>
         <div id="today" hidden></div>
         <div id="chap" hidden></div>
         <div id="album" hidden></div>

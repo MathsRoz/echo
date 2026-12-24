@@ -1,164 +1,154 @@
 /* Album : dessin des paquets et du dos des cartes, effets de l'ouverture.
-   Chaque sorte de paquet porte une gravure mathématique (papier millimétré, spirale, rectangles d'or…). */
+   Chaque sorte de paquet est une affiche : un seul grand motif de maths (onde, spirale, rectangle d'or…). */
 import { calme } from '../util.js';
 import { NCART } from './collection.js';
 
 const f = x => +x.toFixed(1);
 
-/* ---------- gravures des paquets, dans un cadre 100 × 140 ---------- */
-function millimetre() {
-  let fin = '',
-    gros = '';
-  for (let v = 0; v <= 140; v += 5) {
-    const d = v % 25 ? 'fin' : 'gros',
-      h = `M0 ${v}H100`,
-      w = v <= 100 ? `M${v} 0V140` : '';
-    d === 'fin' ? (fin += h + w) : (gros += h + w);
+/* ---------- motifs des paquets : un seul grand dessin, centré en (0, 0), d'environ 60 de rayon ---------- */
+const { PI, cos, sin, exp, min } = Math;
+/* une onde et ses échos, d'un bord à l'autre du paquet */
+function onde() {
+  let s = '';
+  for (let i = -4; i <= 4; i++) {
+    let d = '';
+    for (let x = -90; x <= 90; x += 2) {
+      const y = i * 12 - 13 * exp((-i * i) / 7) * cos(x / 9) * exp((-x * x) / 1100);
+      d += `${d ? 'L' : 'M'}${x} ${f(y)}`;
+    }
+    s += `<path d="${d}" stroke-width="3.2" stroke-opacity="${f(1 - Math.abs(i) * 0.15)}"/>`;
   }
-  return `<path d="${fin}" stroke-opacity=".45" stroke-width=".35"/><path d="${gros}" stroke-width=".7"/>`;
+  return s;
 }
 function spirale() {
   let d = '';
-  for (let t = 0; t <= 7.2 * Math.PI; t += 0.12) {
-    const r = 1.85 * t;
-    d += `${d ? 'L' : 'M'}${f(50 + r * Math.cos(t))} ${f(80 + r * Math.sin(t))}`;
-  }
-  return `<path d="${d}" stroke-width=".9"/><path d="M50 30V130M8 80H92" stroke-opacity=".5" stroke-width=".4"/>`;
+  for (let t = 0; t <= 6.5 * PI; t += 0.1)
+    d += `${d ? 'L' : 'M'}${f(2.85 * t * cos(t))} ${f(2.85 * t * sin(t))}`;
+  return `<path d="${d}" stroke-width="6"/>`;
 }
+/* rectangle d'or découpé carré par carré, et sa spirale */
 function orDore() {
-  /* rectangles d'or emboîtés et leur spirale, découpés carré par carré */
-  let x = 0,
-    y = 0,
-    w = 55,
-    h = 34,
-    k = 90 / 55,
-    ox = 5,
-    oy = 52,
+  let x = -60,
+    y = -37,
+    w = 120,
+    h = 74.2,
     q = '',
     a = '';
-  const P = (u, v) => `${f(ox + u * k)} ${f(oy + v * k)}`;
-  q += `M${P(0, 0)}H${f(ox + w * k)}V${f(oy + h * k)}H${f(ox)}Z`;
-  for (let i = 0; i < 9; i++) {
-    const s = Math.min(w, h),
-      R = f(s * k);
-    switch (i % 4) {
-      case 0:
-        q += `M${P(x + s, y)}V${f(oy + (y + h) * k)}`;
-        a += `${a ? 'L' : 'M'}${P(x, y + s)}A${R} ${R} 0 0 1 ${P(x + s, y)}`;
-        x += s;
-        w -= s;
-        break;
-      case 1:
-        q += `M${P(x, y + s)}H${f(ox + (x + w) * k)}`;
-        a += `A${R} ${R} 0 0 1 ${P(x + s, y + s)}`;
-        y += s;
-        h -= s;
-        break;
-      case 2:
-        q += `M${P(x + w - s, y)}V${f(oy + (y + h) * k)}`;
-        a += `A${R} ${R} 0 0 1 ${P(x + w - s, y + s)}`;
-        w -= s;
-        break;
-      default:
-        q += `M${P(x, y + h - s)}H${f(ox + (x + w) * k)}`;
-        a += `A${R} ${R} 0 0 1 ${P(x, y + h - s)}`;
-        h -= s;
+  for (const [i, o] of [0.18, 0.34, 0.5, 0.66, 0.8, 0.9, 1].entries()) {
+    const s = min(w, h);
+    let X = x,
+      Y = y,
+      fin;
+    if (i % 4 === 0) {
+      a ||= `M${f(x)} ${f(y + s)}`;
+      fin = [x + s, y];
+      x += s;
+      w -= s;
+    } else if (i % 4 === 1) {
+      fin = [x + s, y + s];
+      y += s;
+      h -= s;
+    } else if (i % 4 === 2) {
+      X = x + w - s;
+      fin = [X, y + s];
+      w -= s;
+    } else {
+      Y = y + h - s;
+      fin = [x, Y];
+      h -= s;
     }
+    q += `<rect x="${f(X)}" y="${f(Y)}" width="${f(s)}" height="${f(s)}" fill="currentColor" fill-opacity="${o}" stroke-width="1"/>`;
+    a += `A${f(s)} ${f(s)} 0 0 1 ${f(fin[0])} ${f(fin[1])}`;
   }
-  return `<path d="${q}" stroke-opacity=".55" stroke-width=".45"/><path d="${a}" stroke-width="1"/>`;
+  return `<g transform="rotate(-90) scale(1.08)">${q}<path d="${a}" stroke-width="3.6"/></g>`;
 }
+/* la fleur à six pétales tracée au compas */
 function rosace() {
-  let c = `<circle cx="50" cy="74" r="40" stroke-width=".7"/><circle cx="50" cy="74" r="20" stroke-width=".7"/>`;
-  for (let i = 0; i < 6; i++) {
-    const t = (i * Math.PI) / 3;
-    c += `<circle cx="${f(50 + 20 * Math.cos(t))}" cy="${f(74 + 20 * Math.sin(t))}" r="20" stroke-width=".7"/>`;
+  const R = 56;
+  let s = '';
+  for (let k = 0; k < 6; k++) {
+    const t = (k * PI) / 3 + PI / 6;
+    s += `<path d="M0 0A${R} ${R} 0 0 1 ${f(R * cos(t))} ${f(R * sin(t))}A${R} ${R} 0 0 1 0 0" fill="currentColor" fill-opacity="${k % 2 ? 0.75 : 0.4}" stroke-width="2"/>`;
   }
-  return c;
+  return `${s}<circle r="${R}" stroke-width="3"/>`;
 }
-function constellation() {
-  /* points fixes (pas de hasard : le paquet est le même à chaque affichage) */
-  const P = [
-    [14, 22],
-    [33, 12],
-    [58, 26],
-    [83, 16],
-    [72, 46],
-    [90, 64],
-    [52, 58],
-    [24, 50],
-    [10, 82],
-    [36, 92],
-    [62, 86],
-    [86, 104],
-    [70, 124],
-    [42, 120],
-    [16, 128],
-  ];
-  const L = [
-    [0, 1],
-    [1, 2],
-    [2, 3],
-    [2, 4],
-    [4, 5],
-    [4, 6],
-    [6, 7],
-    [7, 0],
-    [7, 8],
-    [8, 9],
-    [9, 10],
-    [6, 10],
-    [10, 11],
-    [11, 12],
-    [12, 13],
-    [13, 9],
-    [13, 14],
-  ];
-  return (
-    `<path d="${L.map(([a, b]) => `M${P[a]}L${P[b]}`).join('')}" stroke-opacity=".6" stroke-width=".45"/>` +
-    P.map(
-      (p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${i % 3 ? 1.1 : 1.9}" fill="currentColor"/>`,
-    ).join('')
-  );
+/* un icosaèdre vu de face : six sommets autour, trois devant */
+function icosaedre() {
+  const P = (r, n) =>
+      Array.from({ length: n }, (_, k) => {
+        const t = (k * 2 * PI) / n - PI / 2;
+        return `${f(r * cos(t))} ${f(r * sin(t))}`;
+      }),
+    H = P(58, 6),
+    T = P(33, 3);
+  return [
+    [T[0], T[1], T[2], 0.85],
+    [H[0], T[0], H[1], 0.5],
+    [H[1], T[0], T[1], 0.65],
+    [H[1], T[1], H[2], 0.3],
+    [H[2], T[1], H[3], 0.16],
+    [H[3], T[1], T[2], 0.3],
+    [H[3], T[2], H[4], 0.1],
+    [H[4], T[2], H[5], 0.22],
+    [H[5], T[2], T[0], 0.5],
+    [H[5], T[0], H[0], 0.65],
+  ]
+    .map(
+      ([a, b, c, o]) =>
+        `<path d="M${a}L${b}L${c}Z" fill="currentColor" fill-opacity="${o}" stroke-width="1.8"/>`,
+    )
+    .join('');
 }
-const svg = c =>
-  `<svg class="pkmo" viewBox="0 0 100 140" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor">${c}</svg>`;
+/* placé dans le paquet (160 × 224), sous la ligne prédécoupée ; certains débordent à droite */
+const motif = (c, x, y, k) =>
+  `<svg class="pkmo" viewBox="0 0 160 224" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(${x} ${y}) scale(${k})">${c}</g></svg>`;
 const MOTIF = {
-  j: svg(millimetre()),
-  s: svg(spirale()),
-  o: svg(orDore()),
-  b: svg(rosace()),
-  p: svg(constellation()),
+  j: motif(onde(), 80, 112, 1.22),
+  s: motif(spirale(), 92, 112, 1.22),
+  o: motif(orDore(), 80, 110, 0.98),
+  b: motif(rosace(), 92, 112, 1.22),
+  p: motif(icosaedre(), 92, 112, 1.22),
 };
 const SOUS = { o: 'Doré', s: 'Bonus', b: 'Bienvenue' };
 
-/* paquet : une enveloppe sertie en haut et en bas, une ligne prédécoupée sous le sertissage */
+/* paquet : un étui lisse aux coins arrondis, une fine ligne prédécoupée près du haut, le nom en bas
+   (les petits paquets n'ont que le motif, le texte y serait illisible) */
 export const packH = (p, cls = '') =>
   `<span class="pak k${p.k} ${cls}" aria-hidden="true"><span class="pkp"><span class="pkb">${MOTIF[p.k] || MOTIF.j}<span class="pkgl"></span><span class="pkw">Écho</span><span class="pks2">${SOUS[p.k] || NCART + ' cartes'}</span></span></span></span>`;
 
-/* ---------- dos des cartes : une rosace au compas (cercles sur un réseau triangulaire),
-   un grand cercle et, au centre, la fleur à six pétales tracée au compas ---------- */
+/* ---------- dos des cartes : l'onde et ses échos, d'un bord à l'autre, pareille dans les deux sens ---------- */
 const DOS = (() => {
-  const r = 11,
-    R = r * 1.6;
-  let fond = '',
-    fleur = '';
-  for (let i = -6; i <= 6; i++)
-    for (let j = -8; j <= 8; j++) {
-      const x = (i + (j % 2 ? 0.5 : 0)) * r,
-        y = j * r * 0.866;
-      if (Math.abs(x) <= 60 && Math.abs(y) <= 80)
-        fond += `<circle cx="${f(x)}" cy="${f(y)}" r="${r}"/>`;
+  let s = '';
+  for (let i = -7; i <= 7; i++) {
+    let d = '';
+    for (let x = -52; x <= 52; x += 1.5) {
+      const y = i * 9.4 - 11 * exp((-i * i) / 9) * sin(x / 6) * exp((-x * x) / 620);
+      d += `${d ? 'L' : 'M'}${f(x)} ${f(y)}`;
     }
-  for (let k = 0; k < 6; k++) {
-    const a = (k * Math.PI) / 3;
-    fleur += `M0 0A${f(R)} ${f(R)} 0 0 1 ${f(R * Math.cos(a))} ${f(R * Math.sin(a))}A${f(R)} ${f(R)} 0 0 1 0 0`;
+    s += `<path d="${d}" stroke-opacity="${f(0.95 - Math.abs(i) * 0.105)}"/>`;
   }
-  return `<svg class="dosg" viewBox="-50 -70 100 140" fill="none" stroke="currentColor" aria-hidden="true"><g stroke-width=".35" stroke-opacity=".25">${fond}</g><circle r="${3 * r}" fill="#0b1122" fill-opacity=".55" stroke-width=".9"/><rect x="-44" y="-64" width="88" height="128" rx="7" stroke-width=".8" stroke-opacity=".5"/><rect x="-40.5" y="-60.5" width="81" height="121" rx="4.5" stroke-width=".4" stroke-opacity=".35"/><path d="${fleur}" fill="currentColor" fill-opacity=".22" stroke-width="1.1"/><circle r="${f(R)}" stroke-width="1"/></svg>`;
+  return `<svg class="dosg" viewBox="-50 -70 100 140" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true">${s}</svg>`;
 })();
 export const dosH = () => `<div class="fa dos">${DOS}</div>`;
 
 /* ---------- ouverture ---------- */
 const attendre = a => new Promise(r => (a ? (a.onfinish = r) : r()));
+
+/* bord déchiré, différent à chaque fois : une ligne qui flâne autour de 15 % de la hauteur,
+   avec de petites fibres irrégulières (points de gauche à droite, en % du paquet) */
+function dechirure() {
+  const n = 28,
+    pts = [];
+  let y = 15,
+    v = 0;
+  for (let i = 0; i <= n; i++) {
+    v = v * 0.6 + (Math.random() - 0.5) * 1.4;
+    y = Math.max(12.5, Math.min(17.5, y + v));
+    const fibre = i % 2 ? (Math.random() - 0.5) * 0.9 : 0;
+    pts.push(`${f((i * 100) / n)}% ${f(y + fibre)}%`);
+  }
+  return pts;
+}
 
 /* le paquet se charge, la bande du haut se déchire et la lumière sort.
    o.dir : sens du geste (1 vers la droite, -1 vers la gauche) ; o.vite : déjà déchiré au doigt,
@@ -170,9 +160,12 @@ export async function dechirer(pak, o = {}) {
   pak.querySelector('.pkcut')?.remove();
   if (o.hc) pak.style.setProperty('--hc', o.hc);
   const bas = pak.querySelector('.pkp'),
-    haut = bas.cloneNode(true);
+    haut = bas.cloneNode(true),
+    bord = dechirure();
   bas.classList.add('bas');
   haut.classList.add('haut');
+  haut.style.clipPath = `polygon(0 0,100% 0,${[...bord].reverse().join(',')})`;
+  bas.style.clipPath = `polygon(${bord.join(',')},100% 100%,0 100%)`;
   pak.append(haut);
   pak.insertAdjacentHTML('afterbegin', '<span class="pkhalo"></span><span class="pkray"></span>');
   const halo = pak.querySelector('.pkhalo'),

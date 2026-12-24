@@ -3,18 +3,21 @@ import { render } from './app.js';
 import {
   KIND,
   TYL,
+  actCh,
+  basculer,
   cardBack,
   chCards,
-  chName,
-  co,
-  lineH,
+  duJour,
   nivSeg,
   pickNiv,
+  reviserJour,
   setScene,
   startSes,
+  titre,
 } from './cartes.js';
 import { S } from './etat.js';
-import { $, K, esc, fmtN, mixed, setHash, shuffle } from './util.js';
+import { SIGNET, jeuH, poser, progresTxt, rayons, tableH } from './jeux.js';
+import { $, K, esc, fmtN, lineH, mixed, setHash, shuffle } from './util.js';
 
 function browseBack(c) {
   if (c.ty === 'flash') return cardBack(c);
@@ -30,24 +33,34 @@ function browseBack(c) {
 export function renderChap() {
   const C = $('chap');
   if (!S.chap) {
+    const T = actCh(),
+      { due, nw } = duJour(),
+      tot = due.length + nw.length,
+      s = T.length > 1 ? 's' : '';
     C.innerHTML =
       nivSeg() +
-      `<h3 class="sth">${esc(co().niveau)}</h3><p class="prog">Cartes tirées des chapitres du cours${S.srs.niv === 't' ? ', complétées d’exercices interactifs' : ''}.</p>` +
-      `<div class="chg">` +
-      co()
-        .chapitres.map(c => {
-          const cs = chCards(c.id),
-            seen = cs.filter(k => S.srs.st[k.id]).length,
-            ms = cs.filter(k => (S.srs.st[k.id] || {}).i >= 21).length;
-          return `<button class="chl" data-ch="${c.id}"><span class="no">${esc(c.num)}</span><span class="tt">${esc(c.title)}</span><span class="pb"><b style="width:${(100 * ms) / cs.length}%"></b><i style="width:${(100 * (seen - ms)) / cs.length}%"></i></span><small>${cs.length} cartes${seen ? `, ${seen} vue${seen > 1 ? 's' : ''}` : ''}</small></button>`;
-        })
+      `<section class="tabl" aria-label="Sur ma table"><div><h3>Sur ma table</h3><p>${T.length ? `${T.length} jeu${s && 'x'}, les chapitres que vous voyez en classe en ce moment.` : 'Posez ici les chapitres que vous voyez en classe, avec le signet en haut de chaque jeu.'}</p>${
+        T.length
+          ? `<button class="big" data-jour${tot ? '' : ' disabled'}>${tot ? `Réviser ${tot} carte${tot > 1 ? 's' : ''}` : 'Tout est à jour pour aujourd’hui'}</button>`
+          : ''
+      }</div>${tableH(T)}</section><div class="rays">` +
+      rayons()
+        .map(
+          r =>
+            `<section class="ray" style="--nb:${r.chs.length}"><h4 class="rayon-${r.k}">${esc(r.nom)}</h4><div class="rj">${r.chs
+              .map(ch => {
+                const on = T.includes(ch);
+                return `<div class="rc"><button class="rcb" data-ch="${ch}" aria-label="${esc(titre(ch))}, ${progresTxt(ch)}" title="${esc(titre(ch))}">${jeuH(ch)}</button><button class="sgn" data-tab="${ch}" aria-pressed="${on}" aria-label="${esc(titre(ch))}, sur ma table" title="${on ? 'Retirer de ma table' : 'Poser sur ma table'}">${SIGNET}</button></div>`;
+              })
+              .join('')}</div></section>`,
+        )
         .join('') +
       `</div>`;
     return;
   }
   const cs = chCards(S.chap);
   C.innerHTML =
-    `<div class="chhd"><div class="rvh"><button class="tog" data-chb>← Programme</button></div><h3 class="sth">${esc(chName(S.chap))}</h3><button class="big" data-cram>Réviser les ${cs.length} cartes</button></div><p class="hint" style="margin-top:12px">Touchez une carte pour voir la réponse et son illustration.</p>` +
+    `<div class="chhd"><div class="rvh"><button class="tog" data-chb>← Chapitres</button><button class="tog" data-tab="${S.chap}" aria-pressed="${actCh().includes(S.chap)}">${actCh().includes(S.chap) ? 'Retirer de ma table' : 'Poser sur ma table'}</button></div><div class="chj">${jeuH(S.chap)}<div><h3 class="sth">${esc(titre(S.chap))}</h3><p class="prog">${progresTxt(S.chap)}</p></div></div><button class="big" data-cram>Réviser les ${cs.length} cartes</button></div><p class="hint" style="margin-top:12px">Touchez une carte pour voir la réponse et son illustration.</p>` +
     cs
       .map(
         (c, i) =>
@@ -68,6 +81,20 @@ $('chap').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (b && b.dataset.nv) {
     pickNiv(b);
+    return;
+  }
+  if (b && b.dataset.tab) {
+    const ch = b.dataset.tab,
+      on = basculer(ch);
+    render();
+    /* l'écran est redessiné, on rend le focus au même bouton */
+    $('chap').querySelector(`[data-tab="${ch}"]`)?.focus({ preventScroll: true });
+    if (on) poser($('chap').querySelector(`.tj[data-ch="${ch}"] .jeu`));
+    return;
+  }
+  if (b && b.hasAttribute('data-jour')) {
+    setHash('aujourdhui');
+    reviserJour();
     return;
   }
   if (b && b.dataset.ch) {
