@@ -22,6 +22,7 @@ import { render } from '../app.js';
 import { S } from '../etat.js';
 import { OBJ, PAL, REPOS, REPOS_MAX, dayOk, toast } from '../serie.js';
 import { $, APRES, AVANT, K, RETOUR, calme, esc, mixed, setHash, today } from '../util.js';
+import { animer } from './vivant.js';
 import { dechirer, distribuer, dosH, manier, packH, retourner } from './paquet.js';
 export { packH };
 
@@ -346,6 +347,11 @@ function openCard0(id) {
   }
   rotate(el.querySelector('.face svg[data-sol]'));
   iterer(el.querySelector('.face svg[data-iter]'));
+  /* légendaires : dessin animé, en pause quand on lit le verso */
+  if (own && c.v) {
+    const g = el.querySelector('[data-flip]');
+    animer(g.querySelector('.face'), c, () => !g.classList.contains('on'));
+  }
   const f = el.querySelector('[data-flip]') || el.querySelector('[data-cl]');
   f.focus({ preventScroll: true });
 }
@@ -449,6 +455,8 @@ function flipSlot(i) {
       `<span class="slt ${x.neuf ? 'nw' : ''}">${x.neuf ? 'Nouvelle' : `+${x.d} ✦`}</span>`,
     ),
   );
+  /* le dessin d'une légendaire s'anime, sauf pendant qu'on examine une carte par-dessus */
+  animer(b.querySelector('.face'), c, () => !$('albm') || $('albm').hidden);
   X.vu++;
   if (X.vu === X.res.length) finPack();
 }

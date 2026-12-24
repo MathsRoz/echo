@@ -26,7 +26,8 @@ export function draw() {
     f = F.f(P),
     dd = F.d ? F.d(P) : null,
     d = x => (dd ? dd(x) : (f(x + 1e-5) - f(x - 1e-5)) / 2e-5);
-  if (!S.view) S.view = { cx: F.view.cx, cy: F.view.cy, s: F.view.span / Math.min(W, H * 1.6) };
+  const neuve = !S.view;
+  if (neuve) S.view = { cx: F.view.cx, cy: F.view.cy, s: F.view.span / Math.min(W, H * 1.6) };
   const V = S.view,
     s = V.s,
     x0 = V.cx - (W / 2) * s,
@@ -66,7 +67,7 @@ export function draw() {
   };
   const lab = (x, y, t, cl = '', anc = 'start') =>
     `<text class="lb ${cl}" x="${r(x)}" y="${r(y)}" text-anchor="${anc}">${esc(t)}</text>`;
-  const dot = (x, y, rr = 6, cl = 'dot') =>
+  const dot = (x, y, rr = 7, cl = 'dot') =>
     `<circle class="${cl}" cx="${r(X(x))}" cy="${r(Y(y))}" r="${rr}"/>`;
   const seg = (xa, ya, xb, yb, cl, ex = '') =>
     `<path class="${cl}" ${ex} d="M${r(X(xa))} ${r(Y(ya))}L${r(X(xb))} ${r(Y(yb))}"/>`;
@@ -99,16 +100,21 @@ export function draw() {
     if (i)
       tk += `<text class="tk" x="${r(ay)}" y="${r(py + 4)}" text-anchor="end">${fmt(+v.toFixed(6))}</text>`;
   }
-  tk += `<text class="tk" x="${r(ay)}" y="${r(ax)}" text-anchor="end">0</text>`;
+  /* le 0 seulement si l'origine est dans le cadre */
+  if (X(0) >= 0 && X(0) <= W && Y(0) >= 0 && Y(0) <= H)
+    tk += `<text class="tk" x="${r(ay)}" y="${r(ax)}" text-anchor="end">0</text>`;
   const axes = `<path class="axis" d="M0 ${r(Y(0))}H${W}M${r(X(0))} 0V${H}"/>`;
   /* illustration */
   let un = '',
     ov = '',
     webOn = false;
   const ro = [];
+  const pasN = Math.max(1, Math.ceil(6 * s)),
+    /* points d'une suite : gros, mais jamais collés quand on dézoome */
+    rN = clamp((pasN / s) * 0.38, 2.4, 6.5);
   const ints = () => {
     const a = [];
-    const k = Math.max(1, Math.ceil(6 * s));
+    const k = pasN;
     for (let n = Math.max(0, Math.ceil(x0 / k) * k); n <= Math.min(Math.floor(x1), 400); n += k)
       a.push(n);
     return a;
@@ -119,7 +125,7 @@ export function draw() {
     if (o.t === 'whole')
       ov += F.disc
         ? ints()
-            .map(n => (isFinite(f(n)) ? dot(n, f(n), 8, 'dring') : ''))
+            .map(n => (isFinite(f(n)) ? dot(n, f(n), rN + 3, 'dring') : ''))
             .join('')
         : `<path class="hl" d="${path(f, -Infinity, Infinity)}"/>`;
     else if (o.t === 'br')
@@ -270,7 +276,7 @@ export function draw() {
       ov += pts
         .map(n =>
           isFinite(o.f(n))
-            ? `<circle class="dsq" cx="${r(X(n))}" cy="${r(Y(o.f(n)))}" r="3.2"/>`
+            ? `<circle class="dsq" cx="${r(X(n))}" cy="${r(Y(o.f(n)))}" r="4"/>`
             : '',
         )
         .join('');
@@ -410,22 +416,73 @@ export function draw() {
     const cc = chCards(S.chap)[S.cc];
     if (cc && cc.ty === 'pt') ov += dot(cc.p[0], cc.p[1], 9, 'tgt');
   }
-  svg.innerHTML = `<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path class="arw" d="M0 0L10 5L0 10z"/></marker><marker id="av" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="arw" d="M0 0L10 5L0 10z"/></marker></defs><path class="grid" d="${gd}"/>${axes}${un}${
+  svg.innerHTML = `<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="2.2" markerHeight="2.2" orient="auto"><path class="arw" d="M0 0L10 5L0 10z"/></marker><marker id="av" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="arw" d="M0 0L10 5L0 10z"/></marker></defs><path class="grid" d="${gd}"/>${un}${axes}${tk}${
     webOn
       ? ''
       : F.disc
-        ? ints()
+        ? /* une tige relie chaque terme à son rang */
+          `<path class="tige" d="${ints()
+            .filter(n => isFinite(f(n)))
+            .map(n => `M${r(X(n))} ${r(clamp(Y(0), -9, H + 9))}V${r(clamp(Y(f(n)), -9, H + 9))}`)
+            .join('')}"/>` +
+          ints()
             .map(n =>
               isFinite(f(n))
-                ? `<circle class="cpt" cx="${r(X(n))}" cy="${r(Y(f(n)))}" r="4.5"/>`
+                ? `<circle class="cpt" cx="${r(X(n))}" cy="${r(Y(f(n)))}" r="${r(rN)}"/>`
                 : '',
             )
             .join('')
         : `<path class="cur" d="${path(f, clip, Infinity)}"/>`
-  }${ov}${tk}`;
+  }${ov}`;
+  demeler(W, H);
+  /* « Recentrer » n'apparaît que si l'élève a déplacé ou zoomé le graphique */
+  $('reset').classList.toggle('vu', !!S.view.bouge);
   const R = $('ro');
   R.innerHTML = ro.map(esc).join('<br>');
   R.hidden = !ro.length;
+  /* l'explication vient de prendre sa place sous le graphique : on recadre */
+  if (neuve && svg.clientHeight !== H) {
+    S.view = null;
+    draw();
+  }
+}
+/* Étiquettes : elles restent dans le cadre, s'écartent les unes des autres, et effacent les nombres des axes qu'elles touchent. */
+function demeler(W, H) {
+  const boite = e => {
+      const b = e.getBBox();
+      return [b.x, b.y + 2, b.x + b.width, b.y + b.height - 2];
+    },
+    touche = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3],
+    bouge = (b, x, y) => [b[0] + x, b[1] + y, b[2] + x, b[3] + y],
+    posees = [];
+  svg.querySelectorAll('.lb').forEach(e => {
+    let b = boite(e);
+    if (b[2] < -30 || b[0] > W + 30 || b[3] < -30 || b[1] > H + 30) return;
+    const x = clamp(b[0], 5, Math.max(5, W - 5 - b[2] + b[0])) - b[0],
+      y = clamp(b[1], 3, Math.max(3, H - 3 - b[3] + b[1])) - b[1],
+      l = b[2] - b[0] + 8,
+      h = b[3] - b[1] + 2;
+    b = bouge(b, x, y);
+    const [dx, dy] = [
+      [0, 0],
+      [0, h],
+      [0, -h],
+      [-l, 0],
+      [l, 0],
+      [0, 2 * h],
+      [-l, h],
+      [l, h],
+    ].find(([i, j]) => {
+      const c = bouge(b, i, j);
+      return c[0] >= 0 && c[2] <= W && c[1] >= 0 && c[3] <= H && !posees.some(p => touche(c, p));
+    }) || [0, 0];
+    posees.push(bouge(b, dx, dy));
+    if (x + dx || y + dy) e.setAttribute('transform', `translate(${x + dx} ${y + dy})`);
+  });
+  svg.querySelectorAll('.tk').forEach(e => {
+    const b = boite(e);
+    if (posees.some(p => touche(b, p))) e.remove();
+  });
 }
 
 /* ---------- gestes : glisser, pincer, toucher ---------- */
@@ -472,6 +529,7 @@ svg.addEventListener('pointermove', e => {
     S.view.cx -= (m1[0] - m0[0]) * S.view.s;
     S.view.cy += (m1[1] - m0[1]) * S.view.s;
   }
+  if (moved) S.view.bouge = true;
   PT.set(e.pointerId, nw);
   draw();
 });
@@ -500,6 +558,7 @@ svg.addEventListener(
     if (!S.view) return;
     const [x, y] = loc(e);
     zoomAt(x, y, Math.exp(e.deltaY * 0.0015));
+    S.view.bouge = true;
     draw();
   },
   { passive: false },

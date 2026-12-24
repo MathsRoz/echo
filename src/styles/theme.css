@@ -19,7 +19,7 @@
   --hl: var(--act);
   --band: var(--act);
   --canvas: var(--fond);
-  --grid: #eceff5;
+  --grid: #e3e8f2;
   --axis: #7d8397;
   --r1: 14px;
   --r2: 10px;
@@ -29,7 +29,7 @@
   --or: #ff8a3d;
   --neg: #ff6b9a;
   --ok: #5fd39a;
-  --grid: #1c2333;
+  --grid: #242d42;
   --axis: #56607a;
   --fond: #0f1420;
   --surf: #171d2b;

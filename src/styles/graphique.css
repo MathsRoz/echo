@@ -10,12 +10,18 @@
   background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
+/* formule au-dessus, courbe, explication en dessous : rien ne recouvre la courbe */
 .gbox {
   position: relative;
-  height: clamp(230px, 40vh, 440px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: clamp(290px, 46vh, 500px);
 }
 #g {
   display: block;
+  grid-row: 2;
+  min-width: 0;
+  min-height: 0;
   width: 100%;
   height: 100%;
   touch-action: none;
@@ -24,34 +30,63 @@
   cursor: grab;
 }
 .fx {
-  position: absolute;
-  left: 12px;
-  top: 8px;
-  padding: 2px 8px;
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--bg) 85%, transparent);
-  color: var(--or);
-  font-size: 18px;
-  pointer-events: none;
+  grid-row: 1;
+  min-width: 0;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  padding: 8px 56px 8px 14px;
+  overflow-x: auto;
+  color: var(--ink);
+  font-size: 19px;
 }
 .gbt {
   position: absolute;
   right: 8px;
-  bottom: 8px;
+  top: 6px;
   display: flex;
   gap: 6px;
 }
 .gbt button {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   padding: 0;
-  border-radius: 50%;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  font-size: 18px;
-  line-height: 1;
+  border-radius: 12px;
+  border: 0;
+  background: var(--panel);
+  color: var(--hl);
   display: grid;
   place-items: center;
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(0.8);
+  transition:
+    opacity 0.18s,
+    transform 0.18s,
+    visibility 0.18s;
+}
+.gbt button.vu {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+.gbt svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gbt circle {
+  fill: currentColor;
+  stroke: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gbt button {
+    transition: none;
+  }
 }
 .gbt button[aria-pressed='true'] {
   background: var(--or);
@@ -59,17 +94,12 @@
   color: #fff;
 }
 .ro {
-  position: absolute;
-  left: 8px;
-  bottom: 8px;
-  max-width: calc(100% - 100px);
-  padding: 4px 9px;
-  border-radius: 9px;
-  background: color-mix(in srgb, var(--bg) 90%, transparent);
-  border: 1px solid var(--line);
-  font-size: 14px;
+  grid-row: 3;
+  padding: 9px 14px;
+  background: var(--panel);
+  font-size: 15px;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
-  pointer-events: none;
   line-height: 1.35;
 }
 .param {
@@ -139,8 +169,8 @@ input[type='range'] {
   fill: none;
 }
 .axis {
-  stroke: var(--axis);
-  stroke-width: 1.4;
+  stroke: var(--mut);
+  stroke-width: 1.6;
   fill: none;
 }
 .tk {
@@ -149,17 +179,23 @@ input[type='range'] {
 }
 .cur {
   stroke: var(--or);
-  stroke-width: 3;
+  stroke-width: 3.6;
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.tige {
+  stroke: var(--or);
+  stroke-width: 2;
+  opacity: 0.38;
+  fill: none;
+}
 .hl {
   stroke: var(--hl);
-  stroke-width: 7;
+  stroke-width: 9;
   fill: none;
   stroke-linecap: round;
-  opacity: 0.85;
+  opacity: 0.4;
 }
 .arw {
   fill: var(--hl);
@@ -233,8 +269,6 @@ input[type='range'] {
 }
 .cpt {
   fill: var(--or);
-  stroke: var(--bg);
-  stroke-width: 1.5;
 }
 .dring {
   fill: none;
@@ -252,11 +286,13 @@ input[type='range'] {
   stroke-width: 3;
 }
 .lb {
-  font: 700 14px var(--f);
+  font:
+    400 18px KaTeX_Main,
+    var(--f);
   fill: var(--ink);
   paint-order: stroke;
   stroke: var(--bg);
-  stroke-width: 4px;
+  stroke-width: 5px;
   stroke-linejoin: round;
 }
 .lbp {

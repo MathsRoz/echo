@@ -122,6 +122,8 @@ Chaque carte a :
 
 **Raretés** : commune, rare (bleu), épique (violet) et légendaire (or). Chaque rareté a sa lueur. Sur la grande carte, dans la vitrine et à l'ouverture d'un paquet, les épiques et les légendaires sont entourées de flammes animées : deux boucles enregistrées dans `src/images/`, réglées dans `flammes.css`. Si l'appareil demande moins d'animations, il ne reste que la lueur.
 
+**Dessins animés des légendaires** : sur la grande carte et quand elle sort d'un paquet, chaque légendaire a son animation, qui montre l'idée de la carte (le cercle de Pi se déroule, les engrenages tournent…). Ailleurs, le dessin est immobile. Les animations sont dans `album/vivant.js` ; une carte est reliée à la sienne par le champ `v`.
+
 **Titres** : compléter une série donne un titre, par exemple « Chasseur de monstres » pour le bestiaire.
 
 ### Présentation
@@ -224,10 +226,11 @@ verif/                  l'atelier de vérification des cartes (`npm run verif`)
 | `aujourdhui.js` | L'onglet Aujourd'hui : la séance, la notation, l'anti-triche |
 | `chapitres.js` | L'onglet Chapitres |
 | `fonctions/curseurs.js` | Sous le graphique d'une carte : formule et curseurs |
-| `fonctions/graphique.js` | Le graphique des cartes : tracé, illustrations, gestes |
+| `fonctions/graphique.js` | Le graphique des cartes : tracé, illustrations, placement des étiquettes, gestes |
 | `album/collection.js` | L'album : collection, paquets, poussière, liens |
 | `album/rendu.js` | L'album : affichage, grande carte, ouverture des paquets |
 | `album/motifs.js` | Fond des cartes de l'album : un motif de maths par série |
+| `album/vivant.js` | Dessins animés des cartes légendaires |
 
 **Les styles, `src/styles/`**
 
@@ -302,6 +305,7 @@ Dans `album.js`, ajouter un objet à la liste des cartes. Une nouvelle carte se 
 
 - `t` est la série : `math`, `thm`, `nb`, `crb`, `sol`, `par`, `eni`, `ins`, `sym`, `err`, `met` ou `nat`.
 - `r` est la rareté : 0 commune, 1 rare, 2 épique, 3 légendaire.
+- `v` (légendaires seulement) est le nom de son animation dans `album/vivant.js`.
 - `f` est l'illustration :
   - `tex` : une formule (`big:1` pour la grossir) ;
   - `bad` : une formule fausse, pour le bestiaire ;

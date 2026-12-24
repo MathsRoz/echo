@@ -130,15 +130,19 @@ const DES={
     let w='';for(let t=T1-2*Math.PI;t>T0+Math.PI;t-=.42){const a=P(t),b=P(t+2*Math.PI);w+=`M${(50+a[0]*S).toFixed(1)} ${(52-a[1]*S).toFixed(1)}Q${(50+(a[0]+b[0])/2*S*1.05).toFixed(1)} ${(52-(a[1]+b[1])/2*S*1.05).toFixed(1)} ${(50+b[0]*S).toFixed(1)} ${(52-b[1]*S).toFixed(1)}`}
     return `<path d="${w}" ${st} stroke-width="1.1" opacity=".55"/><path d="${d}" ${st}/>`})(),
   flocon:(()=>{let s='';for(let k=0;k<6;k++){s+=`<g transform="rotate(${k*60} 50 50)"><path d="M50 50V14M50 26L42 19M50 26L58 19M50 36L44 31M50 36L56 31M50 18L46 15M50 18L54 15" ${st} stroke-width="2"/></g>`}return s+`<path d="${Array.from({length:6},(_,k)=>{const a=k*Math.PI/3-Math.PI/2;return (k?'L':'M')+(50+8*Math.cos(a)).toFixed(1)+' '+(50+8*Math.sin(a)).toFixed(1)}).join('')}Z" fill="currentColor" fill-opacity=".3" ${st} stroke-width="1.6"/>`})(),
-  /* vue de profil : un cône de bourgeons disposés en spirale (angle d'or) ; ceux de derrière sont cachés,
-     ceux de devant plus clairs, ceux des côtés penchent vers l'extérieur ; le fond de chaque cône,
-     de la couleur de la page, cache ceux qu'il recouvre dans les deux thèmes */
-  romanesco:(()=>{const G=137.508*Math.PI/180,f=x=>+x.toFixed(1),B=[],N=34,H=56,Rb=32,ay=22;
-    for(let n=0;n<N;n++){const t=Math.sqrt((n+1)/N),th=n*G,rho=Rb*t,x=rho*Math.cos(th),z=rho*Math.sin(th);if(z<-.2*rho)continue;B.push({X:50+x,Y:ay+t*H+z*.3,z:z/rho,t,lean:x/Rb})}
-    B.push({X:50,Y:ay+1,z:0,t:.15,lean:0});B.sort((a,b)=>a.z-b.z||b.Y-a.Y);
-    const cone=w=>`M${f(-w)} 0C${f(-w*.5)} ${f(w*.4)} ${f(w*.5)} ${f(w*.4)} ${f(w)} 0L0 ${f(-w*1.75)}Z`;let s='';
-    for(const b of B){const d=cone(3.4+5.5*b.t);s+=`<g transform="translate(${f(b.X)} ${f(b.Y)}) rotate(${f(b.lean*20)})"><path d="${d}" style="fill:var(--fond,#18242c)"/><path d="${d}" fill="currentColor" fill-opacity="${(.1+.125*(b.z+1)).toFixed(2)}" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></g>`}
-    return s})(),
+  /* chou romanesco vu de dessus : des boutons en spirale (angle d'or) sur un dôme, écrasés vers le bord,
+     et chaque bouton porte la même spirale en petit ; ceux du centre recouvrent ceux du bord */
+  romanesco:(()=>{const OR=Math.PI*(3-Math.sqrt(5)),f=v=>+v.toFixed(1),B=.047,K=Math.sqrt(1.72*B);let s='';
+    for(let n=-26;n<74;n++){const t=.95*Math.exp(-B*n),g=(1+t**4)**-.25,e0=g**4;if(e0<.16)continue;
+      const th=n*OR+.4,R=42*t*g,r=R*K*1.1,e=Math.max(.42,e0),d=(.1+.45*(1-e0))/e;
+      const c=(x,y,q,o)=>`<circle${x?` cx="${f(x)}"`:''}${y?` cy="${f(y)}"`:''} r="${f(q)}"${o<1?` opacity="${o.toFixed(2)}"`:''}/>`;
+      s+=`<g transform="translate(${f(50+R*Math.cos(th))} ${f(50+R*Math.sin(th))}) rotate(${f(th*180/Math.PI%360)}) scale(${e.toFixed(2)} 1)">`;
+      if(r<1.3){s+=c(0,0,r*.92,.95)+'</g>';continue}
+      s+=`<circle r="${f(r)}" style="fill:var(--fond,#18242c)"/>`+c(0,0,r,.2);
+      const [N,b]=r>6?[26,.085]:r>3?[17,.12]:[9,.2],k=Math.sqrt(1.75*b);
+      for(let m=0;m<N;m++){const u=.76*Math.exp(-b*m),h=m*OR,q=u*k*r;if(q<.35)break;s+=c(r*(u*Math.cos(h)+d*(1-u)),r*u*Math.sin(h),q,.42+.55*(1-u/.76))}
+      s+=c(r*d,0,r*.13,1)+'</g>'}
+    return `<g fill="currentColor">${s}</g>`})(),
   /* Chaussée des Géants : colonnes hexagonales de hauteurs différentes, vues de trois quarts */
   chaussee:(()=>{const f=v=>+v.toFixed(1),R=9,cols=[];for(let q=-2;q<=2;q++)for(let r=-2;r<=2;r++){if(Math.abs(q+r)>2)continue;cols.push({x:50+R*1.5*q,y:58+R*Math.sqrt(3)*(r+q/2)*.5,h:8+((q*7+r*13+40)%5)*5})}
     cols.sort((a,b)=>a.y-b.y);let s='';
@@ -146,12 +150,14 @@ const DES={
       const side=`M${P(T[0])}L${D(T[0])}L${D(T[1])}L${D(T[2])}L${D(T[3])}L${P(T[3])}Z`;
       s+=`<path d="${side}" style="fill:var(--fond,#18242c)"/><path d="${side}" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M${P(T[1])}V${f(T[1][1]+c.h)}M${P(T[2])}V${f(T[2][1]+c.h)}" stroke="currentColor" stroke-width=".7" opacity=".6"/><path d="M${T.map(P).join('L')}Z" fill="currentColor" fill-opacity=".45" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>`}
     return s})(),
-  /* pomme de pin de profil : écailles en quinconce sur une silhouette ovale, celles du bas recouvrent celles du haut */
-  pomme:(()=>{const f=v=>+v.toFixed(1);let s=`<path d="M50 16V7" ${st}/>`;
-    for(let row=0;row<12;row++){const y=17+row*6.6;for(let j=-4;j<=4;j++){const x=50+j*9.6+(row%2)*4.8;if(((x-50)/27)**2+((y+4-54)/39)**2>1)continue;
-      const k=Math.max(.35,Math.sqrt(1-((x-50)/30)**2)),w=5.2*k,d=`M${f(x-w)} ${f(y)}Q${f(x-w)} ${f(y+8)} ${f(x)} ${f(y+9)}Q${f(x+w)} ${f(y+8)} ${f(x+w)} ${f(y)}Q${f(x)} ${f(y-2)} ${f(x-w)} ${f(y)}Z`;
-      s+=`<path d="${d}" style="fill:var(--fond,#18242c)"/><path d="${d}" fill="currentColor" fill-opacity="${f(.2+.3*k)}" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><circle cx="${f(x)}" cy="${f(y+5.5)}" r="${f(.9*k)}" fill="currentColor"/>`}}
-    return s})(),
+/* pomme de pin ouverte : écailles à l'angle d'or, dessinées du bas vers le haut, chacune recouvre celles du dessous */
+pomme:(()=>{const OR=Math.PI*(3-Math.sqrt(5)),f=v=>+v.toFixed(1);const L=[];for(let n=0;n<80;n++){const z=(n+.5)/80,env=Math.pow(Math.sin(Math.PI*(.12+.84*Math.pow(z,.86))),.8),R=33*env,th=n*OR+.35,co=Math.cos(th),si=Math.sin(th);if(co<-.1)continue;
+ const x=50+R*si,y=20+z*68,w=(3+6.6*env)*(.5+.5*Math.max(0,co)),h=(2+2.7*env)*.95,a=si*.42,ca=Math.cos(a),sa=Math.sin(a),P=(u,v)=>`${f(x+u*w*ca-v*h*sa)} ${f(y+u*w*sa+v*h*ca)}`;
+ /* plaque qui rejoint l'axe, puis la lèvre épaisse de l'écaille */
+ const bx=50+R*si*.45,by=y-1.2-R*.13,bw=w*.45,pq=`M${f(bx-bw)} ${f(by)}L${f(bx+bw)} ${f(by)}L${P(.92,-.1)}L${P(-.92,-.1)}Z`,lv=`M${P(-1,-.15)}Q${P(-.55,-1)} ${P(0,-1)}Q${P(.55,-1)} ${P(1,-.15)}Q${P(.6,1)} ${P(0,1.12)}Q${P(-.6,1)} ${P(-1,-.15)}Z`;
+ const op=.62+.36*Math.max(0,Math.cos(th+.45)),bord='fill="var(--fond)" stroke="var(--fond)" stroke-width="1.6" stroke-linejoin="round"';
+ L.push([z-co*.05,`<path d="${pq}" ${bord}/><path d="${pq}" fill="currentColor" opacity=".3"/><path d="${lv}" ${bord}/><path d="${lv}" fill="currentColor" opacity="${f(op*100)/100}"/>`+(co>.35?`<path d="M${P(-.4,.12)}Q${P(0,.32)} ${P(.4,.12)}" fill="none" stroke="var(--fond)" stroke-width="1.1" stroke-linecap="round" opacity=".55"/>`:'')])}
+ return `<path d="M50 22C50 14 51 9 55 5" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>`+L.sort((a,b)=>b[0]-a[0]).map(x=>x[1]).join('')})(),
   /* descente infinie : un escalier d'entiers qui descend, le sol à 0 l'arrête */
   descente:(()=>{let d='M10 18',s=`<path d="M8 86H92" ${st} opacity=".5"/>`;for(let i=0;i<6;i++)d+=`H${23+i*13}V${29+i*11}`;s+=`<path d="${d}" ${st}/>`;
     for(let i=0;i<6;i++)s+=`<circle cx="${16.5+i*13}" cy="${13+i*11}" r="2.4" fill="currentColor"/>`;
@@ -249,7 +255,7 @@ function crbPath(k){const P=CRB[k]();let x0=Infinity,x1=-Infinity,y0=Infinity,y1
   const s=84/Math.max(x1-x0,y1-y0),ox=50-(x0+x1)/2*s,oy=50+(y0+y1)/2*s;
   let m=1;return P.map(p=>{if(!p){m=1;return ''}const o=(m?'M':'L')+(ox+p[0]*s).toFixed(2)+' '+(oy-p[1]*s).toFixed(2);m=0;return o}).join('')}
 
-/* ---------- solides (arêtes ou maillages) ---------- */
+/* ---------- solides en verre ---------- */
 const PHI=(1+Math.sqrt(5))/2;
 function cyc(a){const o=[];for(const [x,y,z] of a)o.push([x,y,z],[z,x,y],[y,z,x]);return o}
 function signs(v){let o=[[...v]];for(let i=0;i<3;i++)if(v[i])o=o.flatMap(p=>[p,p.map((c,j)=>j===i?-c:c)]);return o}
@@ -263,11 +269,14 @@ function faces(V){const N=[],sub=(a,b)=>a.map((c,i)=>c-b[i]),cr=(a,b)=>[a[1]*b[2
   return N.map(n=>({n,d:dot(n,V.find(v=>true))})).map(f=>{const d=Math.max(...V.map(v=>dot(f.n,v)));return {n:f.n,d}})}
 function poly(V){V=uniq(V);const r=Math.max(...V.map(v=>Math.hypot(...v)));V=V.map(v=>v.map(c=>c/r));const E=edges(V),F=faces(V);
   const on=(f,v)=>Math.abs(f.n[0]*v[0]+f.n[1]*v[1]+f.n[2]*v[2]-f.d)<1e-6;
-  return {V,E,EF:E.map(([a,b])=>F.map((f,i)=>on(f,V[a])&&on(f,V[b])?i:-1).filter(i=>i>=0)),F}}
-function mesh(f,nu,nv,uR,vR,closeU,closeV,nf){const L=[],N=[];
-  for(let i=0;i<nu;i++){const u=uR[0]+(uR[1]-uR[0])*i/(closeU?nu:nu-1),l=[],m=[];for(let j=0;j<=48;j++){const v=vR[0]+(vR[1]-vR[0])*j/48;l.push(f(u,v));if(nf)m.push(nf(u,v))}L.push(l);N.push(m)}
-  for(let j=0;j<nv;j++){const v=vR[0]+(vR[1]-vR[0])*j/(closeV?nv:nv-1),l=[],m=[];for(let i=0;i<=64;i++){const u=uR[0]+(uR[1]-uR[0])*i/64;l.push(f(u,v));if(nf)m.push(nf(u,v))}L.push(l);N.push(m)}
-  let r=0;for(const l of L)for(const p of l)r=Math.max(r,Math.hypot(...p));return {L:L.map(l=>l.map(p=>p.map(c=>c/r))),N:nf?N:null}}
+  return {V,E,EF:E.map(([a,b])=>F.map((f,i)=>on(f,V[a])&&on(f,V[b])?i:-1).filter(i=>i>=0)),F:F.map(f=>{const I=V.map((v,i)=>i).filter(i=>on(f,V[i])),c=[0,1,2].map(k=>I.reduce((t,i)=>t+V[i][k],0)/I.length),d=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],n=f.n,x=V[I[0]].map((v,k)=>v-c[k]),y=[n[1]*x[2]-n[2]*x[1],n[2]*x[0]-n[0]*x[2],n[0]*x[1]-n[1]*x[0]],g=i=>{const w=V[i].map((v,k)=>v-c[k]);return Math.atan2(d(w,y),d(w,x))};return {n,d:f.d,t:I.sort((a,b)=>g(a)-g(b))}})}}
+/* solides à faces planes, puis surfaces p(u,v) avec u et v dans [0,1], découpées en nu × nv facettes ;
+   o = point intérieur le plus proche, pour savoir si la surface nous fait face (sans o : surface à une seule face) */
+const TAU=2*Math.PI;
+const KC=[[0,-.95,.56,0],[0,-.84,.30,0],[0,-.62,.17,0],[.04,-.36,.14,-14],[.2,-.1,.14,-38],[.45,.1,.14,-42],[.68,.34,.14,-18],[.72,.62,.14,18],[.55,.86,.14,62],[.28,.94,.14,100],[.06,.8,.15,150],[0,.58,.17,178],[0,.34,.25,180],[0,.06,.43,180],[0,-.28,.6,180],[0,-.62,.67,180],[0,-.86,.65,180],[0,-.95,.56,180]];
+/* bouteille de Klein : un tube dont le rayon varie ; KC donne le centre x, y, le rayon et l'angle de coupe, reliés par une courbe lisse */
+const klein=t=>{const n=KC.length-1,x=Math.min(n-1e-6,t*n),i=Math.floor(x),s=x-i,g=k=>KC[Math.max(0,Math.min(n,k))];
+  return [0,1,2,3].map(k=>{const a=g(i-1)[k],b=g(i)[k],c=g(i+1)[k],d=g(i+2)[k];return .5*(2*b+(c-a)*s+(2*a-5*b+4*c-d)*s*s+(3*b-a-3*c+d)*s*s*s)})};
 const SOL={
   tetra:()=>poly([[0,1,0],[Math.sqrt(8/9),-1/3,0],[-Math.sqrt(2/9),-1/3,Math.sqrt(2/3)],[-Math.sqrt(2/9),-1/3,-Math.sqrt(2/3)]]),
   cube:()=>poly(signs([1,1,1])),
@@ -275,40 +284,60 @@ const SOL={
   dodeca:()=>poly([...signs([1,1,1]),...cyc(signs([0,1/PHI,PHI]))]),
   icosa:()=>poly(cyc(signs([0,1,PHI]))),
   trunc:()=>{const I=poly(cyc(signs([0,1,PHI])));const V=[];for(const [a,b] of I.E){const A=I.V[a],B=I.V[b];V.push(A.map((c,k)=>c+(B[k]-c)/3),A.map((c,k)=>c+2*(B[k]-c)/3))}return poly(V)},
-  sphere:()=>mesh((u,v)=>[Math.cos(v)*Math.cos(u),Math.sin(v),Math.cos(v)*Math.sin(u)],12,7,[0,2*Math.PI],[-Math.PI/2,Math.PI/2],1,0,(u,v)=>[Math.cos(v)*Math.cos(u),Math.sin(v),Math.cos(v)*Math.sin(u)]),
-  cyl:()=>mesh((u,v)=>[Math.cos(u),v*1.1,Math.sin(u)],16,3,[0,2*Math.PI],[-1,1],1,0,(u,v)=>v>.999?[0,1,0]:[Math.cos(u),0,Math.sin(u)]),
-  cone:()=>mesh((u,v)=>[(1-v)*Math.cos(u),-1+2.2*v,(1-v)*Math.sin(u)],14,3,[0,2*Math.PI],[0,1],1,0,(u,v)=>{const n=[2.2*Math.cos(u),1,2.2*Math.sin(u)],l=Math.hypot(...n);return n.map(c=>c/l)}),
-  tess:()=>{const V=[];for(let i=0;i<16;i++)V.push([0,1,2,3].map(b=>i>>b&1?1:-1));const E=[];for(let i=0;i<16;i++)for(let b=0;b<4;b++){const j=i^(1<<b);if(j>i)E.push([i,j])}return {V4:V,E4:E}},
-  tore:()=>mesh((u,v)=>[(2+.8*Math.cos(v))*Math.cos(u),.8*Math.sin(v),(2+.8*Math.cos(v))*Math.sin(u)],16,8,[0,2*Math.PI],[0,2*Math.PI],1,1,(u,v)=>[Math.cos(v)*Math.cos(u),Math.sin(v),Math.cos(v)*Math.sin(u)]),
-  mobius:()=>mesh((u,v)=>[(1+v/2*Math.cos(u/2))*Math.cos(u),v/2*Math.sin(u/2),(1+v/2*Math.cos(u/2))*Math.sin(u)],34,5,[0,2*Math.PI],[-1,1],1,0),
-  klein:()=>mesh((u,v)=>{const c=Math.cos(u),s=Math.sin(u),cv=Math.cos(v),sv=Math.sin(v);
-    const x=-2/15*c*(3*cv-30*s+90*c**4*s-60*c**6*s+5*c*cv*s);
-    const y=-1/15*s*(3*cv-3*c*c*cv-48*c**4*cv+48*c**6*cv-60*s+5*c*cv*s-5*c**3*cv*s-80*c**5*cv*s+80*c**7*cv*s);
-    const z=2/15*(3+5*c*s)*sv;return [x,-y+1.2,z]},26,12,[0,Math.PI],[0,2*Math.PI],0,1)
+  sphere:()=>({nu:48,nv:24,e:41,p:(u,v)=>[Math.sin(Math.PI*v)*Math.cos(TAU*u),Math.cos(Math.PI*v),Math.sin(Math.PI*v)*Math.sin(TAU*u)],o:()=>[0,0,0]}),
+  cyl:()=>({nu:36,nv:1,e:42,ronds:[0,1],p:(u,v)=>[.66*Math.cos(TAU*u),.86-1.72*v,.66*Math.sin(TAU*u)],o:p=>[0,p[1],0]}),
+  cone:()=>({nu:36,nv:1,e:42,ronds:[1],p:(u,v)=>[.8*v*Math.cos(TAU*u),.98-1.8*v,.8*v*Math.sin(TAU*u)],o:p=>[0,p[1]-.3*Math.hypot(p[0],p[2]),0]}),
+  tore:()=>({nu:40,nv:18,e:43,p:(u,v)=>{const r=.69+.31*Math.cos(TAU*v);return [r*Math.cos(TAU*u),.31*Math.sin(TAU*v),r*Math.sin(TAU*u)]},o:p=>{const l=.69/Math.hypot(p[0],p[2]);return [p[0]*l,0,p[2]*l]}}),
+  mobius:()=>({nu:60,nv:4,e:36,ruban:1,p:(u,v)=>{const a=TAU*u,w=(v-.5)*.8,r=.92+w*Math.cos(a/2);return [r*Math.cos(a),w*Math.sin(a/2),r*Math.sin(a)]}}),
+  klein:()=>({nu:18,nv:51,e:47,p:(u,v)=>{const [x,y,r,a]=klein(v),A=a*Math.PI/180,c=r*Math.cos(TAU*u);return [x-.12+c*Math.cos(A),y+c*Math.sin(A),r*Math.sin(TAU*u)]}}),
+  tess:()=>({V4:Array.from({length:16},(_,i)=>[0,1,2,3].map(b=>i>>b&1?1:-1))})
 };
 const SOLC={};
-const TILT={klein:.25,tore:.75,mobius:.6,tetra:.38};
-function solSVG(k,ang){const S=SOLC[k]||(SOLC[k]=SOL[k]());
-  /* hypercube, rotation dans deux plans contenant la 4e dimension puis perspective vers notre espace */
-  if(S.V4){const c1=Math.cos(ang),s1=Math.sin(ang),c2=Math.cos(ang*.62),s2=Math.sin(ang*.62),cy=Math.cos(.55),sy=Math.sin(.55),ct=Math.cos(-.38),stt=Math.sin(-.38);
-    const Q=S.V4.map(([x,y,z,w])=>{let X=x*c1-w*s1,W=x*s1+w*c1;let Z=z*c2-W*s2;W=z*s2+W*c2;const p=1.9/(3.2-W);X*=p;const Y0=y*p;Z*=p;
-      const X2=X*cy+Z*sy,Z2=-X*sy+Z*cy,Y=Y0*ct-Z2*stt;return [50+X2*27,50-Y*27,W]});
-    return `<g fill="none" stroke="currentColor" stroke-linecap="round">`+S.E4.map(([a,b])=>{const p=Q[a],q=Q[b],w=(p[2]+q[2])/2;return `<path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}" stroke-width="${(1.2+.7*(w+1)).toFixed(2)}" opacity="${(.4+.3*(w+1)).toFixed(2)}"/>`}).join('')+Q.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${(1.3+.6*(p[2]+1)).toFixed(2)}" fill="currentColor" stroke="none"/>`).join('')+'</g>'}
-  /* inclinaison négative, on regarde les solides légèrement par-dessus */
-  let tl=-(TILT[k]||.42);
-  /* le tore reste vu de dessus, il se balance doucement entre une vue rasante et une vue plongeante en tournant sur lui-même */
-  if(k==='tore')tl=-(.8+.42*Math.sin(ang*.9));
-  const ca=Math.cos(ang),sa=Math.sin(ang),ct=Math.cos(tl),stl=Math.sin(tl);
-  const P=([x,y,z])=>{const X=x*ca+z*sa,Z=-x*sa+z*ca,Y=y*ct-Z*stl,Z2=y*stl+Z*ct;return [50+X*38,50-Y*38,Z2]};
-  if(S.E){const Q=S.V.map(P),fr=S.F.map(f=>{const n=f.n,Z=-n[0]*sa+n[2]*ca;return n[1]*stl+Z*ct<0});
-    let av='',ar='';S.E.forEach(([a,b],i)=>{const p=Q[a],q=Q[b],seg=`M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}`;if(S.EF[i].some(f=>fr[f]))av+=seg;else ar+=seg});
-    return `<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="${ar}" stroke-width="1.5" opacity=".3"/><path d="${av}" stroke-width="2.4"/></g>`}
-  /* maillages : les traits de l'arrière sont fins et pâles, ceux de l'avant épais, pour lire la profondeur */
-  /* avec des normales (tore) : un trait est plein si la surface est tournée vers nous ; sinon (surfaces à une seule face) selon la profondeur */
-  const dn=n=>{const Z=-n[0]*sa+n[2]*ca;return n[1]*stl+Z*ct};
-  let av='',ar='';S.L.forEach((l,li)=>{let q0=P(l[0]);for(let i=1;i<l.length;i++){const q=P(l[i]),seg=`M${q0[0].toFixed(1)} ${q0[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}`;
-    const back=S.N?dn(S.N[li][i-1])+dn(S.N[li][i])>0:q0[2]+q[2]>0;if(back)ar+=seg;else av+=seg;q0=q}});
-  return `<g fill="none" stroke="currentColor" stroke-linecap="round"><path d="${ar}" stroke-width="1" opacity=".28"/><path d="${av}" stroke-width="1.7"/></g>`}
+const TILT={klein:.2,mobius:.6,tetra:.38,cone:.34};
+/* tous les solides sont en verre : des facettes blanches translucides, plus claires sur les bords que de face */
+function solSVG(k,ang){const S=SOLC[k]||(SOLC[k]=SOL[k]()),f=v=>+v.toFixed(1);
+  if(S.V4)return hypercube(S.V4,ang);
+  /* inclinaison négative, on regarde les solides légèrement par-dessus ; le tore se balance doucement,
+     la bouteille de Klein aussi, sans se retourner, pour garder son anse visible */
+  const tl=k==='tore'?-(.8+.25*Math.sin(ang*.9-.5)):-(TILT[k]||.42),a=k==='klein'?.25*Math.sin((ang-.6)*1.3)-.12:ang,e=S.e||40;
+  const ca=Math.cos(a),sa=Math.sin(a),ct=Math.cos(tl),stl=Math.sin(tl);
+  const R=([x,y,z])=>{const X=x*ca+z*sa,Z=-x*sa+z*ca;return [X,y*ct-Z*stl,y*stl+Z*ct]},P=p=>f(50+p[0]*e)+' '+f(50-p[1]*e);
+  if(S.E){const Q=S.V.map(R),av=[],ar=[];let s='',B='',A='';
+    S.F.forEach((c,i)=>{const n=R(c.n),front=n[2]<0;(front?av:ar)[i]=1;
+      const d='M'+c.t.map(j=>P(Q[j])).join('L')+'Z',l=Math.max(0,-.5*n[0]+.6*n[1]-.6*n[2]);
+      s+=`<path d="${d}" fill="currentColor" opacity="${(front?.08+.42*l*l:.07).toFixed(2)}"/>`});
+    S.E.forEach(([i,j],m)=>{const d=`M${P(Q[i])}L${P(Q[j])}`;if(S.EF[m].some(c=>av[c]))A+=d;else B+=d});
+    return s+`<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="${B}" stroke-width="1.2" opacity=".4"/><path d="${A}" stroke-width="2.2"/></g>`}
+  const G=[],C={};for(let i=0;i<=S.nu;i++){G.push([]);for(let j=0;j<=S.nv;j++)G[i].push(R(S.p(i/S.nu,j/S.nv)))}
+  for(let i=0;i<S.nu;i++)for(let j=0;j<S.nv;j++){const q=[G[i][j],G[i+1][j],G[i+1][j+1],G[i][j+1]],[A,B,D,E]=q;
+    const u=[D[0]-A[0],D[1]-A[1],D[2]-A[2]],v=[E[0]-B[0],E[1]-B[1],E[2]-B[2]],n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],z=n[2]/(Math.hypot(...n)||1),bord=1-Math.abs(z);
+    let front=z<0,couche='',o;
+    if(S.o){const m=S.p((i+.5)/S.nu,(j+.5)/S.nv),c=S.o(m),w=R(m.map((x,h)=>x-c[h]));front=w[2]<0;o=(front?.16:.07)+(front?.84:.4)*bord**2}
+    /* bouteille : le corps très transparent, l'anse et le tube intérieur plus denses */
+    else if(k==='klein'){const tube=j>1&&j<36;couche=(j/6|0)+'';o=tube?.28+.62*bord**1.4:.06+.7*bord**2.2}
+    else {couche=(i/6|0)+'';o=.3+.45*bord}
+    /* facettes de même teinte réunies dans un seul tracé */
+    const t=Math.round(Math.min(.96,o)*50)/50,cle=couche+(front?'a':'b')+t;(C[cle]||(C[cle]=[t,'']))[1]+='M'+q.map(P).join('L')+'Z'}
+  let s=Object.values(C).map(([o,d])=>`<path d="${d}" opacity="${o}"/>`).join('');
+  const T=[],rond=j=>'M'+G.map(l=>P(l[j])).join('L')+(S.ruban?'':'Z');
+  for(const j of S.ronds||[])T.push(`<path d="${rond(j*S.nv)}" stroke-width="1.6" opacity="${j?.75:1}"${j?'':' fill="currentColor" fill-opacity=".2"'}/>`);
+  if(k==='cyl'||k==='cone'){/* génératrices du contour */
+    const L=[...G].sort((x,y)=>x[S.nv][0]-y[S.nv][0]);T.push(`<path d="${[L[0],L[L.length-1]].map(l=>`M${P(l[0])}L${P(l[S.nv])}`).join('')}" stroke-width="1.6" opacity=".85"/>`)}
+  /* sphère : équateur et méridiens très fins, pour voir la boule et sa rotation */
+  if(k==='sphere'){let B='',A='';const seg=(p,q)=>{const d=`M${P(p)}L${P(q)}`;if(p[2]+q[2]<0)A+=d;else B+=d};
+    for(let i=0;i<S.nu;i++)seg(G[i][12],G[i+1][12]);for(let i=0;i<S.nu;i+=8)for(let j=0;j<S.nv;j++)seg(G[i][j],G[i][j+1]);
+    T.push(`<path d="${B}" stroke-width=".8" opacity=".18"/><path d="${A}" stroke-width="1.1" opacity=".6"/>`)}
+  if(S.ruban)T.push(`<path d="${rond(0)}${rond(S.nv)}" stroke-width="2"/>`);
+  return `<g fill="currentColor">${s}</g><g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">${T.join('')}</g>`}
+/* hypercube : un cube dans un cube, projeté en perspective depuis la 4e dimension, où il tourne */
+function hypercube(V4,ang){const f=v=>+v.toFixed(1),a=(ang-.6)*.9,c1=Math.cos(a),s1=Math.sin(a),b0=.5+(ang-.6)*.25,ca=Math.cos(b0),sa=Math.sin(b0),ct=Math.cos(-.36),stl=Math.sin(-.36);
+  const V=V4.map(([x,y,z,w])=>{const p=1.42/(3-(y*s1+w*c1)),Y=(y*c1-w*s1)*p,X=x*p*ca+z*p*sa,Z=-x*p*sa+z*p*ca;return [f(50+X*34)+' '+f(50-(Y*ct-Z*stl)*34),Y*stl+Z*ct]});
+  let s='';for(let b=0;b<4;b++)for(let c=b+1;c<4;c++)for(let i=0;i<16;i++)if(!(i>>b&1)&&!(i>>c&1))s+=`<path d="M${[i,i|1<<b,i|1<<b|1<<c,i|1<<c].map(j=>V[j][0]).join('L')}Z" fill="currentColor" opacity=".055"/>`;
+  const E=[];for(let i=0;i<16;i++)for(let b=0;b<4;b++)if(!(i>>b&1)){const j=i|1<<b;E.push([V[i][0],V[j][0],b===3,(V[i][1]+V[j][1])/2])}
+  /* du fond vers l'avant, chaque arête est bordée de la couleur de la carte pour passer nettement devant les autres */
+  for(const [p,q,lien,z] of E.sort((x,y)=>y[3]-x[3])){const av=Math.max(0,Math.min(1,.5-z*.7)),w=lien?1.3:1.7+1.1*av,d=`M${p}L${q}`;
+    s+=`<path d="${d}" style="stroke:var(--fond,#18242c)" stroke-width="${f(w+1.8)}" opacity=".8"/><path d="${d}" stroke="currentColor" stroke-width="${f(w)}" stroke-linecap="round" opacity="${(lien?.62:.6+.4*av).toFixed(2)}"/>`}
+  return s+V.map(v=>{const [x,y]=v[0].split(' ');return `<circle cx="${x}" cy="${y}" r="1.9" fill="currentColor"/>`}).join('')}
 
 /* ---------- les cartes ---------- */
 const C=[
@@ -319,8 +348,8 @@ const C=[
 {t:'math',r:0,n:'René Descartes',s:R`1596 – 1650`,f:{svg:'m_de'},em:String.raw`Sur la carte, un repère, un point et ses coordonnées, l’idée qui porte son nom.`,d:R`Philosophe et mathématicien français, il relie la géométrie et l’algèbre grâce aux coordonnées.`,b:R`Dans La Géométrie, en 1637, il note les inconnues $x$, $y$, $z$ et les constantes $a$, $b$, $c$, une habitude qui dure encore. C’est aussi lui qui a donné aux nombres « imaginaires » leur nom, pour s’en moquer.`},
 {t:'math',r:1,n:'Hypatie',s:R`vers 355 – 415`,f:{svg:'m_hy'},em:String.raw`Sur la carte, une ellipse obtenue en coupant un cône, l’une des coniques qu’elle a étudiées.`,d:R`Mathématicienne et astronome d’Alexandrie, elle enseigne la philosophie et commente les grands traités grecs.`,b:R`C’est la première mathématicienne dont la vie est bien documentée. Elle a travaillé sur les coniques d’Apollonius et l’arithmétique de Diophante, et ses élèves venaient de tout le bassin méditerranéen.`},
 {t:'math',r:1,n:'Sophie Germain',s:R`1776 – 1831`,f:{svg:'m_sg'},em:String.raw`Sur la carte, une figure de Chladni, le sable qui se dépose sur une plaque qui vibre.`,d:R`Autodidacte parisienne, elle fait avancer la théorie des nombres et la physique des plaques vibrantes.`,b:R`Les femmes n’étant pas admises à l’École polytechnique, elle se procure les cours et écrit à Lagrange puis à Gauss sous le nom de « Monsieur Le Blanc ». En 1816, elle remporte le prix de l’Académie des sciences.`},
-{t:'math',r:3,n:'Leonhard Euler',s:R`1707 – 1783`,f:{svg:'m_le'},em:String.raw`Sur la carte, le point $\e^{i\theta}$ qui parcourt le cercle trigonométrique.`,d:R`Le mathématicien le plus prolifique de l’histoire, de l’analyse aux graphes en passant par la mécanique.`,b:R`On lui doit les notations $f(x)$, $\e$, $i$ et $\sum$. Devenu presque aveugle, il a continué à publier en dictant des calculs faits de tête. Ses œuvres complètes dépassent soixante-dix volumes.`},
-{t:'math',r:3,n:'Srinivasa Ramanujan',s:R`1887 – 1920`,f:{svg:'m_ra'},em:String.raw`Sur la carte, les cinq façons d’écrire 4 comme somme d’entiers, les partitions qu’il a étudiées.`,d:R`Génie indien en grande partie autodidacte, il découvre des milliers de formules sur les nombres et les séries.`,b:R`En 1913, il envoie au mathématicien anglais Hardy une lettre couverte de formules étonnantes, et Hardy le fait venir à Cambridge. Il laisse près de 3 900 résultats, dont certains sont encore étudiés aujourd’hui.`},
+{t:'math',r:3,v:'euler',n:'Leonhard Euler',s:R`1707 – 1783`,f:{svg:'m_le'},em:String.raw`Sur la carte, le point $\e^{i\theta}$ qui parcourt le cercle trigonométrique.`,d:R`Le mathématicien le plus prolifique de l’histoire, de l’analyse aux graphes en passant par la mécanique.`,b:R`On lui doit les notations $f(x)$, $\e$, $i$ et $\sum$. Devenu presque aveugle, il a continué à publier en dictant des calculs faits de tête. Ses œuvres complètes dépassent soixante-dix volumes.`},
+{t:'math',r:3,v:'ramanujan',n:'Srinivasa Ramanujan',s:R`1887 – 1920`,f:{svg:'m_ra'},em:String.raw`Sur la carte, les cinq façons d’écrire 4 comme somme d’entiers, les partitions qu’il a étudiées.`,d:R`Génie indien en grande partie autodidacte, il découvre des milliers de formules sur les nombres et les séries.`,b:R`En 1913, il envoie au mathématicien anglais Hardy une lettre couverte de formules étonnantes, et Hardy le fait venir à Cambridge. Il laisse près de 3 900 résultats, dont certains sont encore étudiés aujourd’hui.`},
 /* Théorèmes */
 {t:'thm',r:0,n:'Théorème de Pythagore',f:{tex:R`a^2+b^2=c^2`},d:R`Dans un triangle rectangle, le carré de l’hypoténuse est égal à la somme des carrés des deux autres côtés.`,b:R`On en connaît plusieurs centaines de démonstrations. L’une d’elles a été trouvée en 1876 par James Garfield, qui deviendra président des États-Unis.`},
 {t:'thm',r:0,n:'Théorème de Thalès',f:{tex:R`\frac{AM}{AB}=\frac{AN}{AC}`},d:R`Deux droites parallèles coupées par deux sécantes issues d’un même point découpent des longueurs proportionnelles.`,b:R`Selon la légende, Thalès aurait mesuré la hauteur de la pyramide de Khéops en comparant son ombre à celle d’un bâton planté dans le sable.`},
@@ -329,13 +358,13 @@ const C=[
 {t:'thm',r:1,n:'Valeurs intermédiaires',f:{svg:'tvi'},d:R`Une fonction continue qui passe d’une valeur négative à une valeur positive s’annule forcément entre les deux.`,b:R`Bolzano le démontre en 1817. Le théorème prouve qu’une équation a une solution sans savoir la calculer, puis on l’approche par dichotomie.`},
 {t:'thm',r:1,n:'Formule de Bayes',f:{tex:R`P_B(A)=\frac{P_A(B)\,P(A)}{P(B)}`},d:R`Elle permet de retourner une probabilité conditionnelle, en passant de $P_A(B)$ à $P_B(A)$.`,b:R`Publiée en 1763, après la mort de Thomas Bayes. Elle explique pourquoi un test médical fiable peut donner beaucoup de faux positifs quand la maladie est rare.`},
 {t:'thm',r:2,n:'Infinité des nombres premiers',f:{tex:R`2,\ 3,\ 5,\ 7,\ 11,\ 13,\ \dots`},d:R`Il existe une infinité de nombres premiers, il n’y a pas de plus grand nombre premier.`,b:R`La preuve d’Euclide tient en trois lignes. On multiplie une liste finie de nombres premiers et on ajoute 1. Le nombre obtenu a un diviseur premier qui n’est pas dans la liste, donc la liste n’était pas complète.`},
-{t:'thm',r:3,n:'Théorème des quatre couleurs',f:{svg:'couleurs'},d:R`Quatre couleurs suffisent pour colorier n’importe quelle carte sans que deux pays voisins aient la même couleur.`,b:R`Posé en 1852, il n’a été démontré qu’en 1976 par Appel et Haken, avec un ordinateur qui a vérifié près de 2 000 cas. C’est la première grande preuve qu’on ne pouvait pas vérifier entièrement à la main.`},
+{t:'thm',r:3,v:'couleurs',n:'Théorème des quatre couleurs',f:{svg:'couleurs'},d:R`Quatre couleurs suffisent pour colorier n’importe quelle carte sans que deux pays voisins aient la même couleur.`,b:R`Posé en 1852, il n’a été démontré qu’en 1976 par Appel et Haken, avec un ordinateur qui a vérifié près de 2 000 cas. C’est la première grande preuve qu’on ne pouvait pas vérifier entièrement à la main.`},
 /* Nombres */
 {t:'nb',r:1,n:'Zéro',f:{tex:String.raw`0`,big:1},d:R`Le nombre qui représente l’absence, et le chiffre qui permet d’écrire tous les autres en base dix.`,b:R`Les mathématiciens indiens, dont Brahmagupta au VIIe siècle, en font un vrai nombre avec ses règles de calcul. Il arrive en Europe vers 1200, grâce au livre de Fibonacci.`},
-{t:'nb',r:3,n:'Pi',f:{tex:R`\pi`,big:1},d:R`Le rapport entre le périmètre d’un cercle et son diamètre, environ 3,14159.`,b:R`Archimède l’encadrait déjà entre $3+\frac{10}{71}$ et $3+\frac17$. On en connaît des milliers de milliards de décimales, mais une quarantaine suffisent pour calculer la taille de l’univers observable à un atome près.`},
+{t:'nb',r:3,v:'pi',n:'Pi',f:{tex:R`\pi`,big:1},d:R`Le rapport entre le périmètre d’un cercle et son diamètre, environ 3,14159.`,b:R`Archimède l’encadrait déjà entre $3+\frac{10}{71}$ et $3+\frac17$. On en connaît des milliers de milliards de décimales, mais une quarantaine suffisent pour calculer la taille de l’univers observable à un atome près.`},
 {t:'nb',r:2,n:'Racine de deux',f:{tex:R`\sqrt2`,big:1},d:R`La longueur de la diagonale d’un carré de côté 1, environ 1,414.`,b:R`C’est le premier nombre connu qui ne s’écrit pas comme une fraction. Sa preuve par l’absurde, attribuée aux pythagoriciens, aurait fait scandale dans une école où « tout est nombre ».`},
 {t:'nb',r:2,n:'Nombre d’or',f:{tex:R`\varphi=\frac{1+\sqrt5}{2}`},d:R`Environ 1,618, c’est la solution positive de l’équation $x^2=x+1$.`,b:R`Les quotients de termes consécutifs de la suite de Fibonacci s’en approchent, $\lim_{n\to+\infty}\frac{F_{n+1}}{F_n}=\varphi$. On le dit présent partout en art, mais beaucoup de ces apparitions sont des légendes.`},
-{t:'nb',r:3,n:'Le nombre e',f:{tex:R`\e`,big:1},d:R`La base de l’exponentielle, environ 2,71828. La tangente à la courbe de $x\mapsto\e^x$ en 0 a pour pente 1.`,b:R`Jacques Bernoulli le rencontre en 1683 en étudiant les intérêts composés, $\lim_{n\to+\infty}\left(1+\frac1n\right)^n=\e$. C’est Euler qui lui donne son nom.`},
+{t:'nb',r:3,v:'e',n:'Le nombre e',f:{tex:R`\e`,big:1},d:R`La base de l’exponentielle, environ 2,71828. La tangente à la courbe de $x\mapsto\e^x$ en 0 a pour pente 1.`,b:R`Jacques Bernoulli le rencontre en 1683 en étudiant les intérêts composés, $\lim_{n\to+\infty}\left(1+\frac1n\right)^n=\e$. C’est Euler qui lui donne son nom.`},
 {t:'nb',r:2,n:'Le nombre i',f:{tex:R`i^2=-1`},d:R`Le nombre imaginaire dont le carré vaut $-1$, porte d’entrée des nombres complexes.`,b:R`Au XVIe siècle, Cardan et Bombelli l’utilisent dans leurs calculs sans y croire vraiment. Aujourd’hui, les complexes servent en électricité, en traitement du signal et en mécanique quantique.`},
 {t:'nb',r:0,n:'1729',f:{tex:R`1^3+12^3=9^3+10^3`},d:R`Le plus petit entier qui s’écrit de deux façons différentes comme somme de deux cubes.`,b:R`Hardy rend visite à Ramanujan malade et lui dit que son taxi portait le numéro 1729, un nombre sans intérêt. Ramanujan lui répond aussitôt qu’au contraire, il est très intéressant.`},
 {t:'nb',r:0,n:'Constante gamma',f:{tex:R`\gamma\approx0{,}5772`},d:R`La constante d’Euler-Mascheroni, l’écart entre la somme des inverses des entiers et le logarithme.`,b:R`Elle vérifie $\lim_{n\to+\infty}\left(1+\frac12+\dots+\frac1n-\ln n\right)=\gamma$. On ne sait toujours pas si c’est une fraction. C’est l’un des mystères les plus simples à énoncer des mathématiques.`},
@@ -365,7 +394,7 @@ const C=[
 {t:'par',r:1,n:'Hôtel de Hilbert',f:{svg:'hilbert'},d:R`Un hôtel a une infinité de chambres, toutes occupées. Un nouveau client arrive. Y a-t-il de la place ?`,b:R`Oui ! Le client de la chambre $n$ passe dans la chambre $n+1$, et la chambre 1 se libère. On peut même loger une infinité de nouveaux clients, en envoyant chaque ancien client dans la chambre $2n$.`},
 {t:'par',r:1,n:'Paradoxe de Simpson',f:{svg:'simpson'},d:R`Une tendance vraie dans chaque groupe peut s’inverser quand on regroupe les données.`,b:R`En 1973, l’université de Berkeley semblait admettre moins de femmes que d’hommes. Département par département, c’était plutôt l’inverse, car les femmes postulaient davantage dans les filières les plus sélectives.`},
 {t:'par',r:2,n:'Paradoxe de Russell',f:{tex:R`R=\{x\mid x\notin x\}`},d:R`Un barbier rase tous ceux qui ne se rasent pas eux-mêmes, et seulement eux. Qui rase le barbier ?`,b:R`S’il se rase, il ne devrait pas, et s’il ne se rase pas, il devrait. En 1901, Bertrand Russell trouve la même contradiction dans la théorie des ensembles, qu’il faudra reconstruire.`},
-{t:'par',r:3,n:'Paradoxe de Banach-Tarski',f:{svg:'banach'},d:R`On peut découper une boule en cinq morceaux et les réassembler en deux boules identiques à la première.`,b:R`Démontré en 1924 par Banach et Tarski. Les morceaux sont si étranges qu’on ne peut pas leur attribuer de volume, et leur existence repose sur l’axiome du choix. Impossible, donc, de dupliquer une orange.`},
+{t:'par',r:3,v:'banach',n:'Paradoxe de Banach-Tarski',f:{svg:'banach'},d:R`On peut découper une boule en cinq morceaux et les réassembler en deux boules identiques à la première.`,b:R`Démontré en 1924 par Banach et Tarski. Les morceaux sont si étranges qu’on ne peut pas leur attribuer de volume, et leur existence repose sur l’axiome du choix. Impossible, donc, de dupliquer une orange.`},
 /* Énigmes */
 {t:'eni',r:0,n:'Ponts de Königsberg',f:{svg:'konig'},d:R`Peut-on se promener dans la ville en traversant chacun des sept ponts une seule fois ?`,b:R`Euler prouve en 1736 que c’est impossible, car trop de quartiers sont reliés par un nombre impair de ponts. Ce raisonnement donne naissance à la théorie des graphes.`},
 {t:'eni',r:0,n:'Tours de Hanoï',f:{svg:'hanoi'},d:R`Déplacer une pile de disques d’un piquet à un autre, un disque à la fois, sans jamais poser un grand disque sur un petit.`,b:R`Inventé par Édouard Lucas en 1883. Il faut au minimum $2^n-1$ coups pour $n$ disques. Avec 64 disques, à un coup par seconde, il faudrait près de 585 milliards d’années.`},
@@ -374,7 +403,7 @@ const C=[
 {t:'eni',r:1,n:'Grand théorème de Fermat',f:{tex:R`x^n+y^n=z^n`},d:R`Pour $n\geqslant3$, cette équation n’a aucune solution en entiers strictement positifs.`,b:R`Vers 1637, Fermat écrit dans une marge qu’il a une démonstration merveilleuse, mais que la marge est trop étroite pour la contenir. Il faut attendre 1994 et Andrew Wiles, après sept ans de travail en secret.`},
 {t:'eni',r:1,n:'Conjecture de Syracuse',f:{tex:R`u_{n+1}=\begin{cases}\frac{u_n}{2}\\[2pt]3u_n+1\end{cases}`},d:R`On part d’un entier. S’il est pair, on le divise par 2, sinon on le multiplie par 3 et on ajoute 1. Arrive-t-on toujours à 1 ?`,b:R`Personne ne le sait. La conjecture a été vérifiée par ordinateur pour des nombres gigantesques, mais aucune preuve n’existe. Paul Erdős disait que les mathématiques n’étaient pas prêtes pour ce problème.`},
 {t:'eni',r:2,n:'Conjecture de Goldbach',f:{tex:R`28=5+23=11+17`},d:R`Tout nombre pair supérieur à 2 est-il la somme de deux nombres premiers ?`,b:R`Christian Goldbach pose la question dans une lettre à Euler en 1742. Elle a été vérifiée jusqu’à plus d’un milliard de milliards, mais n’est toujours pas démontrée.`},
-{t:'eni',r:3,n:'Hypothèse de Riemann',f:{tex:R`\zeta(s)=\sum_{n=1}^{+\infty}\frac{1}{n^s}`},d:R`Où se trouvent les zéros de la fonction zêta ? La réponse dirait comment se répartissent les nombres premiers.`,b:R`Énoncée par Riemann en 1859, c’est l’un des sept problèmes du millénaire. Sa résolution rapporterait un million de dollars à son auteur.`},
+{t:'eni',r:3,v:'riemann',n:'Hypothèse de Riemann',f:{tex:R`\zeta(s)=\sum_{n=1}^{+\infty}\frac{1}{n^s}`},d:R`Où se trouvent les zéros de la fonction zêta ? La réponse dirait comment se répartissent les nombres premiers.`,b:R`Énoncée par Riemann en 1859, c’est l’un des sept problèmes du millénaire. Sa résolution rapporterait un million de dollars à son auteur.`},
 /* Instruments */
 {t:'ins',r:0,n:'Compas',f:{svg:'compas'},d:R`Il trace des cercles et reporte des longueurs. Avec la règle, c’est l’outil roi des constructions géométriques.`,b:R`En 1796, à 19 ans, Gauss découvre qu’on peut construire à la règle et au compas un polygone régulier à 17 côtés. C’est la toute première entrée de son journal mathématique, qu’il tiendra pendant près de vingt ans.`},
 {t:'ins',r:0,n:'Boulier',f:{svg:'boulier'},d:R`Des boules qui glissent sur des tiges, pour compter et calculer très vite.`,b:R`Le soroban japonais est encore enseigné. Les plus entraînés finissent par calculer de tête en imaginant les boules. On appelait aussi abaques les tables de calcul de ce genre.`},
@@ -383,7 +412,7 @@ const C=[
 {t:'ins',r:1,n:'Règle à calcul',f:{tex:R`\ln(ab)=\ln a+\ln b`},d:R`Deux réglettes graduées qui glissent l’une contre l’autre, pour multiplier en additionnant des longueurs.`,b:R`Elle repose sur les logarithmes de Neper, publiés en 1614. Inventée vers 1620, elle est restée l’outil des ingénieurs jusqu’aux calculatrices des années 1970, y compris pour les missions Apollo.`},
 {t:'ins',r:1,n:'Os d’Ishango',f:{svg:'ishango'},d:R`Un os gravé de séries d’encoches, trouvé en République démocratique du Congo.`,b:R`Vieux d’environ 20 000 ans, c’est l’un des plus anciens objets mathématiques connus. Ses entailles forment des groupes que certains chercheurs interprètent comme un système de comptage.`},
 {t:'ins',r:2,n:'Pascaline',f:{svg:'pascaline'},d:R`L’une des premières machines à calculer mécaniques, faite de roues dentées.`,b:R`Blaise Pascal la conçoit en 1642, à 19 ans, pour aider son père dans ses calculs d’impôts. Elle additionne et soustrait en gérant les retenues toute seule.`},
-{t:'ins',r:3,n:'Machine d’Anticythère',f:{svg:'antik'},d:R`Un mécanisme antique à engrenages qui calculait la position des astres.`,b:R`Retrouvée en 1901 dans une épave au large d’une île grecque, elle date d’environ deux mille ans et prévoyait les éclipses. Rien d’aussi précis n’a été construit avant les horloges du Moyen Âge.`},
+{t:'ins',r:3,v:'antik',n:'Machine d’Anticythère',f:{svg:'antik'},d:R`Un mécanisme antique à engrenages qui calculait la position des astres.`,b:R`Retrouvée en 1901 dans une épave au large d’une île grecque, elle date d’environ deux mille ans et prévoyait les éclipses. Rien d’aussi précis n’a été construit avant les horloges du Moyen Âge.`},
 /* Symboles */
 {t:'sym',r:0,n:'Le signe égal',f:{tex:String.raw`=`,big:1},d:R`Deux traits parallèles pour dire que deux quantités sont égales.`,b:R`Robert Recorde l’invente en 1557 pour ne plus écrire « est égal à » à chaque ligne. Il le justifie en disant que rien n’est plus égal que deux droites parallèles.`},
 {t:'sym',r:0,n:'Plus et moins',f:{tex:String.raw`+\;-`,big:1},d:R`Les signes de l’addition et de la soustraction.`,b:R`Ils apparaissent pour la première fois dans un livre imprimé en 1489, sous la plume de Johannes Widmann. Le + viendrait d’une écriture rapide du mot latin et.`},
@@ -392,7 +421,7 @@ const C=[
 {t:'sym',r:1,n:'Infini',f:{tex:String.raw`\infty`,big:1},d:R`Le symbole de l’infini, un huit couché.`,b:R`John Wallis l’utilise en 1655. Ce n’est pas un nombre, on ne calcule pas avec. On écrit $\lim_{x\to+\infty}$ pour décrire ce qui se passe quand $x$ devient aussi grand que l’on veut.`},
 {t:'sym',r:1,n:'Sigma',f:{tex:String.raw`\displaystyle\sum`,big:1},d:R`La lettre grecque sigma, pour écrire une somme de façon compacte.`,b:R`Euler l’emploie en 1755, sigma comme « somme ». La formule $\sum_{k=1}^{n}k=\frac{n(n+1)}{2}$ aurait permis au jeune Gauss d’additionner en un instant les entiers de 1 à 100.`},
 {t:'sym',r:2,n:'Intégrale',f:{tex:String.raw`\displaystyle\int`,big:1},d:R`Le symbole de l’intégrale, un S allongé.`,b:R`Leibniz l’écrit pour la première fois dans ses notes le 29 octobre 1675. Le S est celui de summa, la somme, car une intégrale additionne une infinité de tranches très fines.`},
-{t:'sym',r:3,n:'Ensemble vide',f:{tex:String.raw`\varnothing`,big:1},d:R`Le symbole de l’ensemble qui ne contient aucun élément.`,b:R`Le groupe de mathématiciens Bourbaki l’adopte en 1939. André Weil, qui connaissait le norvégien, propose la lettre Ø de cet alphabet. Ce n’est donc pas un zéro barré.`},
+{t:'sym',r:3,v:'vide',n:'Ensemble vide',f:{tex:String.raw`\varnothing`,big:1},d:R`Le symbole de l’ensemble qui ne contient aucun élément.`,b:R`Le groupe de mathématiciens Bourbaki l’adopte en 1939. André Weil, qui connaissait le norvégien, propose la lettre Ø de cet alphabet. Ce n’est donc pas un zéro barré.`},
 /* Bestiaire des erreurs */
 {t:'err',r:0,n:'Le Distributeur fou',f:{bad:R`(a+b)^2=a^2+b^2`},d:R`Il oublie le double produit à chaque développement.`,b:R`Pour le vaincre, $(a+b)^2=a^2+2ab+b^2$. Vérifiez avec $a=b=1$, on trouve 4 et non 2.`},
 {t:'err',r:0,n:'La Racine éclatée',f:{bad:R`\sqrt{a+b}=\sqrt a+\sqrt b`},d:R`Elle découpe les racines carrées n’importe comment.`,b:R`Contre-exemple, $\sqrt{9+16}=\sqrt{25}=5$ alors que $\sqrt9+\sqrt{16}=7$. Seul le produit se sépare, $\sqrt{ab}=\sqrt a\times\sqrt b$ pour $a$ et $b$ positifs.`},
@@ -401,7 +430,7 @@ const C=[
 {t:'err',r:1,n:'Le Pourcentage boomerang',f:{bad:R`+20\,\%\ \text{puis}\ -20\,\%=0\,\%`},d:R`Il croit qu’une hausse puis une baisse du même pourcentage s’annulent.`,b:R`Les coefficients multiplicateurs se multiplient, $1{,}2\times0{,}8=0{,}96$. Le prix a donc baissé de 4 %.`},
 {t:'err',r:1,n:'L’Exponentielle gloutonne',f:{bad:R`\e^{a+b}=\e^a+\e^b`},d:R`Elle transforme les sommes en sommes, au lieu de les transformer en produits.`,b:R`La vraie propriété est $\e^{a+b}=\e^a\times\e^b$. Avec $a=b=0$, le monstre affirme que $1=2$, il se trahit tout seul.`},
 {t:'err',r:2,n:'Le Diviseur par zéro',f:{bad:R`\frac10=+\infty`},d:R`Il divise par zéro et en tire des conclusions absurdes.`,b:R`Diviser par 0 n’a pas de sens. C’est son arme favorite pour « prouver » que $1=2$, en simplifiant en douce par $a-b$ alors que $a=b$. Seules les limites, comme $\lim_{x\to0^+}\frac1x=+\infty$, décrivent ce qui se passe près de 0.`},
-{t:'err',r:3,n:'L’Indéterminé',f:{bad:R`(+\infty)-(+\infty)=0`},d:R`Le plus redoutable de tous, il calcule avec l’infini comme avec un nombre.`,b:R`C’est une forme indéterminée, tout dépend des suites. Par exemple $\lim_{n\to+\infty}(n^2-n)=+\infty$ alors que $\lim_{n\to+\infty}\big((n+1)-n\big)=1$. Il faut factoriser ou transformer l’expression.`}
+{t:'err',r:3,v:'indet',n:'L’Indéterminé',f:{bad:R`(+\infty)-(+\infty)=0`},d:R`Le plus redoutable de tous, il calcule avec l’infini comme avec un nombre.`,b:R`C’est une forme indéterminée, tout dépend des suites. Par exemple $\lim_{n\to+\infty}(n^2-n)=+\infty$ alors que $\lim_{n\to+\infty}\big((n+1)-n\big)=1$. Il faut factoriser ou transformer l’expression.`}
 ];
 /* ===== Saison 2, 79 cartes choisies dans le tableau de propositions ===== */
 const C2=[
@@ -443,7 +472,7 @@ const C2=[
 {t:'crb',r:0,n:'Spirale d’Archimède',f:{crb:'archi'},d:R`Une spirale dont les spires sont toutes espacées de la même distance.`,b:R`On l’obtient en avançant à vitesse constante sur une droite qui tourne. On la retrouve dans le sillon d’un disque vinyle ou dans un ressort de montre.`},
 {t:'crb',r:0,n:'Rosace',f:{crb:'rose'},d:R`Une courbe en forme de fleur, d’équation polaire $r=\cos(k\theta)$.`,b:R`Le nombre de pétales dépend de $k$, $k$ pétales si $k$ est impair, $2k$ si $k$ est pair. Le mathématicien italien Guido Grandi les a étudiées au XVIIIe siècle.`},
 {t:'crb',r:2,n:'Triangle de Sierpinski',f:{crb:'sierp'},d:R`Une fractale obtenue en retirant sans fin le triangle central de chaque triangle.`,b:R`Wacław Sierpiński la décrit en 1915. Coloriez les nombres impairs du triangle de Pascal, le même motif apparaît. Son aire tend vers 0 alors que le périmètre tend vers $+\infty$.`},
-{t:'crb',r:3,n:'Ensemble de Mandelbrot',f:{svg:'mandel'},d:R`Les nombres $c$ pour lesquels la suite $z_{n+1}=z_n^2+c$, partie de 0, reste bornée.`,b:R`Benoît Mandelbrot en publie les premières images vers 1980, grâce aux ordinateurs. En zoomant sur son bord, on découvre sans fin de nouveaux motifs, et même de petites copies de l’ensemble entier.`},
+{t:'crb',r:3,v:'mandel',n:'Ensemble de Mandelbrot',f:{svg:'mandel'},d:R`Les nombres $c$ pour lesquels la suite $z_{n+1}=z_n^2+c$, partie de 0, reste bornée.`,b:R`Benoît Mandelbrot en publie les premières images vers 1980, grâce aux ordinateurs. En zoomant sur son bord, on découvre sans fin de nouveaux motifs, et même de petites copies de l’ensemble entier.`},
 /* Solides */
 {t:'sol',r:0,n:'Sphère',f:{sol:'sphere'},d:R`L’ensemble des points de l’espace à une même distance du centre.`,b:R`Son volume vaut $\frac43\pi r^3$ et son aire $4\pi r^2$, deux formules trouvées par Archimède. À volume égal, c’est le solide qui a la plus petite surface, d’où la forme des bulles de savon.`},
 {t:'sol',r:0,n:'Cylindre',f:{sol:'cyl'},d:R`Un disque qui avance le long d’un axe, volume $\pi r^2h$.`,b:R`Archimède montre qu’une sphère occupe les deux tiers du cylindre qui l’entoure exactement. Les boîtes de conserve sont cylindriques, car on les fabrique facilement en enroulant une feuille de métal.`},
@@ -458,7 +487,7 @@ const C2=[
 {t:'eni',r:2,n:'Voyageur de commerce',f:{svg:'tsp'},d:R`Quel est le plus court circuit qui passe une fois par chaque ville et revient au départ ?`,b:R`Avec quelques villes, on teste tous les circuits, mais leur nombre explose. On ne connaît aucune méthode rapide pour un grand nombre de villes, et savoir s’il en existe une est lié au problème P = NP, l’un des problèmes du millénaire.`},
 {t:'eni',r:0,n:'Jeu de Nim',f:{svg:'nim'},d:R`Chacun son tour, on retire des allumettes dans un seul tas. Celui qui prend la dernière gagne.`,b:R`En 1901, Charles Bouton donne la stratégie gagnante. On écrit la taille des tas en base 2 et on joue pour que chaque colonne ait un nombre pair de 1. Ce jeu apparaît dans le film L’Année dernière à Marienbad.`},
 {t:'eni',r:1,n:'Conjecture de Kepler',f:{svg:'kepler'},d:R`La meilleure façon d’empiler des sphères est-elle celle des oranges chez le marchand ?`,b:R`Kepler l’affirme en 1611, l’empilement remplit environ 74 % de l’espace. Thomas Hales le démontre en 1998 avec l’aide d’un ordinateur, et une vérification complète par ordinateur est achevée en 2014.`},
-{t:'eni',r:3,n:'Conjecture de Poincaré',f:{svg:'poinc'},d:R`Une surface sur laquelle toute boucle peut se resserrer en un point est-elle une sphère ? La question porte sur la dimension 3.`,b:R`Posée par Henri Poincaré en 1904, elle est démontrée par Grigori Perelman en 2003. Il refuse la médaille Fields en 2006, puis le million de dollars du prix du millénaire en 2010.`},
+{t:'eni',r:3,v:'poincare',n:'Conjecture de Poincaré',f:{svg:'poinc'},d:R`Une surface sur laquelle toute boucle peut se resserrer en un point est-elle une sphère ? La question porte sur la dimension 3.`,b:R`Posée par Henri Poincaré en 1904, elle est démontrée par Grigori Perelman en 2003. Il refuse la médaille Fields en 2006, puis le million de dollars du prix du millénaire en 2010.`},
 {t:'eni',r:1,n:'Nombres premiers jumeaux',f:{tex:R`(11,13),\ (17,19),\ (29,31)`},d:R`Y a-t-il une infinité de couples de nombres premiers qui ne diffèrent que de 2 ?`,b:R`Personne ne le sait. En 2013, Yitang Zhang prouve qu’une infinité de couples de nombres premiers sont séparés de moins de 70 millions. Ce seuil a ensuite été abaissé à 246.`},
 /* Instruments */
 {t:'ins',r:0,n:'Sextant',f:{svg:'sextant'},d:R`Un instrument pour mesurer la hauteur du Soleil au-dessus de l’horizon.`,b:R`À midi, cette hauteur donne la latitude du bateau. Son nom vient de son arc, un sixième de cercle. Les marins s’en sont servis pendant plus de deux siècles, avant le GPS.`},
@@ -488,14 +517,14 @@ const C2=[
 {t:'met',r:0,n:'Disjonction de cas',f:{svg:'cas'},d:R`On découpe le problème en cas qui couvrent toutes les possibilités, et on les traite un par un.`,b:R`Pour montrer que $n(n+1)$ est pair, on distingue $n$ pair et $n$ impair. Dans les deux cas, un des deux facteurs est pair. Il faut vérifier qu’aucun cas n’a été oublié.`},
 {t:'met',r:1,n:'Contraposée',f:{tex:R`(A\Rightarrow B)\iff(\bar B\Rightarrow\bar A)`},d:R`Pour montrer « si A alors B », on montre « si non B alors non A ».`,b:R`Pour prouver que si $n^2$ est pair alors $n$ est pair, on montre que si $n$ est impair alors $n^2$ est impair. Attention, la réciproque « si B alors A » est une autre affirmation.`},
 {t:'met',r:2,n:'Double inclusion',f:{tex:R`A\subset B\ \text{et}\ B\subset A`},d:R`Pour montrer que deux ensembles sont égaux, on montre que chacun est inclus dans l’autre.`,b:R`C’est la méthode habituelle pour l’égalité d’ensembles de solutions. On prend un élément quelconque de $A$ et on montre qu’il est dans $B$, puis l’inverse.`},
-{t:'met',r:3,n:'Principe des tiroirs',f:{svg:'tiroirs'},d:R`Si on range plus d’objets que de tiroirs, un tiroir contient au moins deux objets.`,b:R`Évident, et pourtant redoutable. Il prouve par exemple que deux Parisiens ont exactement le même nombre de cheveux, car il y a plus d’habitants que de cheveux possibles sur une tête. Dirichlet l’a utilisé en 1834.`},
+{t:'met',r:3,v:'tiroirs',n:'Principe des tiroirs',f:{svg:'tiroirs'},d:R`Si on range plus d’objets que de tiroirs, un tiroir contient au moins deux objets.`,b:R`Évident, et pourtant redoutable. Il prouve par exemple que deux Parisiens ont exactement le même nombre de cheveux, car il y a plus d’habitants que de cheveux possibles sur une tête. Dirichlet l’a utilisé en 1834.`},
 /* Maths dans la nature */
 {t:'nat',r:0,n:'Tournesol',f:{svg:'tournesol'},d:R`Les graines forment des spirales dont les nombres sont souvent deux termes consécutifs de la suite de Fibonacci.`,b:R`On compte par exemple 34 spirales dans un sens et 55 dans l’autre. Chaque nouvelle graine pousse à environ 137,5° de la précédente, l’angle d’or, ce qui remplit la fleur sans laisser de trou.`},
 {t:'nat',r:1,n:'Alvéoles des abeilles',f:{svg:'abeilles'},d:R`Les abeilles construisent des alvéoles hexagonales.`,b:R`Parmi les pavages du plan, l’hexagone est celui qui délimite des cases de même aire avec le moins de bordure, donc le moins de cire. On le soupçonnait depuis l’Antiquité, Thomas Hales l’a démontré en 1999.`},
 {t:'nat',r:1,n:'Nautile',f:{svg:'nautile'},d:R`Un mollusque dont la coquille s’enroule en spirale logarithmique.`,b:R`La coquille grandit sans changer de forme, chaque loge est une version agrandie de la précédente. On dit souvent qu’elle suit le nombre d’or, mais les mesures montrent un rapport différent selon les coquilles.`},
 {t:'nat',r:0,n:'Flocon de neige',f:{svg:'flocon'},d:R`Un cristal de glace à six branches, toutes semblables.`,b:R`La symétrie d’ordre 6 vient de la forme des molécules d’eau qui s’assemblent en hexagones. Kepler s’interroge sur cette forme dès 1611. Chaque flocon est unique, car il se forme dans des conditions légèrement différentes.`},
 {t:'nat',r:2,n:'Chou romanesco',f:{svg:'romanesco'},d:R`Un légume fractal, chaque bouton est une petite copie du chou entier.`,b:R`Les boutons sont disposés en spirales, dont les nombres sont des termes de la suite de Fibonacci. L’autosimilarité se répète sur plusieurs niveaux, puis s’arrête, contrairement à une vraie fractale mathématique.`},
-{t:'nat',r:3,n:'Cigales périodiques',f:{svg:'cigales'},d:R`En Amérique du Nord, certaines cigales sortent de terre tous les 13 ans ou tous les 17 ans.`,b:R`13 et 17 sont des nombres premiers. Un prédateur au cycle de 2, 3 ou 4 ans ne tombe que rarement sur leur année de sortie. Deux espèces de 13 et 17 ans ne sortent ensemble que tous les 221 ans.`},
+{t:'nat',r:3,v:'cigales',n:'Cigales périodiques',f:{svg:'cigales'},d:R`En Amérique du Nord, certaines cigales sortent de terre tous les 13 ans ou tous les 17 ans.`,b:R`13 et 17 sont des nombres premiers. Un prédateur au cycle de 2, 3 ou 4 ans ne tombe que rarement sur leur année de sortie. Deux espèces de 13 et 17 ans ne sortent ensemble que tous les 221 ans.`},
 /* Nouvelles cartes (décembre 2026), ajoutées en fin de liste pour garder les numéros des cartes déjà obtenues */
 {t:'nat',r:1,n:'Chaussée des Géants',f:{svg:'chaussee'},d:R`En Irlande du Nord, environ 40 000 colonnes de basalte, le plus souvent hexagonales.`,b:R`Elles se sont formées il y a environ 60 millions d’années, quand une coulée de lave s’est refroidie lentement. En se contractant, la roche s’est fissurée en polygones, surtout à six côtés, comme la boue qui sèche ou les alvéoles des abeilles.`},
 {t:'nat',r:0,n:'Pomme de pin',f:{svg:'pomme'},d:R`Ses écailles forment des spirales, souvent 8 dans un sens et 13 dans l’autre.`,b:R`8 et 13 sont deux termes consécutifs de la suite de Fibonacci. Comme les graines du tournesol, les écailles poussent à environ 137,5° les unes des autres, l’angle d’or. Retournez une pomme de pin et comptez les spirales à sa base.`},
