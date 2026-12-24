@@ -17,10 +17,11 @@ import {
   tirer,
   vue,
 } from './collection.js';
+import { motif } from './motifs.js';
 import { render } from '../app.js';
 import { S } from '../etat.js';
 import { OBJ, PAL, REPOS, REPOS_MAX, dayOk, toast } from '../serie.js';
-import { $, K, calme, esc, mixed, setHash, today } from '../util.js';
+import { $, APRES, AVANT, K, RETOUR, calme, esc, mixed, setHash, today } from '../util.js';
 import { dechirer, distribuer, dosH, manier, packH, retourner } from './paquet.js';
 export { packH };
 
@@ -56,18 +57,34 @@ function figH(f, big) {
 const gems = r => `<span class="gem" aria-hidden="true">${'<i></i>'.repeat(r + 1)}</span>`;
 const isL = c => c.id[0] === 'l';
 const hue = c => (isL(c) ? '#ffc83d' : TYI[c.t].h);
+/* la couleur de la série, foncée juste assez pour que le blanc s'y lise bien */
+const FONCE = {};
+function fonce(h) {
+  if (FONCE[h]) return FONCE[h];
+  const v = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)),
+    lin = x => ((x /= 255) <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4);
+  let k = 1;
+  while (
+    1.05 / (0.2126 * lin(v[0] * k) + 0.7152 * lin(v[1] * k) + 0.0722 * lin(v[2] * k) + 0.05) <
+    3.6
+  )
+    k -= 0.02;
+  return (FONCE[h] = `rgb(${v.map(x => Math.round(x * k)).join(' ')})`);
+}
+const coul = c =>
+  `--h:${hue(c)};--c:${fonce(hue(c))};--rc:${RCOL[isL(c) ? 3 : c.r]};${motif(isL(c) ? 'lien' : c.t)}`;
 function cardFace(c, big) {
   const own = isL(c) ? A.liens[c.id] : A.own[c.id],
     r = isL(c) ? 3 : c.r;
-  return `<span class="tct">${isL(c) ? 'Lien' : esc(TYI[c.t].n)}</span><span class="tcf">${figH(c.f, big)}</span><span class="tcn${c.n.length > 30 ? ' lg' : ''}">${esc(c.n)}</span><span class="tcb">${isL(c) ? '<span>Lien</span>' : `<span>N° ${c.no}</span>`}${gems(r)}</span>`;
+  return `<span class="tct">${isL(c) ? 'Lien' : esc(TYI[c.t].n)}</span><span class="tcf">${figH(c.f, big)}</span><span class="tcn${c.n.length > 30 ? ' lg' : ''}">${esc(c.n)}</span>${big ? `<span class="tcd">${mixed(c.d)}</span>` : ''}<span class="tcb">${isL(c) ? '<span>Lien</span>' : `<span>N° ${c.no}</span>`}${big ? `<span>${gems(r)}${AL.RAR[r].n}</span>` : gems(r)}</span>`;
 }
 function miniH(c) {
   const own = isL(c) ? !!A.liens[c.id] : !!A.own[c.id],
     r = isL(c) ? 3 : c.r,
     n = A.own[c.id] || 0;
   if (!own)
-    return `<button class="tc vide" data-cid="${c.id}" style="--h:${hue(c)}" aria-label="${isL(c) ? 'Carte lien à débloquer' : 'Carte N° ' + c.no + ' manquante, ' + AL.RAR[r].n.toLowerCase()}"><span class="tct">${isL(c) ? 'Lien' : ''}</span><span class="tcf"><span class="tcq">?</span></span><span class="tcn">${isL(c) ? 'À débloquer' : 'N° ' + c.no}</span><span class="tcb">${gems(r)}</span></button>`;
-  return `<button class="tc r${r}" data-cid="${c.id}" style="--h:${hue(c)};--rc:${RCOL[r]}" aria-label="${esc(c.n)}, ${AL.RAR[r].n.toLowerCase()}">${cardFace(c)}${A.nv[c.id] ? '<i class="tnew">Nouvelle</i>' : ''}${n > 1 ? `<i class="tx">×${n}</i>` : ''}</button>`;
+    return `<button class="tc vide" data-cid="${c.id}" style="--h:${hue(c)}" aria-label="${isL(c) ? 'Carte lien à débloquer' : 'Carte N° ' + c.no + ' manquante, ' + AL.RAR[r].n.toLowerCase()}"><span class="tcn">${isL(c) ? 'À débloquer' : 'N° ' + c.no}</span><span class="tcb">${gems(r)}</span></button>`;
+  return `<button class="tc r${r}" data-cid="${c.id}" style="${coul(c)}" aria-label="${esc(c.n)}, ${AL.RAR[r].n.toLowerCase()}">${cardFace(c)}${A.nv[c.id] ? '<i class="tnew">Nouvelle</i>' : ''}${n > 1 ? `<i class="tx">×${n}</i>` : ''}</button>`;
 }
 function fitTex(root) {
   if (document.fonts && document.fonts.status !== 'loaded')
@@ -83,6 +100,13 @@ if (document.fonts && document.fonts.addEventListener)
     }
   });
 function fitTex0(root) {
+  /* verso : on réduit le texte jusqu'à ce qu'il tienne */
+  root.querySelectorAll('.dosb').forEach(el => {
+    for (let v = 18; v >= 12; v -= 0.5) {
+      el.style.setProperty('--v', v + 'px');
+      if (el.scrollHeight <= el.clientHeight) break;
+    }
+  });
   root.querySelectorAll('.tcx').forEach(el => {
     el.style.fontSize = '';
     const k = el.querySelector('.katex');
@@ -119,34 +143,80 @@ export const TROI =
 export function renderAlbum() {
   vue(renderAlbum0);
 }
+/* les séries de l'album, puis les cartes liens */
+const SERIES = [
+  ...AL.TYPES.map(t => ({ ...t, cs: CORD.filter(c => c.t === t.k) })),
+  { k: 'lien', n: 'Liens', h: '#ffc83d', cs: AL.LIENS },
+];
+export const estSerie = k => SERIES.some(s => s.k === k);
+const eue = c => (isL(c) ? !!A.liens[c.id] : !!A.own[c.id]),
+  rar = c => (isL(c) ? 3 : c.r),
+  /* de la plus rare à la plus commune */
+  parRarete = L => L.filter(eue).sort((a, b) => rar(b) - rar(a));
+/* cartes exposées, la première au centre : celles choisies par l'élève (A.vit), complétées par ses plus rares */
+const vitrine = () => {
+  const v = (A.vit || []).map(id => ALI[id]).filter(c => c && eue(c));
+  return [...v, ...parRarete(CORD).filter(c => !v.includes(c))].slice(0, 3);
+};
+function exposer(id) {
+  A.vit = [
+    id,
+    ...vitrine()
+      .map(c => c.id)
+      .filter(x => x !== id),
+  ].slice(0, 3);
+  saveAl();
+}
+const dosc = () => `<span class="dosc">${dosH()}</span>`;
+/* trois cartes en éventail, la première au centre ; des dos de cartes prennent les places libres */
+const eventail = (L, f) => [L[1], L[0], L[2]].map(c => (c ? f(c) : dosc())).join('');
+/* flammes derrière une épique ou une légendaire (flammes.css) */
+const feuH = r => (r >= 2 ? `<i class="feu f${r}"></i>` : ''),
+  exposee = c => `<span class="pose">${feuH(rar(c))}${miniH(c)}</span>`;
+const petite = c => `<span class="tc r${rar(c)}" style="${coul(c)}">${cardFace(c)}</span>`;
+const jauge = (n, t) => `<span class="jauge"><b style="width:${(100 * n) / t}%"></b></span>`;
+function tuileH(s) {
+  const n = s.cs.filter(eue).length,
+    t = s.cs.length,
+    nv = s.cs.filter(c => A.nv[c.id]).length;
+  return `<button class="tui${s.k === 'lien' ? ' large' : ''}" data-ser="${s.k}" style="--h:${s.h}"><span class="even" aria-hidden="true">${eventail(parRarete(s.cs).slice(0, 3), petite)}</span>${nv ? `<span class="tuin">${nv} nouvelle${nv > 1 ? 's' : ''}</span>` : ''}<b>${esc(s.n)}</b><small>${n === t ? 'Complète' : jauge(n, t)}<span>${n} sur ${t}</span></small></button>`;
+}
+function accueilH() {
+  const no = nOwn(),
+    P = A.packs,
+    paquet = P.length
+      ? `<button class="paqo k${P[0].k}" data-open>${packH(P[0])}<span>${P.length === 1 ? 'Un paquet à ouvrir' : P.length + ' paquets à ouvrir'}<small>${PKN[P[0].k]}${pksuite(P[0])}</small></span><em>Ouvrir</em></button>`
+      : `<div class="pknone">${packH({ k: 'j' }, 'off')}<span><b>Aucun paquet à ouvrir</b><small>${dayOk(today()) ? 'Revenez demain, un nouveau paquet vous attend après l’objectif du jour.' : `Atteignez l’objectif du jour (${OBJ} cartes) pour gagner un paquet.`}</small></span></div>`,
+    poussiere = `<div class="pous"><i aria-hidden="true">✦</i><span><b>${A.dust}</b> poussière${A.dust > 1 ? 's' : ''}</span>${A.dust < PACKP ? `<small>Encore ${PACKP - A.dust} pour un paquet</small>` : `<button class="act" data-buy>Acheter un paquet, ${PACKP}</button>`}</div>`;
+  return (
+    `<div class="alac"><div class="alcote"><section class="vitr"><h3>Ma vitrine</h3><p>${no ? `${no} carte${no > 1 ? 's' : ''} sur ${AL.C.length}` : 'Vos plus belles cartes seront exposées ici.'}</p><div class="vitc">${eventail(vitrine(), exposee)}</div>${jauge(no, AL.C.length)}</section>${S.apercu ? '' : paquet + poussiere}</div>` +
+    `<div class="tuis">${SERIES.map(tuileH).join('')}</div></div>` +
+    (S.apercu
+      ? ''
+      : `<details class="sv alr"><summary>Comment gagner des cartes ?</summary><p class="dl">Chaque jour où vous atteignez l’objectif (${OBJ} cartes révisées, ou toute la révision du jour), vous gagnez un paquet de ${NCART} cartes. Tous les ${BONUS} jours d’affilée, un paquet bonus s’y ajoute. À chaque palier de série (${PAL.slice(0, 5).join(', ')} jours…), un paquet doré contient au moins une carte épique ou légendaire. Chaque palier ne le donne qu’une fois.</p><p class="dl">Tous les ${REPOS} jours d’affilée, vous gagnez aussi un jour de repos (${REPOS_MAX} en réserve au plus). Si vous oubliez un jour, il sert tout seul et votre série continue. Ce jour-là ne compte pas et ne donne pas de paquet.</p><p class="dl">Les paquets ne dépendent pas des bonnes réponses. Une carte notée trop vite ne compte pas pour l’objectif, prenez le temps de lire la réponse.</p><p class="dl">Tant qu’il vous manque des cartes communes, rares ou épiques, chaque paquet en contient au moins une nouvelle. Les légendaires, elles, ne viennent que de la chance ou de la fabrication. Un doublon donne de la poussière (${DUST.join(', ')} selon la rareté). Avec ${PACKP} poussières, on achète un paquet. On peut aussi fabriquer une carte précise, ${CRAFT.join(', ')} poussières selon la rareté.</p></details><div class="acts cen"><button class="act sub" data-ap>Aperçu de toutes les cartes</button></div>`)
+  );
+}
+function serieH(s) {
+  const n = s.cs.filter(eue).length,
+    t = s.cs.length,
+    i = SERIES.indexOf(s),
+    dit =
+      s.k === 'lien'
+        ? 'Une carte lien se débloque toute seule quand vous réunissez certaines cartes.'
+        : n === t
+          ? `Série complète. Votre titre : ${esc(s.t)}.`
+          : `Réunissez les ${t} cartes pour obtenir le titre « ${esc(s.t)} ».`,
+    va = (x, f) =>
+      x ? `<button class="act sub" data-ser="${x.k}">${f(esc(x.n))}</button>` : '<span></span>';
+  return `<button class="tog bret" data-ser="">${RETOUR}Album</button><section class="serh" style="--h:${s.h}"><h3>${esc(s.n)}</h3><p>${n} sur ${t}. ${dit}</p>${jauge(n, t)}</section><div class="tcg">${s.cs.map(miniH).join('')}</div><div class="sern2">${va(SERIES[i - 1], x => AVANT + x)}${va(SERIES[i + 1], x => x + APRES)}</div>`;
+}
 function renderAlbum0() {
   const E = $('album'),
-    no = nOwn(),
-    nl = AL.LIENS.filter(l => A.liens[l.id]).length,
-    P = A.packs;
-  let h = `<div class="alh"><div class="alh1"><h3 class="sth">Album</h3><p class="prog"><b>${no}</b> carte${no > 1 ? 's' : ''} sur ${AL.C.length}${nl ? `, ${nl} lien${nl > 1 ? 's' : ''}` : ''}</p><span class="pb"><b style="width:${(100 * no) / AL.C.length}%"></b></span></div>`;
-  h += `<div class="alres">`;
-  if (P.length)
-    h += `<button class="pkopen" data-open>${packH(P[0])}<span><b>${P.length === 1 ? 'Un paquet à ouvrir' : P.length + ' paquets à ouvrir'}</b><small>${PKN[P[0].k]}${pksuite(P[0])}</small></span></button>`;
-  else
-    h += `<div class="pknone">${packH({ k: 'j' }, 'off')}<span><b>Aucun paquet à ouvrir</b><small>${dayOk(today()) ? 'Revenez demain, un nouveau paquet vous attend après l’objectif du jour.' : `Atteignez l’objectif du jour (${OBJ} cartes) pour gagner un paquet.`}</small></span></div>`;
-  h += `<div class="dust"><span class="dsi" aria-hidden="true">✦</span><span><b>${A.dust}</b> poussière${A.dust > 1 ? 's' : ''}</span><button class="act" data-buy${A.dust < PACKP ? ' disabled' : ''}>Acheter un paquet, ${PACKP}</button></div></div></div>`;
-  for (const T of AL.TYPES) {
-    const cs = CORD.filter(c => c.t === T.k),
-      n = cs.filter(c => A.own[c.id]).length;
-    h += `<section class="als"><h4 style="--h:${T.h}"><span class="ald"></span>${esc(T.n)}<small>${n} / ${cs.length}</small>${n === cs.length ? `<span class="ttl">Titre obtenu, ${esc(T.t)}</span>` : ''}</h4><div class="tcg">${cs.map(miniH).join('')}</div></section>`;
-  }
-  h += `<section class="als"><h4 style="--h:#ffc83d"><span class="ald"></span>Liens<small>${nl} / ${AL.LIENS.length}</small></h4><p class="hint">Une carte lien se débloque toute seule quand vous réunissez certaines cartes.</p><div class="tcg">${AL.LIENS.map(miniH).join('')}</div></section>`;
-  h += `<details class="sv alr"><summary>Comment gagner des cartes ?</summary><p class="dl">Chaque jour où vous atteignez l’objectif (${OBJ} cartes révisées, ou toute la révision du jour), vous gagnez un paquet de ${NCART} cartes. Tous les ${BONUS} jours d’affilée, un paquet bonus s’y ajoute. À chaque palier de série (${PAL.slice(0, 5).join(', ')} jours…), un paquet doré contient au moins une carte épique ou légendaire. Chaque palier ne le donne qu’une fois.</p><p class="dl">Tous les ${REPOS} jours d’affilée, vous gagnez aussi un jour de repos (${REPOS_MAX} en réserve au plus). Si vous oubliez un jour, il sert tout seul et votre série continue. Ce jour-là ne compte pas et ne donne pas de paquet.</p><p class="dl">Les paquets ne dépendent pas des bonnes réponses. Une carte notée trop vite ne compte pas pour l’objectif, prenez le temps de lire la réponse.</p><p class="dl">Tant qu’il vous manque des cartes communes, rares ou épiques, chaque paquet en contient au moins une nouvelle. Les légendaires, elles, ne viennent que de la chance ou de la fabrication. Un doublon donne de la poussière (${DUST.join(', ')} selon la rareté). Avec ${PACKP} poussières, on achète un paquet. On peut aussi fabriquer une carte précise, ${CRAFT.join(', ')} poussières selon la rareté.</p></details>`;
-  if (S.apercu)
-    h =
-      `<div class="apb"><span><b>Aperçu de toutes les cartes</b><small>Votre collection n’est pas modifiée.</small></span><button class="act" data-apx>Revenir à ma collection</button></div>` +
-      h
-        .replace(/<div class="alres">[\s\S]*?<\/div><\/div><\/div>/, '</div>')
-        .replace(/<details class="sv alr">[\s\S]*$/, '');
-  else
-    h += `<div class="acts cen"><button class="act sub" data-ap>Aperçu de toutes les cartes</button></div>`;
-  E.innerHTML = h;
+    s = SERIES.find(x => x.k === S.srx);
+  E.innerHTML =
+    (S.apercu
+      ? `<div class="apb"><span><b>Aperçu de toutes les cartes</b><small>Votre collection n’est pas modifiée.</small></span><button class="act" data-apx>Revenir à ma collection</button></div>`
+      : '') + (s ? serieH(s) : accueilH());
   fitTex(E);
 }
 /* ---------- grande carte ---------- */
@@ -220,10 +290,11 @@ function rotate(svgEl) {
   alRaf = requestAnimationFrame(f);
 }
 /* cartes parcourues avec ‹ › : celles du paquet ouvert si on examine une carte du paquet,
-   sinon toute la série de l'album */
+   sinon celles de la série ouverte, ou de la vitrine */
 function liste(c) {
   if (S.alL && S.alL.includes(c)) return S.alL;
-  return isL(c) ? AL.LIENS : CORD;
+  const s = SERIES.find(x => x.k === S.srx);
+  return s ? s.cs : vitrine();
 }
 function openCard(id) {
   vue(() => openCard0(id));
@@ -247,10 +318,13 @@ function openCard0(id) {
   el.setAttribute('aria-label', own ? c.n : 'Carte manquante');
   /* examinée depuis un paquet : fond plus opaque pour masquer le paquet derrière */
   el.classList.toggle('surpk', !!S.alL);
+  el.style.setProperty('--h', hue(c));
   let body;
   if (own) {
-    body = `<div class="bigw"><button class="bigc fl" data-flip aria-label="Retourner la carte"><div class="fa face tc r${r}" style="--h:${hue(c)};--rc:${RCOL[r]}">${cardFace(c, 1)}</div><div class="fa dosb tc r${r}" style="--h:${hue(c)};--rc:${RCOL[r]}"><span class="tct">${isL(c) ? 'Lien' : esc(TYI[c.t].n)}</span><h3>${esc(c.n)}</h3>${c.s ? `<p class="bds">${esc(c.s)}</p>` : ''}<p class="bdd">${mixed(c.d)}</p><p class="bdb">${mixed(c.b)}</p>${c.em ? `<p class="bdm">${mixed(c.em)}</p>` : ''}</div></button></div>
-    <p class="alm">${AL.RAR[r].n}${isL(c) ? '' : `, ${n > 1 ? `vous l’avez en ${n} exemplaires` : 'un exemplaire'}`}. Touchez la carte pour la retourner.</p>`;
+    body = `<div class="bigw">${feuH(r)}<button class="bigc fl" data-flip aria-label="Retourner la carte"><div class="fa face tc r${r}" style="${coul(c)}">${cardFace(c, 1)}</div><div class="fa dosb tc r${r}" style="${coul(c)}"><span class="tct">${isL(c) ? 'Lien' : esc(TYI[c.t].n)}</span><div class="bdi"><h3>${esc(c.n)}</h3>${c.s ? `<p class="bds">${esc(c.s)}</p>` : ''}<p class="bdb">${mixed(c.b)}</p>${c.em ? `<p class="bdm">${mixed(c.em)}</p>` : ''}</div></div></button></div>`;
+    const v = vitrine().indexOf(c);
+    body += `<div class="albb"><button class="act" data-rt>Retourner</button>${S.apercu ? '' : `<button class="act" data-vit="${id}"${v ? '' : ' disabled'}>${v < 0 ? 'Mettre en vitrine' : v ? 'Mettre au centre' : 'Au centre de la vitrine'}</button>`}</div>`;
+    if (n > 1) body += `<p class="alm">Vous l’avez en ${n} exemplaires.</p>`;
     if (isL(c))
       body += `<p class="alm">Obtenue en réunissant ${c.need.map(i => esc(ALI[i].n)).join(', ')}.</p>`;
   } else if (isL(c))
@@ -262,7 +336,7 @@ function openCard0(id) {
   }
   const L = liste(c),
     i = L.indexOf(c);
-  el.innerHTML = `<div class="albin"><div class="albt"><button class="tog" data-cl>Fermer</button><span class="alnv"><button class="fnav" data-nav="-1" aria-label="Carte précédente"${i ? '' : ' disabled'}>‹</button><button class="fnav" data-nav="1" aria-label="Carte suivante"${i < L.length - 1 ? '' : ' disabled'}>›</button></span></div>${body}</div>`;
+  el.innerHTML = `<div class="albin"><div class="albt"><button class="tog" data-cl>Fermer</button><span class="alnv"><button class="fnav" data-nav="-1" aria-label="Carte précédente"${i ? '' : ' disabled'}>${AVANT}</button><button class="fnav" data-nav="1" aria-label="Carte suivante"${i < L.length - 1 ? '' : ' disabled'}>${APRES}</button></span></div>${body}</div>`;
   el.hidden = false;
   document.body.classList.add('modal');
   fitTex(el);
@@ -339,7 +413,7 @@ async function tear(dir) {
     el.innerHTML = `<div class="pkin"><p class="pkt">${PKN[p.k]}</p><div class="pkc">${res
       .map((x, i) => {
         const c = ALI[x.id];
-        return `<div class="slw${c.r >= 2 ? ' pre' + c.r : ''}" style="--rc:${RCOL[c.r]}"><button class="slot fl" data-sl="${i}" aria-label="Carte ${i + 1}, touchez pour la retourner">${dosH()}<div class="fa face tc r${c.r}" style="--h:${hue(c)};--rc:${RCOL[c.r]}">${cardFace(c)}</div></button></div>`;
+        return `<div class="slw${c.r >= 2 ? ' pre' + c.r : ''}" style="--rc:${RCOL[c.r]}"><button class="slot fl" data-sl="${i}" aria-label="Carte ${i + 1}, touchez pour la retourner">${dosH()}<div class="fa face tc r${c.r}" style="${coul(c)}">${cardFace(c)}</div></button></div>`;
       })
       .join(
         '',
@@ -431,17 +505,21 @@ document.addEventListener('click', e => {
       if (e.target.id === 'albm') closeCard();
       return;
     }
-    if (b.hasAttribute('data-flip')) {
-      b.classList.toggle('on');
-      const f = b.querySelector('.face svg[data-sol]');
-      b.classList.contains('on')
+    if (b.hasAttribute('data-flip') || b.hasAttribute('data-rt')) {
+      const g = $('albm').querySelector('[data-flip]');
+      g.classList.toggle('on');
+      g.classList.contains('on')
         ? stopRot()
-        : (rotate(f), iterer(b.querySelector('.face svg[data-iter]')));
+        : (rotate(g.querySelector('.face svg[data-sol]')),
+          iterer(g.querySelector('.face svg[data-iter]')));
     } else if (b.dataset.nav) {
       const c = ALI[S.alc],
         L = liste(c),
         i = L.indexOf(c) + +b.dataset.nav;
       if (L[i]) openCard(L[i].id);
+    } else if (b.dataset.vit) {
+      exposer(b.dataset.vit);
+      openCard(b.dataset.vit);
     } else if (b.dataset.craft) {
       const c = ALI[b.dataset.craft],
         p = CRAFT[c.r];
@@ -458,6 +536,7 @@ document.addEventListener('click', e => {
   }
   if (b && b.hasAttribute('data-album')) {
     S.top = 'album';
+    S.srx = null;
     S.ses = null;
     S.scnF = null;
     S.scnIl = null;
@@ -471,13 +550,28 @@ document.addEventListener('click', e => {
 $('album').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
-  if (b.hasAttribute('data-open')) openPack();
+  if (b.dataset.ser != null) {
+    /* au retour, on retrouve l'album là où on l'avait laissé */
+    const de = S.srx;
+    if (!de) S.aly = scrollY;
+    S.srx = b.dataset.ser || null;
+    setHash(S.srx ? 'cartes-' + S.srx : 'cartes');
+    renderAlbum();
+    scrollTo(0, S.srx ? 0 : S.aly || 0);
+    $('album')
+      .querySelector(`[data-ser="${S.srx ? '' : de}"]`)
+      ?.focus({ preventScroll: true });
+  } else if (b.hasAttribute('data-open')) openPack();
   else if (b.hasAttribute('data-ap')) {
     S.apercu = 1;
+    S.srx = null;
+    setHash('cartes');
     renderAlbum();
     scrollTo(0, 0);
   } else if (b.hasAttribute('data-apx')) {
     S.apercu = 0;
+    S.srx = null;
+    setHash('cartes');
     renderAlbum();
     scrollTo(0, 0);
   } else if (b.hasAttribute('data-buy')) {

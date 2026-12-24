@@ -3,6 +3,13 @@ import katex from 'katex';
 import { figure } from './figures.js';
 
 export const PI = Math.PI;
+
+/* flèches de l'app : retour (avec tige), avant et après (chevrons) */
+const flecheH = d =>
+  `<svg class="fle" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+export const RETOUR = flecheH('M20 12H5M11 5.5L4.5 12l6.5 6.5');
+export const AVANT = flecheH('M15 5l-7 7 7 7');
+export const APRES = flecheH('M9 5l7 7-7 7');
 /* ---------- utilitaires ---------- */
 export const esc = s =>
   String(s).replace(

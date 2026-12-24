@@ -134,17 +134,12 @@ body {
 .pool button,
 .ans li,
 .tog,
-.step button {
-  background: var(--surf);
-  box-shadow: none;
-}
 .prop,
 .card {
   border: 1px solid var(--filet);
   border-radius: var(--r1);
 }
 .tog,
-.step button,
 .opts button,
 .g4 button {
   border: 1px solid var(--filet);

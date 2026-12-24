@@ -1,0 +1,372 @@
+/* ===== Accueil de l'album : la vitrine, le paquet à ouvrir, les séries en tuiles ===== */
+.alac {
+  display: grid;
+  gap: 16px;
+}
+.alcote {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+/* vitrine : toujours sombre, pour faire ressortir les cartes */
+.vitr {
+  position: relative;
+  padding: 20px 0 22px;
+  border-radius: 26px;
+  overflow: hidden;
+  color: #fff;
+  text-align: center;
+  background: radial-gradient(90% 85% at 50% 0, #4d3f86 0, #232350 50%, #161a33 100%);
+}
+.vitr h3 {
+  margin: 0;
+  font-size: 25px;
+  letter-spacing: -0.02em;
+}
+.vitr p {
+  margin: 3px 24px 0;
+  color: #c5c8e6;
+  font-size: 15px;
+}
+.vitc {
+  display: flex;
+  justify-content: center;
+  height: 224px;
+  margin-top: 16px;
+}
+.vitc > * {
+  flex: none;
+  width: 128px;
+  height: 179px;
+}
+.vitc > :nth-child(1) {
+  transform: translate(26px, 18px) rotate(-11deg);
+}
+.vitc > :nth-child(2) {
+  z-index: 2;
+  transform: scale(1.1) translateY(8px);
+}
+.vitc > :nth-child(3) {
+  transform: translate(-26px, 18px) rotate(11deg);
+}
+.vitc > .pose:nth-child(1):hover {
+  z-index: 3;
+  transform: translate(16px, 8px) rotate(-7deg);
+}
+.vitc > .pose:nth-child(2):hover {
+  transform: scale(1.13) translateY(4px);
+}
+.vitc > .pose:nth-child(3):hover {
+  z-index: 3;
+  transform: translate(-16px, 8px) rotate(7deg);
+}
+.jauge {
+  display: block;
+  height: 8px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.18);
+}
+.jauge b {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: #ffc83d;
+}
+.vitr .jauge {
+  margin: 0 28px;
+}
+/* dos de carte, pour les places libres */
+.dosc {
+  position: relative;
+  display: block;
+  aspect-ratio: 5 / 7;
+}
+.dosc .fa {
+  border-radius: 12px !important;
+}
+.dosc .dos::after {
+  box-shadow: inset 0 0 0 2px #c9d3ea;
+}
+/* paquet à ouvrir, aux couleurs du paquet */
+.paqo {
+  --a: #7180ff;
+  --b: #26309b;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 20px;
+  color: #fff;
+  background: linear-gradient(
+    105deg,
+    color-mix(in srgb, var(--a) 45%, var(--b)),
+    color-mix(in srgb, var(--b) 88%, #000)
+  );
+  text-align: left;
+}
+.paqo.ks {
+  --a: #e0692a;
+  --b: #a5330a;
+}
+.paqo.ko {
+  --a: #b9770f;
+  --b: #7a4a05;
+}
+.paqo.kb {
+  --a: #9a63ee;
+  --b: #4f22b0;
+}
+.paqo.kp {
+  --a: #1f9384;
+  --b: #0f5f57;
+}
+.paqo > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+.paqo small {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 400;
+  opacity: 0.88;
+}
+.paqo em {
+  padding: 11px 17px;
+  border-radius: 13px;
+  color: #1b1440;
+  background: #fff;
+  font-style: normal;
+  font-weight: 700;
+}
+.paqo:hover em {
+  background: #ece8ff;
+}
+.pous {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 58px;
+  margin: 0;
+  padding: 7px 8px 7px 16px;
+  border-radius: 18px;
+  background: var(--surf);
+}
+.pous i {
+  color: #ffc83d;
+  font-size: 19px;
+  font-style: normal;
+}
+:root[data-theme='light'] .pous i {
+  color: #c98a00;
+}
+.pous span {
+  white-space: nowrap;
+}
+.pous small {
+  margin-left: auto;
+  padding-right: 8px;
+  color: var(--sec);
+  font-size: 14px;
+  text-align: right;
+}
+.pous .act {
+  margin-left: auto;
+}
+/* les séries */
+.tuis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.tui {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 226px;
+  padding: 0 14px 14px;
+  border: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--h) 74%, #14172a),
+    color-mix(in srgb, var(--h) 34%, #10132a)
+  );
+  text-align: left;
+}
+.tui > b {
+  font-size: 16.5px;
+  line-height: 1.15;
+}
+.tui > small {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tui .jauge {
+  flex: 1;
+  height: 6px;
+}
+.tui .jauge b {
+  background: #fff;
+}
+/* éventail */
+.even {
+  position: absolute;
+  top: 17px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  transition: transform 0.18s;
+}
+.even > * {
+  flex: none;
+  width: 72px;
+}
+.even .tc {
+  animation: none;
+  border-radius: 9px;
+  box-shadow:
+    0 0 0 1.5px var(--rc, transparent),
+    0 6px 14px rgb(0 0 0 / 0.45);
+}
+.even .tc.r0 {
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.3),
+    0 6px 14px rgb(0 0 0 / 0.45);
+}
+.even .dosc .fa {
+  border-radius: 9px !important;
+}
+.even > :nth-child(1) {
+  transform: translate(27px, 8px) rotate(-10deg);
+}
+.even > :nth-child(2) {
+  z-index: 1;
+}
+.even > :nth-child(3) {
+  transform: translate(-27px, 8px) rotate(10deg);
+}
+.tui:hover .even {
+  transform: translateY(-5px);
+}
+.tuin {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  padding: 3px 9px;
+  border-radius: 999px;
+  color: #1c0e02;
+  background: #ffa25c;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+/* la série des liens ferme la marche, sur toute la largeur */
+.tui.large {
+  grid-column: 1 / -1;
+  height: 132px;
+  padding: 0 214px 18px 18px;
+}
+.tui.large .even {
+  left: auto;
+  right: 16px;
+  top: 15px;
+}
+.tui.large .tuin {
+  right: auto;
+  left: 18px;
+  top: 14px;
+}
+/* ===== Une série ouverte ===== */
+.serh {
+  margin: 12px 0 18px;
+  padding: 18px 20px 20px;
+  border-radius: 22px;
+  color: #fff;
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--h) 62%, #14172a),
+    color-mix(in srgb, var(--h) 28%, #10132a)
+  );
+}
+.serh h3 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.serh p {
+  margin: 5px 0 14px;
+  font-size: 15px;
+  line-height: 1.4;
+  opacity: 0.92;
+}
+.serh .jauge b {
+  background: #fff;
+}
+.sern2 {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+}
+/* carte manquante : une place vide, discrète */
+.tcg .tc.vide {
+  grid-template-rows: none;
+  place-content: center;
+  gap: 8px;
+  background: none;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--h) 30%, transparent);
+}
+.tcg .tc.vide:hover {
+  background: color-mix(in srgb, var(--h) 10%, transparent);
+}
+.tcg .tc.vide .tcn {
+  min-height: 0;
+  color: color-mix(in srgb, var(--h) 60%, var(--texte));
+  font-size: 15px;
+  font-weight: 700;
+}
+.tcg .tc.vide .tcb {
+  justify-content: center;
+}
+.albm .vitb {
+  justify-self: center;
+}
+@media (min-width: 900px) {
+  .alac {
+    grid-template-columns: 372px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    margin-top: 14px;
+  }
+  .alcote {
+    position: sticky;
+    top: 84px;
+  }
+  .tuis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .tcg {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .even {
+    transition: none;
+  }
+}

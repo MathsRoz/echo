@@ -1,8 +1,9 @@
 /* Série de jours consécutifs, objectif du jour, paliers et messages (toast). */
 import { A, BONUS, gagnerPaquet } from './album/collection.js';
+import { packH } from './album/paquet.js';
 import { TROI, albBadge } from './album/rendu.js';
 import { S, saveSrs } from './etat.js';
-import { ondeSemaine } from './onde.js';
+import { rempliH } from './onde.js';
 import { $, esc, today } from './util.js';
 
 /* ===== Série de jours consécutifs =====
@@ -17,6 +18,8 @@ export const dayOk = d => {
   const j = J()[d];
   return !!j && (j.n >= OBJ || !!j.f);
 };
+/* aucune journée validée : l'accueil reste simple */
+export const premierJour = () => !S.srs.best && !Object.keys(J()).some(d => dayOk(d));
 /* ----- jours de repos -----
    Un jour de repos se gagne tous les REPOS jours de série (REPOS_MAX en réserve, dans S.srs.repos).
    Il sert tout seul quand l'élève oublie un jour : la série continue, mais ce jour n'y compte pas. */
@@ -117,39 +120,81 @@ export const niveauJour = reste => {
   return dayOk(today()) ? 1 : n / (n + resteJour(reste));
 };
 const jrs = n => `${n} jour${n > 1 ? 's' : ''}`;
-export function streakHTML() {
+const COCHE =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5 9-11"/></svg>',
+  PAUSE =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M9 7v10M15 7v10"/></svg>';
+/* la frise : trois jours passés, aujourd'hui avec son paquet qui se remplit, et les paquets des trois jours suivants
+   (deux et deux sur téléphone). reste : cartes encore prévues aujourd'hui */
+export function streakHTML(reste) {
   reposer();
   const t = today(),
     s = streak(),
     ok = dayOk(t),
     bs = best(),
-    jours = [];
-  let lb = '';
-  for (let k = 6; k >= 0; k--) {
-    const dt = new Date(),
-      d = t - k,
-      on = dayOk(d),
-      rp = jourRepos(d);
-    dt.setDate(dt.getDate() - k);
-    const run = on ? serieAu(d) : k ? 0 : 1 + serieAu(d - 1);
-    jours.push({ ok: on, auj: !k, rp, run });
-    lb += `<span${k ? '' : ' class="auj"'} title="${dt.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}${on ? ', validé' : rp ? ', jour de repos' : ''}">${k ? 'DLMMJVS'[dt.getDay()] : 'Auj.'}</span>`;
+    /* longueur de la série dans k jours, si l'élève continue */
+    dans = k => s + (ok ? 0 : 1) + k,
+    dore = n => PAL.includes(n) && !A.pal[n],
+    bonus = n => n % BONUS === 0;
+  let h = '';
+  for (let k = -3; k <= 3; k++) {
+    const dt = new Date();
+    dt.setDate(dt.getDate() + k);
+    const valide = k <= 0 && dayOk(t + k),
+      rp = k < 0 && jourRepos(t + k),
+      n = dans(k),
+      nom =
+        k === 0
+          ? 'Auj.'
+          : k === 1
+            ? 'Demain'
+            : k === -1
+              ? 'Hier'
+              : dt.toLocaleDateString('fr-FR', { weekday: 'short' }),
+      lot = dore(n) ? 'o' : bonus(n) ? 's' : 'j',
+      dit =
+        k > 0
+          ? { o: 'paquet doré à gagner', s: 'paquet bonus à gagner', j: 'paquet du jour à gagner' }[
+              lot
+            ]
+          : valide
+            ? 'validé'
+            : rp
+              ? 'jour de repos'
+              : k
+                ? 'pas de révision'
+                : 'à valider',
+      vue = valide
+        ? `<i class="ok">${COCHE}</i>`
+        : rp
+          ? `<i class="pse">${PAUSE}</i>`
+          : k < 0
+            ? '<i></i>'
+            : k
+              ? packH({ k: lot })
+              : rempliH(niveauJour(reste));
+    h += `<li class="${k ? (k > 0 ? 'av' + (lot === 'j' ? ' nor' : '') : 'pa') : 'auj'}${Math.abs(k) === 3 ? ' loin' : ''}" title="${dt.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}, ${dit}">${vue}<span>${nom[0].toUpperCase() + nom.slice(1)}</span><span class="vh">, ${dit}</span></li>`;
   }
-  /* prochain paquet bonus, au prochain multiple de BONUS, et prochain palier avec son paquet doré */
-  const nb = (Math.floor(s / BONUS) + 1) * BONUS,
-    np = PAL.find(p => p > s && !A.pal[p]),
-    quand = n => (n - s - (ok ? 0 : 1) ? `à ${n} jours` : 'dès aujourd’hui'),
-    lots = [[nb, 'paquet bonus'], ...(np ? [[np, 'paquet doré']] : [])].sort((a, b) => a[0] - b[0]),
-    suite = lots.map(([n, nom]) => `${nom} ${quand(n)}`).join(', ') + '.';
-  const r = S.srs.repos,
-    repos = r
-      ? `${r > 1 ? `${r} jours` : 'Un jour'} de repos en réserve : si vous oubliez un jour, votre série continue.`
-      : s
-        ? `Un jour de repos à gagner à ${(Math.floor(s / REPOS) + 1) * REPOS} jours, pour protéger votre série.`
-        : '';
-  return `<section class="serie" aria-label="Série de jours">${
+  /* prochain paquet en plus de celui du jour : bonus tous les BONUS jours, doré aux paliers pas encore gagnés */
+  let k = ok ? 1 : 0;
+  while (!dore(dans(k)) && !bonus(dans(k))) k++;
+  const n = dans(k),
+    quoi = [dore(n) && 'un paquet doré', bonus(n) && 'un paquet bonus']
+      .filter(Boolean)
+      .join(' et '),
+    quand = k > 1 ? `Dans ${k} jours` : k ? 'Demain' : 'Aujourd’hui',
+    pal = PAL.find(p => p > n && !A.pal[p]),
+    r = S.srs.repos,
+    phrases = [
+      jourRepos(t - 1) && !ok ? 'Un jour de repos a protégé votre série.' : '',
+      `${quand}, ${quoi} en plus pour vos ${n} jours d’affilée.`,
+      !dore(n) && pal ? `Prochain paquet doré à ${pal} jours.` : '',
+      r ? `${r > 1 ? `${r} jours` : 'Un jour'} de repos en réserve.` : '',
+      bs > s ? `Record, ${jrs(bs)}.` : '',
+    ].filter(Boolean);
+  return `<section class="serie pan" aria-label="Série de jours">${
     s
       ? `<p class="sern"><b>${s}</b> jour${s > 1 ? 's' : ''} d’affilée</p>`
-      : '<p class="sern">Votre première onde</p>'
-  }${ondeSemaine(jours)}<div class="ondj">${lb}</div><p class="strs">${jourRepos(t - 1) && !ok ? 'Un jour de repos a protégé votre série. ' : ''}${ok ? '' : s ? 'Il manque l’onde d’aujourd’hui. ' : 'Chaque jour de révision ajoute une onde, de plus en plus haute. '}${suite[0].toUpperCase() + suite.slice(1)}${bs > s ? ` Record, ${jrs(bs)}.` : ''}</p>${repos && `<p class="strs rpo">${repos}</p>`}</section>`;
+      : '<p class="sern">Commencez une nouvelle série</p>'
+  }<ol class="frise">${h}</ol><p class="strs">${phrases.join(' ')}</p></section>`;
 }

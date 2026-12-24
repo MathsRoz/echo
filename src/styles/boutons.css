@@ -1,0 +1,291 @@
+/* ===== Boutons et menus =====
+   Chargé en dernier : c'est ici que se règle l'aspect de tous les boutons de l'app.
+   - touche orange en relief : l'action principale de l'écran (.big), une seule à la fois
+   - touches en relief de couleur : les quatre notes (.g4)
+   - boutons plats : tout le reste (.tog, .act, réglages, réponses) */
+
+/* ---------- touches en relief : --t1 et --t2 le dégradé, --te la tranche, --tx le texte ---------- */
+.big,
+.g4 button {
+  border: 0;
+  color: var(--tx);
+  background: linear-gradient(var(--t1), var(--t2));
+  box-shadow:
+    0 5px 0 var(--te),
+    inset 0 1.5px 0 rgb(255 255 255 / 0.32);
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s,
+    filter 0.15s;
+}
+.big {
+  --t1: #ffa361;
+  --t2: #ff8330;
+  --te: #b34a0c;
+  --tx: #1c0e02;
+  min-height: 56px;
+  margin-bottom: 5px;
+  padding: 0 20px;
+  border-radius: 16px;
+  font-size: 18px;
+}
+.big:not(:disabled):active,
+.g4 button:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 1px 0 var(--te),
+    inset 0 1.5px 0 rgb(255 255 255 / 0.32);
+}
+/* sur l'accueil, un peu plus grand et lumineux */
+.big.rev,
+.big.ouv {
+  min-height: 62px;
+  margin-bottom: 14px;
+  border-radius: 18px;
+  font-size: 20px;
+}
+.big.rev:not(:active),
+.big.ouv:not(:active) {
+  box-shadow:
+    0 6px 0 var(--te),
+    0 16px 28px -6px rgb(255 138 61 / 0.5),
+    inset 0 1.5px 0 rgb(255 255 255 / 0.5);
+}
+/* bouton indisponible, ou deuxième choix sous l'action principale : à plat */
+.big:disabled,
+.big.dx {
+  min-height: 48px;
+  color: var(--texte);
+  background: var(--surf2);
+  box-shadow: none;
+  font-size: 16px;
+}
+.big:disabled {
+  color: var(--sec);
+}
+
+/* ---------- notes ---------- */
+.g4 {
+  gap: 8px;
+  margin-bottom: 5px;
+}
+.g4 button {
+  min-height: 60px;
+  border-radius: 15px;
+  font-size: 15px;
+}
+.g4 button small,
+.g4 [data-g='3'] small {
+  margin-top: 2px;
+  color: inherit;
+  font-weight: 500;
+}
+.g4 [data-g='1'] {
+  --t1: #d94c69;
+  --t2: #c23453;
+  --te: #7c1c36;
+  --tx: #fff;
+}
+.g4 [data-g='2'] {
+  --t1: #ffc061;
+  --t2: #f5a52f;
+  --te: #9c5f0c;
+  --tx: #241400;
+}
+.g4 [data-g='3'] {
+  --t1: #6678f0;
+  --t2: #5060e0;
+  --te: #2e3a9c;
+  --tx: #fff;
+}
+.g4 [data-g='4'] {
+  --t1: #4fcf96;
+  --t2: #33b57c;
+  --te: #17704a;
+  --tx: #04200f;
+}
+.g4 [data-g] {
+  color: var(--tx);
+  background: linear-gradient(var(--t1), var(--t2));
+}
+
+/* ---------- boutons plats ---------- */
+.tog,
+.act,
+.act.sub,
+.thm,
+.strk {
+  min-height: 42px;
+  border-radius: 14px;
+  color: var(--texte);
+  background: var(--surf2);
+  font-size: 14.5px;
+}
+.tog,
+.act {
+  padding: 0 15px;
+}
+.thm,
+.strk:not(.ok) {
+  color: var(--sec);
+}
+.tog[aria-pressed='true'] {
+  color: var(--act);
+  background: color-mix(in srgb, var(--act) 16%, var(--surf));
+}
+/* sur le fond noir de l'album (carte en grand, ouverture), sombres dans les deux thèmes */
+:root :is(.pko, .albm, .albin) :is(.tog, .act, .act.sub, .big:disabled) {
+  color: #e9ecf3;
+  background: #222b41;
+}
+/* réponses d'un QCM, vrai ou faux, étapes à ranger */
+.opts button,
+.two button {
+  min-height: 52px;
+  border-radius: 14px;
+}
+.two button,
+.two .okb,
+.two .alt {
+  color: var(--texte);
+  background: var(--surf2);
+}
+.pool button {
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 14px;
+}
+/* « Effacer » et « Valider » côte à côte */
+.acts > .big[data-chk] {
+  flex: 1;
+  width: auto;
+  margin-top: 0;
+}
+@media (hover: hover) {
+  .g4 button:hover {
+    background: linear-gradient(var(--t1), var(--t2));
+    filter: brightness(1.07);
+  }
+  .act:not(:disabled):hover,
+  .two button:hover {
+    background: color-mix(in srgb, var(--texte) 9%, var(--surf2));
+  }
+}
+
+/* ---------- choix du niveau ---------- */
+#niv {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  max-width: 400px;
+  padding: 4px;
+  border-radius: 14px;
+}
+#niv button {
+  min-height: 38px;
+  border-radius: 11px;
+  font-size: 15px;
+}
+:root #niv button[aria-pressed='true'] {
+  color: var(--actx);
+  background: var(--act) !important;
+}
+
+/* ---------- menu principal : en haut sur ordinateur, en bas sous le pouce sur téléphone ---------- */
+#top svg {
+  display: none;
+}
+@media (min-width: 900px) {
+  #top {
+    padding: 4px;
+    border-radius: 14px;
+  }
+  #top button {
+    min-height: 34px;
+    padding: 0 14px;
+    border-radius: 11px;
+    font-size: 15px;
+  }
+}
+@media (max-width: 899px) {
+  body {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+  .top #top {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 40;
+    gap: 6px;
+    padding: 6px 10px calc(8px + env(safe-area-inset-bottom));
+    border-radius: 0;
+    background: var(--surf);
+    box-shadow: 0 -1px 0 var(--filet);
+  }
+  #top button {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 3px;
+    min-height: 52px;
+    padding: 0;
+    border-radius: 14px;
+    color: var(--sec);
+    font-size: 12px;
+  }
+  #top svg {
+    display: block;
+    width: 23px;
+    height: 23px;
+  }
+  :root #top button[aria-pressed='true'] {
+    color: var(--act);
+    background: none !important;
+  }
+  #top [aria-pressed='true'] svg {
+    fill: color-mix(in srgb, var(--act) 22%, transparent);
+  }
+  .albg {
+    top: 0;
+    right: calc(50% - 25px);
+  }
+  .toast {
+    bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+  /* pendant une séance, le menu s'efface : on en sort par « Quitter » */
+  body[data-v='ses'] {
+    padding-bottom: 0;
+  }
+  body[data-v='ses'] .top .seg#top {
+    display: none;
+  }
+  body[data-v='ses'] .toast {
+    bottom: 22px;
+  }
+}
+
+/* flèches : retour, précédent, suivant */
+.fle {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bret {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding-left: 13px;
+}
+.fnav {
+  display: inline-grid;
+  place-items: center;
+}
+.sern2 button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}

@@ -1,4 +1,4 @@
-/* Images de l'accueil et de la séance : le paquet du jour qui se remplit, et les ondes de la série. */
+/* Images de l'accueil et de la séance : le paquet du jour qui se remplit, et l'onde de la fin de séance. */
 import { packH } from './album/paquet.js';
 import { calme } from './util.js';
 
@@ -36,15 +36,6 @@ const onde = (x0, l, y, a, n, e = 1) => {
   }
   return d;
 };
-/* la semaine : une onde par jour, d'autant plus haute que la série est longue.
-   jours : liste de { ok, auj, rp, run }, run étant la longueur de la série ce jour-là, rp un jour de repos */
-export const ondeSemaine = jours =>
-  `<svg class="ondes" viewBox="0 0 350 100" preserveAspectRatio="none" aria-hidden="true">${jours
-    .map(({ ok, auj, rp, run }, i) => {
-      const a = rp ? 5 : 16 + (30 * Math.min(run, 14)) / 14;
-      return `<path class="${ok ? 'on' : auj ? 'auj' : rp ? 'rp' : 'off'}" d="${ok || auj || rp ? onde(i * 50, 50, 50, a, 4) : `M${i * 50} 50h50`}"/>`;
-    })
-    .join('')}</svg>`;
 /* ===== Fin de séance =====
    L'onde grandit un peu chaque jour : plus haute, plus serrée, avec plus d'échos (jusqu'à 100 jours). */
 const { PI, sin, cos, exp, log, min, round } = Math;

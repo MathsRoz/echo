@@ -46,9 +46,15 @@ L'algorithme est inspiré de SM-2, celui d'Anki.
 - Une carte est **acquise** quand elle ne revient pas avant 3 semaines.
 
 ### Réglages
-- **Niveau** : Seconde, Première ou Terminale.
+- **Niveau** : Seconde, Première ou Terminale, dans l'onglet Chapitres.
 - **Chapitres à réviser** : ceux que l'élève pose sur sa table, dans l'onglet Chapitres. Rien n'est choisi d'avance pour un nouvel élève. Un élève qui révisait déjà garde ses chapitres.
-- **Nouvelles cartes par jour** : 10 par défaut, entre 5 et 50.
+- **Nouvelles cartes par jour** : 10 par défaut. L'élève choisit 5, 10, 15 ou 20 juste au-dessus du bouton « Réviser ». Un autre nombre réglé avant reste proposé.
+
+### Continuer après la révision du jour
+Une fois la journée validée, le bouton **Continuer à réviser** reste disponible sur l'accueil et à la fin d'une séance.
+- Il propose d'abord ce qui reste prévu aujourd'hui, puis les nouvelles cartes suivantes, puis les cartes déjà vues, en commençant par les prochaines à revoir. Leur nombre est celui des nouvelles cartes par jour.
+- Réussir une carte déjà vue avant sa date ne change pas cette date. Une carte ratée revient comme d'habitude.
+- Il n'y a pas de paquet de plus à gagner : le paquet du jour reste unique.
 
 ### Raccourcis clavier (ordinateur)
 - `Espace` : retourner la carte.
@@ -64,14 +70,21 @@ Une carte retournée moins de **1,2 seconde** après son affichage, ou notée mo
 
 ---
 
+### Première ouverture
+Un nouvel élève passe par trois écrans, sans le menu : sa classe, les chapitres qu'il voit en ce moment, puis le principe. « Commencer » lance sa première séance. S'il change d'appareil, il peut coller son code de sauvegarde dès le premier écran. Un élève qui a déjà révisé ou choisi des chapitres ne voit pas ce parcours.
+
+Tant qu'aucune journée n'est validée, l'accueil montre seulement le paquet à gagner, le bouton « Réviser » et les chapitres. La série, le nombre de cartes et la sauvegarde apparaissent ensuite. Le code est dans `src/js/bienvenue.js`.
+
+---
+
 ## 2. Série de jours consécutifs
 
 Un jour est **validé** quand l'élève a révisé **10 cartes**, ou terminé toute la révision prévue ce jour-là.
 
 - Le compteur de série (la flamme dans l'en-tête) compte les jours validés d'affilée.
 - Le record est conservé.
-- Les sept derniers jours s'affichent sous forme d'**ondes**, une par jour validé, d'autant plus haute que la série est longue. L'onde d'aujourd'hui est en pointillés tant que la journée n'est pas validée.
-- L'accueil montre en grand le **paquet du jour**. Il est gris au départ et se colore à chaque carte révisée. Pendant la séance, la carte notée glisse dans ce paquet.
+- L'accueil montre une **frise de jours** : les jours passés sont cochés, un jour de repos porte un signe pause, et les jours à venir montrent le paquet à gagner (doré, bonus ou du jour). Sept jours sur ordinateur, cinq sur téléphone.
+- Aujourd'hui y est représenté par le **paquet du jour**. Il est gris au départ et se colore à chaque carte révisée. Pendant la séance, la carte notée glisse dans ce paquet.
 - À la fin de la séance qui valide la journée, une grande onde s'affiche et on peut ouvrir le paquet tout de suite. Elle grandit avec la série. Les jours de palier (3, 7, 14, 30, 50, 100, 200 et 365 jours), une courbe particulière se trace à sa place : battements, courbe de Lissajous, rosace, papillon…
 - Les **paliers** sont à 3, 7, 14, 30, 50, 100, 200 et 365 jours. Si une série cassée repasse par un palier, la courbe s'affiche de nouveau, mais sans paquet doré.
 - Un **jour de repos** se gagne tous les 7 jours de série, avec 2 en réserve au maximum. Si l'élève oublie un jour, le repos est utilisé tout seul et la série continue. Ce jour ne compte pas dans la série et ne donne aucun paquet. Si l'élève a oublié plus de jours que sa réserve, la série repart de zéro et la réserve est gardée. Réglages : `REPOS` et `REPOS_MAX` dans `src/js/serie.js`.
@@ -104,12 +117,16 @@ Sur ordinateur, la liste des chapitres du niveau reste affichée à côté de la
 
 Chaque carte a :
 - une **illustration**, souvent animée quand on l'ouvre (solides en 3D, constructions du flocon de Koch, de la courbe du dragon et du triangle de Sierpinski, hypercube en 4D…) ;
-- un recto avec une courte description ;
-- un **dos** avec une anecdote. On le voit en touchant la carte.
+- un recto de la couleur de sa série, avec une courte description quand la carte est ouverte en grand ;
+- un **dos** avec une anecdote. On le voit en touchant la carte, ou avec « Retourner ».
 
-**Raretés** : commune, rare (bleu), épique (violet) et légendaire (or). Les épiques et les légendaires ont un reflet holographique et un néon animé.
+**Raretés** : commune, rare (bleu), épique (violet) et légendaire (or). Chaque rareté a sa lueur. Sur la grande carte, dans la vitrine et à l'ouverture d'un paquet, les épiques et les légendaires sont entourées de flammes animées : deux boucles enregistrées dans `src/images/`, réglées dans `flammes.css`. Si l'appareil demande moins d'animations, il ne reste que la lueur.
 
 **Titres** : compléter une série donne un titre, par exemple « Chasseur de monstres » pour le bestiaire.
+
+### Présentation
+- **La vitrine**, en haut, expose trois cartes. Ce sont d'abord les plus rares, puis celles que l'élève choisit avec « Mettre en vitrine », sur la carte ouverte. La dernière choisie passe au centre.
+- **Les séries** sont des tuiles qui montrent les plus belles cartes obtenues et l'avancement. Toucher une série ouvre toutes ses cartes. Une carte manquante est une place vide, avec son numéro et sa rareté.
 
 ### Gagner des paquets
 Les paquets dépendent de la **régularité**, jamais des bonnes réponses.
@@ -121,7 +138,7 @@ Les paquets dépendent de la **régularité**, jamais des bonnes réponses.
 | Tous les 5 jours d'affilée (5, 10, 15… jours) | 1 paquet bonus de série en plus, tiré comme un paquet normal |
 | Palier de série atteint (3, 7, 14… jours) | 1 paquet doré en plus (une seule fois par palier) |
 
-Un même jour peut donc rapporter jusqu'à trois paquets, par exemple le 30e jour d'affilée : paquet du jour, paquet bonus et paquet doré. Sous les ondes de la série, une phrase indique quand tombent les prochains paquets bonus et doré.
+Un même jour peut donc rapporter jusqu'à trois paquets, par exemple le 30e jour d'affilée : paquet du jour, paquet bonus et paquet doré. Sous la frise de la série, une phrase indique quand tombent les prochains paquets bonus et doré.
 
 ### Contenu d'un paquet
 Un paquet contient **4 cartes**. À l'ouverture, elles sont disposées en 2 × 2.
@@ -154,7 +171,7 @@ Six cartes spéciales se débloquent toutes seules quand on réunit certaines ca
 | Naissance de l'informatique | Pascaline, Ada Lovelace, Alan Turing, Machine de Turing |
 
 ### Aperçu
-Le bouton **« Aperçu de toutes les cartes »**, en bas de l'album, affiche les 173 cartes et les liens sans modifier la collection.
+Le bouton **« Aperçu de toutes les cartes »**, en bas de l'album, montre toutes les séries complètes sans modifier la collection.
 
 ---
 
@@ -165,7 +182,7 @@ Tout est stocké dans le navigateur, dans le `localStorage`. Le nom de chaque cl
 | Clé | Contenu |
 |---|---|
 | `allure.srs1` | État de chaque carte de révision, réglages du jour, jours validés, record de série |
-| `allure.album` | Collection, poussière, paquets en attente, liens |
+| `allure.album` | Collection, poussière, paquets en attente, liens, cartes en vitrine |
 | `allure.theme` | Thème clair ou sombre |
 
 **Transférer sa progression.** Dans Aujourd'hui, « Sauvegarder ou transférer ma progression » donne un **code à copier**, qui contient la révision et l'album. On le colle sur un autre appareil ou une autre adresse avec « Restaurer ».
@@ -201,7 +218,7 @@ verif/                  l'atelier de vérification des cartes (`npm run verif`)
 | `figures.js` | Les figures des réponses (SVG tirés des cours) |
 | `util.js` | Outils communs : rendu des formules, formats de nombres, dates |
 | `serie.js` | Série de jours, objectif du jour, paliers, messages |
-| `onde.js` | Paquet du jour qui se remplit, ondes de la série et de la fin de séance |
+| `onde.js` | Paquet du jour qui se remplit, onde de la fin de séance |
 | `jeux.js` | Chapitres en jeux de cartes, table et rayons |
 | `cartes.js` | Les cartes de révision et la répétition espacée |
 | `aujourdhui.js` | L'onglet Aujourd'hui : la séance, la notation, l'anti-triche |
@@ -210,10 +227,13 @@ verif/                  l'atelier de vérification des cartes (`npm run verif`)
 | `fonctions/graphique.js` | Le graphique des cartes : tracé, illustrations, gestes |
 | `album/collection.js` | L'album : collection, paquets, poussière, liens |
 | `album/rendu.js` | L'album : affichage, grande carte, ouverture des paquets |
+| `album/motifs.js` | Fond des cartes de l'album : un motif de maths par série |
 
 **Les styles, `src/styles/`**
 
-Un fichier par partie : `base`, `entete`, `graphique`, `fiches`, `revision`, `theme`, `ordinateur`, `serie`, `sans-contours`, `album`. Ils sont chargés dans cet ordre par `main.js` : un fichier peut compléter les précédents.
+Un fichier par partie : `base`, `entete`, `graphique`, `fiches`, `revision`, `theme`, `ordinateur`, `serie`, `sans-contours`, `album`, `accueil`, `jeux`, `boutons`, `bienvenue`, `vitrine`, `carte`, `flammes`. Ils sont chargés dans cet ordre par `main.js` : un fichier peut compléter les précédents.
+
+`boutons` règle l'aspect de tous les boutons et du menu. La touche orange en relief est réservée à l'action principale de l'écran, les quatre notes ont chacune leur couleur, les autres boutons sont plats. Sur téléphone, le menu est en bas de l'écran et s'efface pendant une séance.
 
 **Le contenu, `src/donnees/`**
 
@@ -350,3 +370,4 @@ On peut partager une adresse qui ouvre directement une partie de l'app.
 | `#chapitres` | La liste des chapitres |
 | `#ch-t-c7` | Un chapitre précis (ici le chapitre 7 de Terminale) |
 | `#cartes` | L'album |
+| `#cartes-math` | Une série de l'album |

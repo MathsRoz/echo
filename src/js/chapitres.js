@@ -17,7 +17,7 @@ import {
 } from './cartes.js';
 import { S } from './etat.js';
 import { SIGNET, jeuH, poser, progresTxt, rayons, tableH } from './jeux.js';
-import { $, K, esc, fmtN, lineH, mixed, setHash, shuffle } from './util.js';
+import { $, K, RETOUR, esc, fmtN, lineH, mixed, setHash, shuffle } from './util.js';
 
 function browseBack(c) {
   if (c.ty === 'flash') return cardBack(c);
@@ -60,7 +60,7 @@ export function renderChap() {
   }
   const cs = chCards(S.chap);
   C.innerHTML =
-    `<div class="chhd"><div class="rvh"><button class="tog" data-chb>← Chapitres</button><button class="tog" data-tab="${S.chap}" aria-pressed="${actCh().includes(S.chap)}">${actCh().includes(S.chap) ? 'Retirer de ma table' : 'Poser sur ma table'}</button></div><div class="chj">${jeuH(S.chap)}<div><h3 class="sth">${esc(titre(S.chap))}</h3><p class="prog">${progresTxt(S.chap)}</p></div></div><button class="big" data-cram>Réviser les ${cs.length} cartes</button></div><p class="hint" style="margin-top:12px">Touchez une carte pour voir la réponse et son illustration.</p>` +
+    `<div class="chhd"><div class="rvh"><button class="tog bret" data-chb>${RETOUR}Chapitres</button><button class="tog" data-tab="${S.chap}" aria-pressed="${actCh().includes(S.chap)}">${actCh().includes(S.chap) ? 'Retirer de ma table' : 'Poser sur ma table'}</button></div><div class="chj">${jeuH(S.chap)}<div><h3 class="sth">${esc(titre(S.chap))}</h3><p class="prog">${progresTxt(S.chap)}</p></div></div><button class="big" data-cram>Réviser les ${cs.length} cartes</button></div><p class="hint" style="margin-top:12px">Touchez une carte pour voir la réponse et son illustration.</p>` +
     cs
       .map(
         (c, i) =>

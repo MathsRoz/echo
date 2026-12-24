@@ -1,0 +1,91 @@
+/* ===== Halo de rareté =====
+   Partout : une lueur fixe. Aux moments forts (grande carte, vitrine, paquet ouvert) : des flammes.
+   Les flammes sont des boucles enregistrées (images/flammes-*.webp, 2,4 s sans raccord), plus larges que la carte
+   de 60 px pour 330. Elles restent hors de la carte en 3D, sinon Firefox et Safari perdent une face. */
+.tc.r1 {
+  box-shadow:
+    0 0 0 1px var(--rc),
+    0 0 12px -2px color-mix(in srgb, var(--rc) 55%, transparent);
+}
+.tc.r2 {
+  --rc: #d6a8ff !important;
+  box-shadow:
+    0 0 0 1.5px #d6a8ff,
+    0 0 14px 0 rgb(168 85 247 / 0.6);
+}
+.tc.r3 {
+  --rc: #ffdf85 !important;
+  box-shadow:
+    0 0 0 2px #ffdf85,
+    0 0 16px 1px rgb(255 150 30 / 0.75);
+}
+.feu {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.feu::before,
+.slw.vu.pre2::after,
+.slw.vu.pre3::after {
+  content: '';
+  position: absolute;
+  inset: -12.99% -18.18%;
+  background: var(--feu) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.f2,
+.slw.pre2 {
+  --feu: url('../images/flammes-violet.webp');
+}
+.f3,
+.slw.pre3 {
+  --feu: url('../images/flammes-or.webp');
+}
+/* grande carte */
+.bigw {
+  position: relative;
+}
+.bigw > .bigc {
+  margin: 0;
+}
+.bigw > .feu {
+  inset: 0 auto auto 50%;
+  height: 100%;
+  aspect-ratio: 5 / 7;
+  transform: translateX(-50%);
+}
+/* vitrine */
+.pose {
+  position: relative;
+  transition: transform 0.18s;
+}
+.pose > .tc {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+/* paquet ouvert : les flammes s'allument quand la carte est retournée */
+.slw.vu.pre2::after,
+.slw.vu.pre3::after {
+  inset: auto;
+  left: -18.18%;
+  right: -18.18%;
+  top: 0;
+  aspect-ratio: 450 / 582;
+  z-index: -1;
+  translate: 0 -10.3%;
+  animation: allume 0.5s 0.35s backwards;
+}
+@keyframes allume {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feu,
+  .slw.vu.pre2::after,
+  .slw.vu.pre3::after {
+    display: none;
+  }
+}

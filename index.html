@@ -16,7 +16,7 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <meta
       name="claude:search"
-      content="Application mobile de révision des fonctions usuelles de lycée (affine, carré, inverse, racine, cube, second degré, exponentielle, cosinus, sinus, puissances, logarithme). On touche une propriété et elle s'illustre sur la courbe, avec point mobile, animations et cercle trigonométrique. La révision du jour propose des cartes rangées par chapitre (Seconde, Première, Terminale), avec répétition espacée, série de jours et album de cartes à collectionner."
+      content="Application de révision de maths pour le lycée (Seconde, Première, Terminale). L'élève choisit les chapitres vus en classe et révise chaque jour des cartes de cours illustrées, en répétition espacée. Série de jours, paquets à gagner et album de cartes à collectionner. Gratuit, sans compte."
     />
     <script type="module" src="/src/main.js"></script>
 
@@ -75,8 +75,44 @@
       </div>
       <div class="ctl">
         <div class="seg" id="top" role="group" aria-label="Section">
-          <button data-t="today">Aujourd’hui</button><button data-t="chap">Chapitres</button
-          ><button data-t="album">Album<i class="albg" id="albg" hidden></i></button>
+          <button data-t="today">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z" /></svg
+            >Aujourd’hui</button
+          ><button data-t="chap">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <rect x="4" y="6" width="11" height="14" rx="2" />
+              <path d="M9 3h9a2 2 0 0 1 2 2v11" /></svg
+            >Chapitres</button
+          ><button data-t="album">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M5 4h13a1 1 0 0 1 1 1v15H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12M9 8h6" /></svg
+            >Album<i class="albg" id="albg" hidden></i>
+          </button>
         </div>
         <button class="strk zero" id="strk" aria-label="Série de jours"></button
         ><button class="thm" id="thm" aria-label="Passer en thème clair"></button>

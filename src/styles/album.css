@@ -20,46 +20,6 @@
   max-width: 1100px;
   margin: 0 auto;
 }
-.alh {
-  display: grid;
-  gap: 12px;
-  margin-bottom: 8px;
-}
-@media (min-width: 860px) {
-  .alh {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
-    align-items: end;
-  }
-}
-.alh1 .sth {
-  font-size: 26px;
-  margin: 4px 0 2px;
-}
-.alh1 .prog {
-  margin: 0 0 8px;
-}
-.alh1 .pb {
-  display: block;
-  height: 8px;
-  border-radius: 4px;
-  background: var(--surf2);
-  overflow: hidden;
-}
-.alh1 .pb b {
-  display: block;
-  height: 100%;
-  border-radius: 4px;
-  background: linear-gradient(90deg, var(--or), #ffc83d);
-}
-.alres {
-  display: grid;
-  gap: 8px;
-}
-@media (min-width: 560px) {
-  .alres {
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  }
-}
 .pkopen,
 .pknone {
   display: flex;
@@ -99,30 +59,6 @@
 .pknone small {
   color: var(--sec);
   font-size: 13px;
-}
-.tdy-a .pkopen {
-  margin: 10px 0 4px;
-}
-.dust {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  padding: 10px 14px;
-  border-radius: var(--r1);
-  background: var(--surf);
-}
-.dust .dsi {
-  font-size: 20px;
-  color: #ffc83d;
-}
-.dust .act {
-  margin-left: auto;
-  border: 0;
-}
-.dust .act:disabled {
-  opacity: 0.45;
-  cursor: default;
 }
 /* paquet : étui lisse aux coins arrondis, gravure mathématique propre à chaque sorte */
 .pak {
@@ -332,40 +268,6 @@
     background-position: -120% 0;
   }
 }
-/* séries */
-.als {
-  margin-top: 26px;
-}
-.als h4 {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin: 0 0 10px;
-  font-size: 17px;
-}
-.als h4 small {
-  color: var(--sec);
-  font-weight: 400;
-  font-size: 14px;
-}
-.ald {
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
-  background: var(--h);
-}
-.ttl {
-  font-size: 12px;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--h) 22%, var(--surf));
-  color: var(--texte);
-}
-.als .hint {
-  margin-top: -4px;
-}
 .tcg {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
@@ -532,54 +434,6 @@ button.tc {
   background: color-mix(in srgb, var(--texte) 25%, transparent);
 }
 /* raretés */
-.tc.r1 {
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--rc) 45%, transparent),
-    0 6px 18px -8px var(--rc);
-}
-.tc.r2 {
-  box-shadow:
-    0 0 0 1.5px color-mix(in srgb, var(--rc) 70%, transparent),
-    0 8px 24px -8px var(--rc);
-}
-.tc.r3 {
-  box-shadow:
-    0 0 0 2px var(--rc),
-    0 10px 30px -8px var(--rc);
-}
-.tc.r2::after,
-.tc.r3::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border-radius: inherit;
-  mix-blend-mode: soft-light;
-  opacity: 0.55;
-  background: linear-gradient(
-    120deg,
-    transparent 20%,
-    rgb(255 255 255/0.7) 38%,
-    #ff9ad5 46%,
-    #8ee6ff 54%,
-    transparent 70%
-  );
-  background-size: 260% 260%;
-  animation: holo 5s ease-in-out infinite;
-}
-.tc.r2::after {
-  opacity: 0.3;
-  animation-duration: 7s;
-}
-@keyframes holo {
-  0%,
-  100% {
-    background-position: 100% 0;
-  }
-  50% {
-    background-position: 0 100%;
-  }
-}
 .tc.vide {
   background: color-mix(in srgb, var(--h) 6%, var(--surf));
   color: var(--sec);
@@ -693,17 +547,6 @@ body.modal {
 .fl.on {
   transform: rotateY(180deg);
 }
-/* Firefox casse la 3D d'une carte qui se retourne quand un descendant utilise mix-blend-mode :
-   le verso disparaît et le recto s'affiche en miroir. Sur ces cartes, le reflet holographique
-   passe en fusion normale, plus discret. */
-.fl .tc.r2::after,
-.fl .tc.r3::after {
-  mix-blend-mode: normal;
-  opacity: 0.14;
-}
-.fl .tc.r2::after {
-  opacity: 0.08;
-}
 /* par sécurité, la face cachée est aussi masquée à mi-rotation */
 .fl > .fa {
   transition: visibility 0s linear 0.14s;
@@ -743,26 +586,10 @@ body.modal {
   overflow: auto;
   cursor: pointer;
 }
-.dosb h3 {
-  margin: 6px 0 2px;
-  font-size: 21px;
-  line-height: 1.2;
-}
-/* téléphone : le verso le plus long tient sans défiler */
-@media (max-width: 480px) {
-  .bigc .dosb p {
-    line-height: 1.38;
-  }
-}
 .bds {
   margin: 0;
   color: var(--sec);
   font-size: 13px;
-}
-.bdd {
-  margin: 10px 0 0;
-  font-size: 15px;
-  line-height: 1.45;
 }
 .bdb {
   margin: 10px 0 0;
@@ -1151,85 +978,6 @@ body.modal {
 .apb .act {
   border: 0;
 }
-/* néon animé des cartes rares, épiques et légendaires
-   mêmes ombres dans chaque étape (sinon le navigateur saute d'un état à l'autre), respiration lente et douce */
-.tc.r1,
-.tc.r2,
-.tc.r3 {
-  animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
-  animation-iteration-count: infinite;
-  animation-direction: alternate;
-}
-.tc.r1 {
-  animation-name: neon1;
-  animation-duration: 2.8s;
-}
-.tc.r2 {
-  animation-name: neon2;
-  animation-duration: 2.4s;
-}
-.tc.r3 {
-  animation-name: neon3;
-  animation-duration: 2.1s;
-}
-.tcg .tc:nth-child(2n) {
-  animation-delay: -0.9s;
-}
-.tcg .tc:nth-child(3n) {
-  animation-delay: -1.7s;
-}
-.tcg .tc:nth-child(5n) {
-  animation-delay: -2.3s;
-}
-@keyframes neon1 {
-  from {
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--rc) 40%, transparent),
-      0 0 10px -4px color-mix(in srgb, var(--rc) 25%, transparent),
-      inset 0 0 4px -6px color-mix(in srgb, var(--rc) 0%, transparent);
-  }
-  to {
-    box-shadow:
-      0 0 0 1.5px color-mix(in srgb, var(--rc) 80%, transparent),
-      0 0 18px -2px color-mix(in srgb, var(--rc) 60%, transparent),
-      inset 0 0 10px -6px color-mix(in srgb, var(--rc) 20%, transparent);
-  }
-}
-@keyframes neon2 {
-  from {
-    box-shadow:
-      0 0 0 1.5px color-mix(in srgb, var(--rc) 60%, transparent),
-      0 0 12px -3px color-mix(in srgb, var(--rc) 35%, transparent),
-      inset 0 0 6px -6px color-mix(in srgb, var(--rc) 0%, transparent);
-  }
-  to {
-    box-shadow:
-      0 0 0 2px color-mix(in srgb, var(--rc) 95%, transparent),
-      0 0 26px 0px color-mix(in srgb, var(--rc) 70%, transparent),
-      inset 0 0 14px -6px color-mix(in srgb, var(--rc) 45%, transparent);
-  }
-}
-@keyframes neon3 {
-  from {
-    box-shadow:
-      0 0 0 2px color-mix(in srgb, var(--rc) 80%, transparent),
-      0 0 14px -2px color-mix(in srgb, var(--rc) 45%, transparent),
-      inset 0 0 8px -6px color-mix(in srgb, var(--rc) 10%, transparent);
-  }
-  to {
-    box-shadow:
-      0 0 0 2.5px color-mix(in srgb, var(--rc) 100%, transparent),
-      0 0 34px 3px color-mix(in srgb, var(--rc) 80%, transparent),
-      inset 0 0 18px -6px color-mix(in srgb, var(--rc) 55%, transparent);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .tc.r1,
-  .tc.r2,
-  .tc.r3 {
-    animation: none;
-  }
-}
 .tcf {
   position: relative;
 }
@@ -1248,20 +996,8 @@ body.modal .tcg .tc,
 body.modal .tcg .tc::after {
   animation-play-state: paused;
 }
-/* écritures mathématiques aux couleurs de la série de la carte */
-.tc .tcx,
-.tc .tcbad .tcx,
-.dosb .katex {
-  color: var(--h);
-}
 .tcbad .tcx::after {
   background: color-mix(in srgb, var(--h) 70%, var(--texte));
-}
-:root[data-theme='light'] .tc .tcx,
-:root[data-theme='light'] .tc .tcs,
-:root[data-theme='light'] .dosb .katex,
-:root[data-theme='light'] .tc .tfg {
-  color: color-mix(in srgb, var(--h) 72%, #000);
 }
 /* bestiaire, la formule fausse reste lisible, soulignée d'une vague comme une faute */
 .tcbad .tcx {
@@ -1299,7 +1035,4 @@ body.modal .tcg .tc::after {
 /* la grande carte s'affiche par-dessus l'ouverture d'un paquet */
 .albm {
   z-index: 65;
-}
-.albm.surpk {
-  background: rgb(6 9 16);
 }

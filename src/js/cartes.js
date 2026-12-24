@@ -121,7 +121,7 @@ export function cardHTML(c, X) {
         .map(i => `<button data-st="${i}">${mixed(c.steps[i])}</button>`)
         .join('')}</div>`;
       if (X.ans.length)
-        h += `<div class="acts"><button class="act sub" data-clr>Effacer</button>${X.ans.length === c.steps.length ? '<button class="act" data-chk>Valider</button>' : ''}</div>`;
+        h += `<div class="acts"><button class="act sub" data-clr>Effacer</button>${X.ans.length === c.steps.length ? '<button class="big" data-chk>Valider</button>' : ''}</div>`;
     } else {
       const ok = X.ans.every((i, j) => i === j);
       h +=
@@ -199,6 +199,39 @@ export function reviserJour() {
   const { due, nw } = duJour();
   S.top = 'today';
   startSes([...shuffle(due.slice()), ...nw], 'today');
+}
+/* cartes en plus, quand la révision du jour est finie : les nouvelles suivantes, puis les prochaines à revoir.
+   vues évite de reproposer tout de suite les mêmes cartes, jusqu'à ce qu'elles soient toutes passées */
+const vues = new Set();
+export function enPlus() {
+  const { nw } = counts(actCh()),
+    n = S.srs.np;
+  if (nw.length >= n) return { nw: nw.slice(0, n), rev: [] };
+  const connues = CARDS.filter(c => actCh().includes(c.ch) && S.srs.st[c.id]);
+  let L = connues.filter(c => !vues.has(c.id));
+  if (!L.length) {
+    vues.clear();
+    L = connues;
+  }
+  L.sort((a, b) => S.srs.st[a.id].d - S.srs.st[b.id].d);
+  return { nw, rev: L.slice(0, n - nw.length) };
+}
+export function continuer() {
+  const { due, nw } = duJour();
+  if (due.length + nw.length) {
+    reviserJour();
+    return;
+  }
+  const p = enPlus();
+  p.rev.forEach(c => vues.add(c.id));
+  S.top = 'today';
+  startSes([...shuffle(p.rev), ...p.nw], 'plus');
+}
+/* état d'une carte après la note g. Dans une séance en plus, réussir une carte en avance ne change pas
+   sa date : seul l'espacement compte. Une carte ratée, elle, revient. */
+export function suite(c, g) {
+  const st = S.srs.st[c.id];
+  return S.ses?.mode === 'plus' && g > 1 && st && st.d > today() ? st : sched(st, g);
 }
 export const nivSeg = () =>
   `<div class="seg sl nv" id="niv" role="group" aria-label="Niveau">${NIV.map(n => `<button data-nv="${n.id}" aria-pressed="${n.id === S.srs.niv}">${{ '2d': 'Seconde', '1s': 'Première', t: 'Terminale' }[n.id]}</button>`).join('')}</div>`;

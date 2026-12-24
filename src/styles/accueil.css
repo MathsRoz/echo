@@ -87,47 +87,180 @@
   color: var(--sec);
   font-size: 15px;
 }
-.tdy-a > .big {
-  margin-top: 18px;
-}
-.big.ouv {
-  background: var(--or);
-  color: #1c0e02;
-}
 .big.dx {
   margin-top: 10px;
+}
+.tdy-b .pkopen {
+  margin: 0 0 14px;
+}
+/* panneaux de l'accueil */
+.pan {
+  padding: 18px;
+  border-radius: 22px;
+  background: var(--surf);
+}
+.tdy-a {
+  margin: 14px 0;
+}
+.jour {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.jour h3 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.jour p {
+  margin: 4px 0 0;
+  color: var(--sec);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.pan > .big {
+  margin-top: 18px;
+}
+.pan > .ouv + .big {
+  margin-top: 14px;
+}
+.prevu {
+  margin: 14px 0 0;
+  color: var(--sec);
+  font-size: 14.5px;
+  text-align: center;
+}
+/* nombre de nouvelles cartes */
+.nbc {
+  margin-top: 18px;
+}
+.nbc p {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.nbc div {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 15px;
   background: var(--surf2);
+}
+.nbc button {
+  flex: 1;
+  min-height: 44px;
+  border: 0;
+  border-radius: 11px;
   color: var(--texte);
+  background: none;
+  font-size: 17px;
+  font-weight: 700;
 }
-.tdy-a .pkopen {
-  margin: 12px 0 4px;
+.nbc button:hover {
+  background: color-mix(in srgb, var(--act) 14%, transparent);
 }
-/* la série, une onde par jour */
-.serie {
-  margin: 30px 0 22px;
+.nbc [aria-pressed='true'],
+.nbc [aria-pressed='true']:hover {
+  color: var(--actx);
+  background: var(--act);
 }
+/* la série : une frise de jours */
 .sern {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 8px;
   margin: 0;
-  font-size: 22px;
+  font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.01em;
 }
 .sern b {
-  font-size: 68px;
-  line-height: 0.95;
-  letter-spacing: -0.04em;
+  font-size: 38px;
+  line-height: 1;
+  letter-spacing: -0.03em;
   color: var(--or);
 }
-.ondes {
-  display: block;
-  width: 100%;
-  height: 120px;
-  margin-top: 6px;
+.frise {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  margin: 14px -6px 0;
+  padding: 0;
+  list-style: none;
 }
-.ondes path,
+.frise li {
+  display: grid;
+  grid-template-rows: 72px auto;
+  gap: 6px;
+  align-items: center;
+  justify-items: center;
+  padding: 8px 0;
+  border-radius: 15px;
+  color: var(--sec);
+  font-size: 13.5px;
+}
+.frise .loin {
+  display: none;
+}
+.frise .auj {
+  color: var(--texte);
+  background: var(--surf2);
+  font-weight: 700;
+}
+.frise .nor .pak {
+  opacity: 0.45;
+}
+.frise li > i {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 3px var(--filet);
+}
+.frise li > i.ok {
+  color: #1c0e02;
+  background: var(--or);
+  box-shadow: none;
+}
+:root[data-theme='light'] .frise li > i.ok {
+  color: #fff;
+}
+.frise li > i.pse {
+  color: var(--or);
+  background: color-mix(in srgb, var(--or) 20%, transparent);
+  box-shadow: none;
+}
+.frise i svg {
+  width: 21px;
+}
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.serie .strs {
+  margin-top: 12px;
+  font-size: 14.5px;
+}
+@media (min-width: 900px) {
+  .tdy .pan {
+    padding: 24px;
+  }
+  .tdy-a {
+    margin: 0;
+  }
+  .frise {
+    grid-template-columns: repeat(7, 1fr);
+  }
+  .frise .loin {
+    display: grid;
+  }
+}
 .ondef path {
   fill: none;
   stroke: var(--or);
@@ -135,34 +268,6 @@
   stroke-linecap: round;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
-}
-.ondes .auj {
-  stroke: var(--act);
-  stroke-dasharray: 3 6;
-}
-.ondes .rp {
-  opacity: 0.55;
-}
-.ondes .off {
-  stroke: var(--filet);
-}
-.ondj {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  color: var(--sec);
-  font-size: 13px;
-  text-align: center;
-}
-.ondj .auj {
-  color: var(--texte);
-  font-weight: 700;
-}
-.serie .strs {
-  margin-top: 12px;
-  font-size: 15px;
-}
-.serie .rpo {
-  margin-top: 4px;
 }
 /* réglages repliés */
 /* séance : paquet et progression en haut */
@@ -286,9 +391,6 @@
   }
   .sern b {
     font-size: 84px;
-  }
-  .ondes {
-    height: 170px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

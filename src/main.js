@@ -19,6 +19,11 @@ import './styles/sans-contours.css';
 import './styles/album.css';
 import './styles/accueil.css';
 import './styles/jeux.css';
+import './styles/boutons.css';
+import './styles/bienvenue.css';
+import './styles/vitrine.css';
+import './styles/carte.css';
+import './styles/flammes.css';
 
 /* modules ; chacun branche ses propres événements à son chargement */
 import { render, applyHash } from './js/app.js';

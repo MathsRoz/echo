@@ -1,5 +1,5 @@
 /* Navigation entre les onglets, mise en page, thème, liens directs (#…). */
-import { albBadge, renderAlbum } from './album/rendu.js';
+import { albBadge, estSerie, renderAlbum } from './album/rendu.js';
 import { renderToday } from './aujourdhui.js';
 import { CHI, co, setScene, titre } from './cartes.js';
 import { renderChap } from './chapitres.js';
@@ -7,6 +7,7 @@ import { PG, S } from './etat.js';
 import { renderFx, renderParam } from './fonctions/curseurs.js';
 import { draw } from './fonctions/graphique.js';
 import { domaine, rayons } from './jeux.js';
+import { nouveau } from './bienvenue.js';
 import { streakChip } from './serie.js';
 import { $, esc, setHash } from './util.js';
 
@@ -54,7 +55,9 @@ function layout() {
       : S.top === 'today'
         ? S.ses
           ? 'ses'
-          : 'today'
+          : nouveau()
+            ? 'bienv'
+            : 'today'
         : S.chap
           ? 'chapd'
           : 'chapl';
@@ -68,6 +71,7 @@ $('top').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
   S.top = b.dataset.t;
+  S.srx = null;
   S.view = null;
   S.scnF = null;
   S.scnIl = null;
@@ -118,8 +122,9 @@ export function applyHash() {
     S.top = 'today';
     return true;
   }
-  if (h === 'cartes' || h === 'album') {
+  if (h === 'cartes' || h === 'album' || h.startsWith('cartes-')) {
     S.top = 'album';
+    S.srx = estSerie(h.slice(7)) ? h.slice(7) : null;
     S.scnF = null;
     return true;
   }

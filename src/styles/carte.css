@@ -1,0 +1,201 @@
+/* ===== Cartes de l'album : pleine couleur, les mêmes dans les deux thèmes =====
+   --h : couleur de la série ; --c : la même, assez foncée pour porter du blanc ; --rc : rareté ; --mo : motif */
+.tc:not(.vide) {
+  --texte: #fff;
+  --sec: rgb(255 255 255 / 0.86);
+  --fond: var(--c);
+  background:
+    linear-gradient(transparent 50%, rgb(8 10 24 / 0.66) 86%),
+    radial-gradient(
+      90% 66% at 50% 38%,
+      color-mix(in srgb, var(--c) 80%, #17122b),
+      color-mix(in srgb, var(--c) 72%, #17122b) 50%,
+      color-mix(in srgb, var(--c) 50%, #0e1022)
+    );
+}
+/* motif de la série (motifs.js), presque effacé derrière l'illustration et sous le texte */
+.tc:not(.vide)::before {
+  --bas: linear-gradient(#000 45%, transparent 82%);
+  --centre: radial-gradient(62% 40% at 50% 41%, rgb(0 0 0 / 0.18) 42%, #000);
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--mo);
+  -webkit-mask: var(--bas), var(--centre);
+  -webkit-mask-composite: source-in;
+  mask: var(--bas), var(--centre);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+.tc > span {
+  position: relative;
+}
+.tc.r0:not(.vide) {
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.2);
+}
+.tc:not(.vide) .tct,
+.tc:not(.vide) .tcf,
+.tc:not(.vide) .tcx,
+.tc:not(.vide) .tcs,
+.tc:not(.vide) .tcbad > svg {
+  color: #fff;
+}
+.tc:not(.vide) .tcf {
+  background: none;
+}
+.tc:not(.vide) .tcx::after,
+.tc:not(.vide) .gem i {
+  background: #fff;
+}
+.tcx {
+  font-size: clamp(9px, 11cqw, 40px);
+}
+.tc .tx {
+  color: #fff;
+  background: rgb(8 10 24 / 0.62);
+}
+/* ===== Carte ouverte en grand ===== */
+.albm,
+.albm.surpk {
+  background: #080b15
+    radial-gradient(
+      75% 52% at 50% 42%,
+      color-mix(in srgb, var(--h, #7d95ff) 32%, #0b0f1c),
+      transparent
+    );
+}
+.albin {
+  width: min(360px, 100%);
+  gap: 26px;
+}
+.albin > :not(.bigw) {
+  position: relative;
+  z-index: 1;
+}
+.albin > .alm,
+.albin > .need {
+  margin-top: -10px;
+}
+.bigc {
+  width: min(350px, 88vw, calc((100vh - 224px) * 5 / 7));
+  width: min(350px, 88vw, calc((100dvh - 224px) * 5 / 7));
+}
+.bigc {
+  border-radius: 24px;
+}
+.bigc .fa {
+  padding: 15px 17px 14px;
+  border: 2.5px solid var(--rc);
+  border-radius: 24px !important;
+}
+.bigc .fa.r0 {
+  border-color: rgb(255 255 255 / 0.4);
+}
+.bigc .fa.vide {
+  border-color: transparent;
+}
+.bigc .tcf {
+  margin: 6px 0;
+}
+.bigc .tct {
+  font-size: 14px;
+}
+.bigc .tcn,
+.bigc .tcn.lg {
+  min-height: 0;
+  font-size: 26px;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.bigc .tcn.lg {
+  font-size: 22px;
+}
+.tcd {
+  margin-top: 6px;
+  font-size: 15.5px;
+  line-height: 1.36;
+  text-wrap: pretty;
+}
+.bigc .tcb {
+  margin-top: 11px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.bigc .tcb > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bigc .gem {
+  gap: 4px;
+}
+.bigc .gem i {
+  width: 8px;
+  height: 8px;
+}
+/* verso : la taille du texte (--v) s'adapte à sa longueur */
+.dosb::before {
+  display: none;
+}
+.dosb:not(.vide) {
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--c) 82%, #17122b),
+    color-mix(in srgb, var(--c) 34%, #0e1022)
+  );
+}
+.bdi {
+  margin: auto 0;
+  font-size: var(--v, 18px);
+}
+.bdi h3 {
+  margin: 0;
+  font-size: 1.4em;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.bdi .bds {
+  margin-top: 4px;
+  color: var(--sec);
+  font-size: 0.85em;
+}
+.bdi .bdb,
+.bdi .bdm {
+  margin-top: 0.75em;
+  padding: 0;
+  color: #fff;
+  background: none;
+  line-height: 1.45;
+}
+.bdi .bdb {
+  font-size: 1em;
+}
+.bdi .bdm {
+  color: var(--sec);
+  font-size: 0.87em;
+}
+.albb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.albb .act {
+  min-height: 46px;
+  border-radius: 15px;
+}
+.albb .act:disabled {
+  background: none;
+  opacity: 0.8;
+}
+/* carte pas encore obtenue */
+.bigc .tc.vide {
+  --texte: #e9ecf3;
+  --sec: #b9c0d0;
+  --rc: #b9c0d0;
+  background: color-mix(in srgb, var(--h) 13%, #10132a);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--h) 42%, transparent);
+}
+.bigc .tc.vide .tcf {
+  background: none;
+}

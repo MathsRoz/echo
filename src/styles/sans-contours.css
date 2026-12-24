@@ -26,7 +26,6 @@
 .tog,
 .thm,
 .strk,
-.step button,
 .opts button,
 .g4 button,
 .two .alt,
@@ -74,7 +73,6 @@ details.sv {
 }
 /* boutons secondaires */
 .tog,
-.step button,
 .thm,
 .strk,
 .gbt button,
@@ -89,7 +87,6 @@ pre.code {
   background: var(--surf2);
 }
 .tog:hover,
-.step button:hover,
 .thm:hover,
 .strk:hover,
 .gbt button:hover {

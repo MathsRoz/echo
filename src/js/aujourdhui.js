@@ -2,17 +2,19 @@
 import { A, saveAl } from './album/collection.js';
 import { PKN, packH } from './album/rendu.js';
 import { render } from './app.js';
+import { bienvenueH, clicBienvenue, nouveau } from './bienvenue.js';
 import {
   actCh,
   cardHTML,
+  co,
+  continuer,
   duJour,
+  enPlus,
   ivl,
   migrer,
-  nivSeg,
-  pickNiv,
   prepCard,
   reviserJour,
-  sched,
+  suite,
 } from './cartes.js';
 import { S, saveSrs } from './etat.js';
 import { jeuH, nomCourt } from './jeux.js';
@@ -23,13 +25,14 @@ import {
   dayOk,
   logDay,
   niveauJour,
+  premierJour,
   resteJour,
   streak,
   streakChip,
   streakHTML,
   toast,
 } from './serie.js';
-import { $, calme, clamp, esc, setHash, today } from './util.js';
+import { $, RETOUR, calme, clamp, esc, setHash, today } from './util.js';
 
 /* ===== Animation de changement de carte =====
    La carte notée glisse dans le paquet du jour. Une fois le paquet gagné, ou si la carte ne compte pas,
@@ -144,7 +147,7 @@ function grade(g) {
   const c = X.q.shift(),
     t = today(),
     isNew = !S.srs.st[c.id];
-  S.srs.st[c.id] = sched(S.srs.st[c.id], g);
+  S.srs.st[c.id] = suite(c, g);
   if (isNew) {
     if (S.srs.nd.day !== t) S.srs.nd = { day: t, n: 0 };
     S.srs.nd.n++;
@@ -165,9 +168,8 @@ export function answered(ok) {
   render();
 }
 function gradeH(c, ok) {
-  const st = S.srs.st[c.id],
-    b = g =>
-      `<button data-g="${g}">${['', 'Raté', 'Difficile', 'Bien', 'Facile'][g]}<small>${ivl(sched(st, g).i)}</small></button>`;
+  const b = g =>
+    `<button data-g="${g}">${['', 'Raté', 'Difficile', 'Bien', 'Facile'][g]}<small>${ivl(suite(c, g).d - today())}</small></button>`;
   if (ok === false) return `<button class="big" data-g="1">Suivant</button>`;
   return ok === true
     ? `<div class="g4 g3">${[2, 3, 4].map(b).join('')}</div>`
@@ -201,23 +203,26 @@ export function renderToday() {
       const W = X.won,
         s = streak();
       const bilan = `${X.total} carte${X.total > 1 ? 's' : ''} révisée${X.total > 1 ? 's' : ''}${X.miss.size ? `, ${X.miss.size} à retravailler, ${X.miss.size > 1 ? 'elles reviendront' : 'elle reviendra'} au bon moment` : ''}.`,
-        rest = OBJ - dayN(today());
+        rest = OBJ - dayN(today()),
+        plus = actCh().length
+          ? '<button class="big dx" data-plus>Continuer à réviser</button>'
+          : '';
       let f;
       if (W)
         f =
           ondeFin(W.s) +
           `<p class="sern"><b>${W.s}</b> ${W.s > 1 ? 'jours, l’onde continue' : 'jour, l’onde commence'}</p><p class="strs">${W.pal ? `<b>${W.pk.includes('o') ? `Nouveau palier, ${W.s} jours d’affilée.` : `Palier de ${W.s} jours retrouvé.`}</b> Votre onde se transforme en ${nomCourbe(W.s)}. ` : ''}${W.rep ? 'Vous gagnez un jour de repos. ' : ''}${bilan}</p>` +
           (W.pk.length
-            ? `<div class="finp"><span class="pks">${W.pk.map(k => packH({ k })).join('')}</span><span><b>${gagnes(W.pk)}</b><small>4 cartes à découvrir${W.pk.length > 1 ? ' dans chacun' : ''}</small></span></div><button class="big ouv" data-album data-open>Ouvrir ${W.pk.length > 1 ? 'les paquets' : 'le paquet'}</button><button class="tog" data-end>Plus tard</button>`
-            : '<button class="big" data-end>Terminer</button>');
+            ? `<div class="finp"><span class="pks">${W.pk.map(k => packH({ k })).join('')}</span><span><b>${gagnes(W.pk)}</b><small>4 cartes à découvrir${W.pk.length > 1 ? ' dans chacun' : ''}</small></span></div><button class="big ouv" data-album data-open>Ouvrir ${W.pk.length > 1 ? 'les paquets' : 'le paquet'}</button>${plus}<button class="tog" data-end>Plus tard</button>`
+            : `<button class="big" data-end>Terminer</button>${plus}`);
       else
-        f = `<div class="hero${dayOk(today()) ? ' repos' : ''}"><div class="herop">${rempliH(niveauJour(0), 'gr')}</div><h3>Séance terminée</h3><p>${bilan}</p><p>${dayOk(today()) ? `Journée validée, série de ${s} jour${s > 1 ? 's' : ''}.` : `Encore ${rest} carte${rest > 1 ? 's' : ''} pour gagner le paquet du jour.`}</p></div><button class="big" data-end>Terminer</button>`;
+        f = `<div class="hero${dayOk(today()) ? ' repos' : ''}"><div class="herop">${rempliH(niveauJour(0), 'gr')}</div><h3>Séance terminée</h3><p>${bilan}</p><p>${dayOk(today()) ? `Journée validée, série de ${s} jour${s > 1 ? 's' : ''}.` : `Encore ${rest} carte${rest > 1 ? 's' : ''} pour gagner le paquet du jour.`}</p></div>${dayOk(today()) || !plus ? `<button class="big" data-end>Terminer</button>${plus}` : '<button class="big" data-plus>Continuer à réviser</button><button class="tog" data-end>Terminer</button>'}`;
       T.innerHTML = `<div class="sesw fin">${f}</div>`;
       arrivee();
       return;
     }
     const c = X.q[0];
-    let h = `<div class="rvh"><button class="tog" data-end>← Quitter</button><p class="prog">${X.q.length} carte${X.q.length > 1 ? 's' : ''} restante${X.q.length > 1 ? 's' : ''}</p></div>`;
+    let h = `<div class="rvh"><button class="tog bret" data-end>${RETOUR}Quitter</button><p class="prog">${X.q.length} carte${X.q.length > 1 ? 's' : ''} restante${X.q.length > 1 ? 's' : ''}</p></div>`;
     const reste = X.mode === 'today' ? X.q.length : 0,
       nv = niveauJour(reste),
       nr = resteJour(reste);
@@ -244,6 +249,10 @@ export function renderToday() {
     arrivee();
     return;
   }
+  if (nouveau()) {
+    T.innerHTML = bienvenueH();
+    return;
+  }
   const chs = actCh(),
     { due, nw } = duJour(),
     nNew = nw.length,
@@ -255,40 +264,82 @@ export function renderToday() {
       due.length ? `${due.length} à revoir` : '',
       nNew ? pls(nNew, 'nouvelle') : '',
     ].filter(Boolean),
-    ouvrir = ok && np;
-  /* en grand : le paquet du jour tant qu'il n'est pas gagné, puis celui qui reste à ouvrir */
-  const hero = !ok
-    ? !chs.length
-      ? `<div class="hero"><div class="herop">${rempliH(niveauJour(0), 'gr')}</div><h3>Choisissez vos chapitres</h3><p>Posez sur votre table ceux que vous voyez en classe, dans n’importe quel ordre.</p></div>`
-      : `<div class="hero"><div class="herop">${rempliH(niveauJour(tot), 'gr')}</div><h3>Encore ${pls(resteJour(tot), 'carte')} pour gagner le paquet du jour</h3><p>${tot ? `Aujourd’hui, ${contenu.join(' et ')}.` : 'Rien de prévu aujourd’hui, révisez un chapitre de votre choix.'}</p></div>`
-    : np
-      ? `<div class="hero gagne"><div class="herop">${packH(A.packs[0], 'gr')}</div><h3>${np === 1 ? 'Un paquet à ouvrir' : np + ' paquets à ouvrir'}</h3><p>${PKN[A.packs[0].k]}</p></div>`
-      : `<div class="hero repos"><div class="herop">${packH({ k: 'j' }, 'gr off')}</div><h3>Journée validée</h3><p>Un nouveau paquet à gagner demain.</p></div>`;
-  let h =
-    `<div class="tdy"><div class="tdy-a">` +
-    nivSeg() +
-    hero +
-    (ouvrir ? `<button class="big ouv" data-album data-open>Ouvrir le paquet</button>` : '') +
-    (tot
-      ? `<button class="big${ok ? ' dx' : ''}" data-start>Réviser ${pls(tot, 'carte')}</button>`
-      : ok
+    ouvrir = ok && np,
+    /* premier jour : seulement le paquet à gagner, le bouton et les chapitres */
+    simple = premierJour();
+  /* le nombre de nouvelles cartes se choisit juste au-dessus du bouton */
+  const NB = [5, 10, 15, 20],
+    choix = NB.includes(S.srs.np) ? NB : [...NB, S.srs.np].sort((a, b) => a - b),
+    nombre =
+      simple || !chs.length
         ? ''
-        : `<button class="big" data-chap>${chs.length ? 'Choisir un chapitre' : 'Choisir mes chapitres'}</button>`) +
-    (!ok && np
+        : `<div class="nbc" role="group" aria-labelledby="nbl"><p id="nbl">Nouvelles cartes par jour</p><div>${choix
+            .map(n => `<button data-np="${n}" aria-pressed="${n === S.srs.np}">${n}</button>`)
+            .join('')}</div></div>`,
+    /* le premier jour, sans la frise, le paquet à gagner est à côté du titre */
+    titre = (t, p, img = '') => `<div class="jour">${img}<div><h3>${t}</h3><p>${p}</p></div></div>`,
+    aGagner = simple ? rempliH(niveauJour(tot)) : '',
+    prevu = due.length ? `Aujourd’hui, ${contenu.join(' et ')}.` : '';
+  const tete = !chs.length
+    ? titre(
+        'Choisissez vos chapitres',
+        'Posez sur votre table ceux que vous voyez en classe, dans n’importe quel ordre.',
+      )
+    : ouvrir
+      ? titre(
+          np === 1 ? 'Un paquet à ouvrir' : np + ' paquets à ouvrir',
+          PKN[A.packs[0].k],
+          packH(A.packs[0]),
+        )
+      : ok
+        ? titre('Journée validée', 'Un nouveau paquet à gagner demain.')
+        : titre(
+            `Encore ${pls(resteJour(tot), 'carte').replace(' ', '\u00a0')} aujourd’hui`,
+            tot
+              ? 'Pour gagner le paquet du jour.'
+              : 'Rien de prévu, révisez un chapitre de votre choix pour gagner le paquet du jour.',
+            aGagner,
+          );
+  /* journée validée : on peut toujours continuer, même quand tout est fait */
+  const P = ok && !tot && chs.length ? enPlus() : null,
+    dit = P
+      ? [
+          P.nw.length ? pls(P.nw.length, 'nouvelle') : '',
+          P.rev.length ? `${P.rev.length} déjà ${P.rev.length > 1 ? 'vues' : 'vue'}` : '',
+        ]
+          .filter(Boolean)
+          .join(' et ')
+      : contenu.join(' et ');
+  const reviser =
+    ok && chs.length
+      ? `<button class="big dx" data-plus>Continuer à réviser</button><p class="prevu">Au programme, ${dit}.</p>`
+      : tot
+        ? `<button class="big rev" data-start>Réviser ${pls(tot, 'carte')}</button>${prevu && !simple ? `<p class="prevu">${prevu}</p>` : ''}`
+        : `<button class="big rev" data-chap>${chs.length ? 'Choisir un chapitre' : 'Choisir mes chapitres'}</button>`;
+  let h =
+    `<div class="tdy${simple ? ' seul' : ''}">` +
+    (simple ? '' : streakHTML(tot)) +
+    `<div class="tdy-a"><section class="pan">` +
+    tete +
+    (ouvrir ? `<button class="big ouv" data-album data-open>Ouvrir le paquet</button>` : '') +
+    nombre +
+    reviser +
+    `</section></div><div class="tdy-b">` +
+    (!ouvrir && np && !simple
       ? `<button class="pkopen" data-album data-open>${packH(A.packs[0])}<span><b>${np === 1 ? 'Un paquet à ouvrir' : np + ' paquets à ouvrir'}</b><small>${PKN[A.packs[0].k]}</small></span></button>`
       : '') +
-    `</div><div class="tdy-b">` +
-    streakHTML() +
     (chs.length
       ? `<button class="mtab" data-chap><span class="mj" aria-hidden="true">${chs
-          .slice(-4)
+          .slice(-3)
           .map(ch => jeuH(ch))
           .join(
             '',
-          )}</span><span><b>Sur ma table</b><small>${chs.map(ch => esc(nomCourt(ch))).join(', ')}</small></span><span>Modifier</span></button>`
+          )}</span><span><b>Mes chapitres de ${esc(co().niveau.split(' ')[0])}</b><small>${chs.map(ch => esc(nomCourt(ch))).join(', ')}</small></span><span>Modifier</span></button>`
       : '') +
-    `<div class="step"><span>Nouvelles cartes par jour</span><button data-np="-5" aria-label="Moins">−</button><b>${S.srs.np}</b><button data-np="5" aria-label="Plus">+</button></div>` +
-    `<p class="prog">Votre progression est enregistrée sur cet appareil. Une carte est « acquise » quand elle ne revient pas avant 3 semaines.</p>@@SV@@</div></div>`;
+    (simple
+      ? ''
+      : `<p class="prog">Votre progression est enregistrée sur cet appareil. Une carte est « acquise » quand elle ne revient pas avant 3 semaines.</p>@@SV@@`) +
+    `</div></div>`;
   h = h.replace(
     '@@SV@@',
     () =>
@@ -300,10 +351,7 @@ $('today').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
   const X = S.ses;
-  if (b.dataset.nv) {
-    pickNiv(b);
-    return;
-  }
+  if (clicBienvenue(b, $('today'))) return;
   if (b.hasAttribute('data-chap')) {
     S.top = 'chap';
     S.chap = null;
@@ -313,14 +361,19 @@ $('today').addEventListener('click', e => {
     scrollTo(0, 0);
     return;
   }
+  if (b.hasAttribute('data-plus')) {
+    continuer();
+    return;
+  }
   if (b.hasAttribute('data-start')) {
     reviserJour();
     return;
   }
   if (b.dataset.np) {
-    S.srs.np = clamp(S.srs.np + +b.dataset.np, 5, 50);
+    S.srs.np = clamp(+b.dataset.np, 5, 50);
     saveSrs();
     render();
+    $('today').querySelector(`[data-np="${S.srs.np}"]`).focus({ preventScroll: true });
     return;
   }
   if (b.hasAttribute('data-cpx')) {
@@ -407,12 +460,7 @@ document.addEventListener('keydown', e => {
   let b = null;
   if (k === ' ' || k === 'enter') {
     if (tg && tg.tagName === 'BUTTON' && tg !== document.body && T.contains(tg)) return;
-    b =
-      q('#flip') ||
-      q('.big[data-g]') ||
-      q('[data-g="3"]') ||
-      q('.fin [data-open]') ||
-      q('[data-end]:not(.tog)');
+    b = q('#flip') || q('.big[data-g]') || q('[data-g="3"]') || q('.fin .big');
   } else if ('1234'.includes(k) && k.length === 1)
     b = q(`[data-g="${k}"]`) || q(`[data-qo="${+k - 1}"]`);
   else if (k === 'v') b = q('[data-vf="1"]');
