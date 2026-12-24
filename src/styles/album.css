@@ -1287,16 +1287,3 @@ body.modal .tcg .tc::after {
 .albm.surpk {
   background: rgb(6 9 16);
 }
-/* TEMPORAIRE : boutons de génération de paquets (npm run dev seulement) */
-.devpk {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-top: 10px;
-  padding: 8px 12px;
-  border: 1px dashed var(--or) !important;
-  border-radius: var(--r2);
-  font-size: 13px;
-  color: var(--sec);
-}

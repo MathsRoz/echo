@@ -131,9 +131,6 @@ function renderAlbum0() {
   else
     h += `<div class="pknone">${packH({ k: 'j' }, 'off')}<span><b>Aucun paquet à ouvrir</b><small>${dayOk(today()) ? 'Revenez demain, un nouveau paquet vous attend après l’objectif du jour.' : `Atteignez l’objectif du jour (${OBJ} cartes) pour gagner un paquet.`}</small></span></div>`;
   h += `<div class="dust"><span class="dsi" aria-hidden="true">✦</span><span><b>${A.dust}</b> poussière${A.dust > 1 ? 's' : ''}</span><button class="act" data-buy${A.dust < PACKP ? ' disabled' : ''}>Acheter un paquet, ${PACKP}</button></div></div></div>`;
-  /* TEMPORAIRE : génération de paquets pour les essais, seulement avec npm run dev */
-  if (import.meta.env.DEV && !S.apercu)
-    h += `<div class="devpk"><span>Essais :</span>${['j', 's', 'o'].map(k => `<button class="act sub" data-dev="${k}">+ ${PKN[k]}</button>`).join('')}</div>`;
   for (const T of AL.TYPES) {
     const cs = CORD.filter(c => c.t === T.k),
       n = cs.filter(c => A.own[c.id]).length;
@@ -491,11 +488,6 @@ $('album').addEventListener('click', e => {
       saveAl();
       renderAlbum();
     }
-  } else if (import.meta.env.DEV && b.dataset.dev) {
-    /* TEMPORAIRE : paquet généré pour les essais, à ouvrir ensuite */
-    A.packs.unshift({ k: b.dataset.dev });
-    saveAl();
-    renderAlbum();
   } else if (b.dataset.cid) openCard(b.dataset.cid);
 });
 document.addEventListener(
