@@ -19,7 +19,7 @@ import {
 } from './collection.js';
 import { render } from '../app.js';
 import { S } from '../etat.js';
-import { OBJ, PAL, dayOk, toast } from '../serie.js';
+import { OBJ, PAL, REPOS, REPOS_MAX, dayOk, toast } from '../serie.js';
 import { $, K, calme, esc, mixed, setHash, today } from '../util.js';
 import { dechirer, distribuer, dosH, manier, packH, retourner } from './paquet.js';
 export { packH };
@@ -137,7 +137,7 @@ function renderAlbum0() {
     h += `<section class="als"><h4 style="--h:${T.h}"><span class="ald"></span>${esc(T.n)}<small>${n} / ${cs.length}</small>${n === cs.length ? `<span class="ttl">Titre obtenu, ${esc(T.t)}</span>` : ''}</h4><div class="tcg">${cs.map(miniH).join('')}</div></section>`;
   }
   h += `<section class="als"><h4 style="--h:#ffc83d"><span class="ald"></span>Liens<small>${nl} / ${AL.LIENS.length}</small></h4><p class="hint">Une carte lien se débloque toute seule quand vous réunissez certaines cartes.</p><div class="tcg">${AL.LIENS.map(miniH).join('')}</div></section>`;
-  h += `<details class="sv alr"><summary>Comment gagner des cartes ?</summary><p class="dl">Chaque jour où vous atteignez l’objectif (${OBJ} cartes révisées, ou toute la révision du jour), vous gagnez un paquet de ${NCART} cartes. Tous les ${BONUS} jours d’affilée, un paquet bonus s’y ajoute. À chaque palier de série (${PAL.slice(0, 5).join(', ')} jours…), un paquet doré contient au moins une carte épique ou légendaire.</p><p class="dl">Les paquets ne dépendent pas des bonnes réponses. Une carte notée trop vite ne compte pas pour l’objectif, prenez le temps de lire la réponse.</p><p class="dl">Tant qu’il vous manque des cartes communes, rares ou épiques, chaque paquet en contient au moins une nouvelle. Les légendaires, elles, ne viennent que de la chance ou de la fabrication. Un doublon donne de la poussière (${DUST.join(', ')} selon la rareté). Avec ${PACKP} poussières, on achète un paquet. On peut aussi fabriquer une carte précise, ${CRAFT.join(', ')} poussières selon la rareté.</p></details>`;
+  h += `<details class="sv alr"><summary>Comment gagner des cartes ?</summary><p class="dl">Chaque jour où vous atteignez l’objectif (${OBJ} cartes révisées, ou toute la révision du jour), vous gagnez un paquet de ${NCART} cartes. Tous les ${BONUS} jours d’affilée, un paquet bonus s’y ajoute. À chaque palier de série (${PAL.slice(0, 5).join(', ')} jours…), un paquet doré contient au moins une carte épique ou légendaire. Chaque palier ne le donne qu’une fois.</p><p class="dl">Tous les ${REPOS} jours d’affilée, vous gagnez aussi un jour de repos (${REPOS_MAX} en réserve au plus). Si vous oubliez un jour, il sert tout seul et votre série continue. Ce jour-là ne compte pas et ne donne pas de paquet.</p><p class="dl">Les paquets ne dépendent pas des bonnes réponses. Une carte notée trop vite ne compte pas pour l’objectif, prenez le temps de lire la réponse.</p><p class="dl">Tant qu’il vous manque des cartes communes, rares ou épiques, chaque paquet en contient au moins une nouvelle. Les légendaires, elles, ne viennent que de la chance ou de la fabrication. Un doublon donne de la poussière (${DUST.join(', ')} selon la rareté). Avec ${PACKP} poussières, on achète un paquet. On peut aussi fabriquer une carte précise, ${CRAFT.join(', ')} poussières selon la rareté.</p></details>`;
   if (S.apercu)
     h =
       `<div class="apb"><span><b>Aperçu de toutes les cartes</b><small>Votre collection n’est pas modifiée.</small></span><button class="act" data-apx>Revenir à ma collection</button></div>` +

@@ -1,7 +1,7 @@
 /* Série de jours consécutifs, objectif du jour, paliers et messages (toast). */
 import { A, BONUS, gagnerPaquet } from './album/collection.js';
 import { TROI, albBadge } from './album/rendu.js';
-import { S } from './etat.js';
+import { S, saveSrs } from './etat.js';
 import { ondeSemaine } from './onde.js';
 import { $, esc, today } from './util.js';
 
@@ -17,18 +17,34 @@ export const dayOk = d => {
   const j = J()[d];
   return !!j && (j.n >= OBJ || !!j.f);
 };
-export const streak = () => {
-  let d = today();
-  if (!dayOk(d)) d--;
+/* ----- jours de repos -----
+   Un jour de repos se gagne tous les REPOS jours de série (REPOS_MAX en réserve, dans S.srs.repos).
+   Il sert tout seul quand l'élève oublie un jour : la série continue, mais ce jour n'y compte pas. */
+export const REPOS = 7,
+  REPOS_MAX = 2;
+const jourRepos = d => !!(J()[d] || {}).r;
+/* longueur de la série qui se termine le jour d */
+const serieAu = d => {
   let s = 0;
-  while (dayOk(d)) {
-    s++;
-    d--;
-  }
+  for (; dayOk(d) || jourRepos(d); d--) if (dayOk(d)) s++;
   return s;
 };
+export const streak = () => serieAu(dayOk(today()) ? today() : today() - 1);
+/* comble les jours oubliés si la réserve suffit ; sinon la série est perdue et la réserve est gardée */
+export function reposer() {
+  /* première fois : on tient compte de la série déjà en cours */
+  S.srs.repos ??= Math.min(REPOS_MAX, Math.floor(streak() / REPOS));
+  const oublis = [];
+  let d = today() - 1;
+  while (!dayOk(d) && !jourRepos(d) && oublis.length <= S.srs.repos) oublis.push(d--);
+  if (!oublis.length || oublis.length > S.srs.repos) return;
+  for (const o of oublis) J()[o] = { ...J()[o], n: dayN(o), r: 1 };
+  S.srs.repos -= oublis.length;
+  saveSrs();
+}
 const best = () => Math.max(S.srs.best || 0, streak());
 export function logDay(fin) {
+  reposer();
   const t = today(),
     jj = J(),
     j = jj[t] || (jj[t] = { n: 0 }),
@@ -39,16 +55,18 @@ export function logDay(fin) {
     const s = streak();
     S.srs.best = Math.max(S.srs.best || 0, s);
     const pk = gagnerPaquet(t, s);
-    if (S.ses) S.ses.won = { s, pal: PAL.includes(s), pk };
+    const rep = s % REPOS === 0 && S.srs.repos < REPOS_MAX;
+    if (rep) S.srs.repos++;
+    if (S.ses) S.ses.won = { s, pal: PAL.includes(s), pk, rep };
     const n = pk.length;
     /* à la dernière carte, l'écran de fin de séance l'annonce déjà */
     if (!S.ses || S.ses.q.length)
       toast(
-        `Objectif du jour atteint. Série de ${s} jour${s > 1 ? 's' : ''}.${n ? ` ${n > 1 ? `${['', '', 'Deux', 'Trois'][n] || n} paquets vous attendent` : 'Un paquet vous attend'} dans l’album.` : ''}`,
+        `Objectif du jour atteint. Série de ${s} jour${s > 1 ? 's' : ''}.${n ? ` ${n > 1 ? `${['', '', 'Deux', 'Trois'][n] || n} paquets vous attendent` : 'Un paquet vous attend'} dans l’album.` : ''}${rep ? ' Vous gagnez un jour de repos.' : ''}`,
       );
     albBadge();
   }
-  for (const k in jj) if (+k < t - 400) delete jj[k];
+  for (const k in jj) if (+k < t - 500) delete jj[k];
 }
 let toastT = null;
 export function toast(msg, ico) {
@@ -78,6 +96,7 @@ export function toast(msg, ico) {
 export function streakChip() {
   const b = $('strk');
   if (!b) return;
+  reposer();
   const s = streak(),
     ok = dayOk(today());
   b.innerHTML = FLAME + `<b>${s}</b>`;
@@ -99,6 +118,7 @@ export const niveauJour = reste => {
 };
 const jrs = n => `${n} jour${n > 1 ? 's' : ''}`;
 export function streakHTML() {
+  reposer();
   const t = today(),
     s = streak(),
     ok = dayOk(t),
@@ -108,12 +128,12 @@ export function streakHTML() {
   for (let k = 6; k >= 0; k--) {
     const dt = new Date(),
       d = t - k,
-      on = dayOk(d);
+      on = dayOk(d),
+      rp = jourRepos(d);
     dt.setDate(dt.getDate() - k);
-    let run = on || !k ? 1 : 0;
-    while (run && run < 14 && dayOk(d - run)) run++;
-    jours.push({ ok: on, auj: !k, run });
-    lb += `<span${k ? '' : ' class="auj"'} title="${dt.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}${on ? ', validé' : ''}">${k ? 'DLMMJVS'[dt.getDay()] : 'Auj.'}</span>`;
+    const run = on ? serieAu(d) : k ? 0 : 1 + serieAu(d - 1);
+    jours.push({ ok: on, auj: !k, rp, run });
+    lb += `<span${k ? '' : ' class="auj"'} title="${dt.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}${on ? ', validé' : rp ? ', jour de repos' : ''}">${k ? 'DLMMJVS'[dt.getDay()] : 'Auj.'}</span>`;
   }
   /* prochain paquet bonus, au prochain multiple de BONUS, et prochain palier avec son paquet doré */
   const nb = (Math.floor(s / BONUS) + 1) * BONUS,
@@ -121,9 +141,15 @@ export function streakHTML() {
     quand = n => (n - s - (ok ? 0 : 1) ? `à ${n} jours` : 'dès aujourd’hui'),
     lots = [[nb, 'paquet bonus'], ...(np ? [[np, 'paquet doré']] : [])].sort((a, b) => a[0] - b[0]),
     suite = lots.map(([n, nom]) => `${nom} ${quand(n)}`).join(', ') + '.';
+  const r = S.srs.repos,
+    repos = r
+      ? `${r > 1 ? `${r} jours` : 'Un jour'} de repos en réserve : si vous oubliez un jour, votre série continue.`
+      : s
+        ? `Un jour de repos à gagner à ${(Math.floor(s / REPOS) + 1) * REPOS} jours, pour protéger votre série.`
+        : '';
   return `<section class="serie" aria-label="Série de jours">${
     s
       ? `<p class="sern"><b>${s}</b> jour${s > 1 ? 's' : ''} d’affilée</p>`
       : '<p class="sern">Votre première onde</p>'
-  }${ondeSemaine(jours)}<div class="ondj">${lb}</div><p class="strs">${ok ? '' : s ? 'Il manque l’onde d’aujourd’hui. ' : 'Chaque jour de révision ajoute une onde, de plus en plus haute. '}${suite[0].toUpperCase() + suite.slice(1)}${bs > s ? ` Record, ${jrs(bs)}.` : ''}</p></section>`;
+  }${ondeSemaine(jours)}<div class="ondj">${lb}</div><p class="strs">${jourRepos(t - 1) && !ok ? 'Un jour de repos a protégé votre série. ' : ''}${ok ? '' : s ? 'Il manque l’onde d’aujourd’hui. ' : 'Chaque jour de révision ajoute une onde, de plus en plus haute. '}${suite[0].toUpperCase() + suite.slice(1)}${bs > s ? ` Record, ${jrs(bs)}.` : ''}</p>${repos && `<p class="strs rpo">${repos}</p>`}</section>`;
 }

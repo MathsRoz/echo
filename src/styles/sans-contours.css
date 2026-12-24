@@ -167,6 +167,17 @@ pre.code {
 :root[data-theme='dark'] .seg.sl button[aria-pressed='true'] {
   background: #2c3651 !important;
 }
+.seg button {
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+/* souris seulement : au doigt, le survol resterait affiché après l'appui */
+@media (hover: hover) {
+  .seg button[aria-pressed='false']:hover {
+    background: color-mix(in srgb, var(--texte) 4%, var(--surf2));
+  }
+}
 /* titre */
 .brand h1 {
   font-size: 23px;

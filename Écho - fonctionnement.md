@@ -72,8 +72,9 @@ Un jour est **validé** quand l'élève a révisé **10 cartes**, ou terminé to
 - Le record est conservé.
 - Les sept derniers jours s'affichent sous forme d'**ondes**, une par jour validé, d'autant plus haute que la série est longue. L'onde d'aujourd'hui est en pointillés tant que la journée n'est pas validée.
 - L'accueil montre en grand le **paquet du jour**. Il est gris au départ et se colore à chaque carte révisée. Pendant la séance, la carte notée glisse dans ce paquet.
-- À la fin de la séance qui valide la journée, une grande onde s'affiche et on peut ouvrir le paquet tout de suite.
-- Les **paliers** sont à 3, 7, 14, 30, 50, 100, 200 et 365 jours.
+- À la fin de la séance qui valide la journée, une grande onde s'affiche et on peut ouvrir le paquet tout de suite. Elle grandit avec la série. Les jours de palier (3, 7, 14, 30, 50, 100, 200 et 365 jours), une courbe particulière se trace à sa place : battements, courbe de Lissajous, rosace, papillon…
+- Les **paliers** sont à 3, 7, 14, 30, 50, 100, 200 et 365 jours. Si une série cassée repasse par un palier, la courbe s'affiche de nouveau, mais sans paquet doré.
+- Un **jour de repos** se gagne tous les 7 jours de série, avec 2 en réserve au maximum. Si l'élève oublie un jour, le repos est utilisé tout seul et la série continue. Ce jour ne compte pas dans la série et ne donne aucun paquet. Si l'élève a oublié plus de jours que sa réserve, la série repart de zéro et la réserve est gardée. Réglages : `REPOS` et `REPOS_MAX` dans `src/js/serie.js`.
 
 ---
 

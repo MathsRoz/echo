@@ -16,7 +16,7 @@ import {
 } from './cartes.js';
 import { S, saveSrs } from './etat.js';
 import { jeuH, nomCourt } from './jeux.js';
-import { monter, ondeFin, rempliH } from './onde.js';
+import { monter, nomCourbe, ondeFin, rempliH } from './onde.js';
 import {
   OBJ,
   dayN,
@@ -205,8 +205,8 @@ export function renderToday() {
       let f;
       if (W)
         f =
-          ondeFin() +
-          `<p class="sern"><b>${W.s}</b> ${W.s > 1 ? 'jours, l’onde continue' : 'jour, l’onde commence'}</p><p class="strs">${W.pal ? `<b>Nouveau palier, ${W.s} jours d’affilée.</b> ` : ''}${bilan}</p>` +
+          ondeFin(W.s) +
+          `<p class="sern"><b>${W.s}</b> ${W.s > 1 ? 'jours, l’onde continue' : 'jour, l’onde commence'}</p><p class="strs">${W.pal ? `<b>${W.pk.includes('o') ? `Nouveau palier, ${W.s} jours d’affilée.` : `Palier de ${W.s} jours retrouvé.`}</b> Votre onde se transforme en ${nomCourbe(W.s)}. ` : ''}${W.rep ? 'Vous gagnez un jour de repos. ' : ''}${bilan}</p>` +
           (W.pk.length
             ? `<div class="finp"><span class="pks">${W.pk.map(k => packH({ k })).join('')}</span><span><b>${gagnes(W.pk)}</b><small>4 cartes à découvrir${W.pk.length > 1 ? ' dans chacun' : ''}</small></span></div><button class="big ouv" data-album data-open>Ouvrir ${W.pk.length > 1 ? 'les paquets' : 'le paquet'}</button><button class="tog" data-end>Plus tard</button>`
             : '<button class="big" data-end>Terminer</button>');

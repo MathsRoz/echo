@@ -99,24 +99,28 @@ function icosaedre() {
     )
     .join('');
 }
-/* placé dans le paquet (160 × 224), sous la ligne prédécoupée ; certains débordent à droite */
-const motif = (c, x, y, k) =>
-  `<svg class="pkmo" viewBox="0 0 160 224" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(${x} ${y}) scale(${k})">${c}</g></svg>`;
+/* centré dans le paquet (160 × 250), entre la tête et le nom */
+const motif = (c, k, x = 80, y = 122) =>
+  `<svg class="pkmo" viewBox="0 0 160 250" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(${x} ${y}) scale(${k})">${c}</g></svg>`;
 const MOTIF = {
-  j: motif(onde(), 80, 112, 1.22),
-  s: motif(spirale(), 92, 112, 1.22),
-  o: motif(orDore(), 80, 110, 0.98),
-  b: motif(rosace(), 92, 112, 1.22),
-  p: motif(icosaedre(), 92, 112, 1.22),
+  j: motif(onde(), 1.22),
+  s: motif(spirale(), 1.22, 74.5, 116.5),
+  o: motif(orDore(), 1.02),
+  b: motif(rosace(), 1.2),
+  p: motif(icosaedre(), 1.2),
 };
+/* la tête, plus sombre, et le bord du trou (le trou lui-même est un masque dans le style de .pkb) */
+const TETE =
+  '<svg class="pkte" viewBox="0 0 160 250" fill="none"><path d="M0 0H160V40H0Z" fill="#000" fill-opacity=".2"/><path d="M60 17H70A10 10 0 0 1 90 17H100A5 5 0 0 1 100 27H60A5 5 0 0 1 60 17Z" stroke="#fff" stroke-opacity=".6" stroke-width="3.5"/></svg>';
 const SOUS = { o: 'Doré', s: 'Bonus', b: 'Bienvenue' };
 
-/* paquet : un étui lisse aux coins arrondis, une fine ligne prédécoupée près du haut, le nom en bas
+/* paquet : un sachet de boutique, avec sa tête percée au-dessus de la ligne prédécoupée, le nom en bas
    (les petits paquets n'ont que le motif, le texte y serait illisible) */
 export const packH = (p, cls = '') =>
-  `<span class="pak k${p.k} ${cls}" aria-hidden="true"><span class="pkp"><span class="pkb">${MOTIF[p.k] || MOTIF.j}<span class="pkgl"></span><span class="pkw">Écho</span><span class="pks2">${SOUS[p.k] || NCART + ' cartes'}</span></span></span></span>`;
+  `<span class="pak k${p.k} ${cls}" aria-hidden="true"><span class="pkp"><span class="pkb">${MOTIF[p.k] || MOTIF.j}${TETE}<span class="pkgl"></span><span class="pkw">Écho</span><span class="pks2">${SOUS[p.k] || NCART + ' cartes'}</span></span></span></span>`;
 
-/* ---------- dos des cartes : l'onde et ses échos, d'un bord à l'autre, pareille dans les deux sens ---------- */
+/* ---------- dos des cartes : l'onde et ses échos dans un double filet, pareille dans les deux sens.
+   Le filet épais du bord est dans le style (.dos::after), pour suivre l'arrondi de la carte ---------- */
 const DOS = (() => {
   let s = '';
   for (let i = -7; i <= 7; i++) {
@@ -127,23 +131,23 @@ const DOS = (() => {
     }
     s += `<path d="${d}" stroke-opacity="${f(0.95 - Math.abs(i) * 0.105)}"/>`;
   }
-  return `<svg class="dosg" viewBox="-50 -70 100 140" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true">${s}</svg>`;
+  return `<svg class="dosg" viewBox="-50 -70 100 140" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true"><rect class="dosi" x="-43.5" y="-63.5" width="87" height="127" rx="3.5" stroke="none"/><svg x="-43.5" y="-63.5" width="87" height="127" viewBox="-43.5 -63.5 87 127" stroke-width="2.2">${s}</svg><rect x="-43.5" y="-63.5" width="87" height="127" rx="3.5" stroke-width=".9" stroke-opacity=".85"/></svg>`;
 })();
 export const dosH = () => `<div class="fa dos">${DOS}</div>`;
 
 /* ---------- ouverture ---------- */
 const attendre = a => new Promise(r => (a ? (a.onfinish = r) : r()));
 
-/* bord déchiré, différent à chaque fois : une ligne qui flâne autour de 15 % de la hauteur,
+/* bord déchiré, différent à chaque fois : une ligne qui flâne autour de 16 % de la hauteur,
    avec de petites fibres irrégulières (points de gauche à droite, en % du paquet) */
 function dechirure() {
   const n = 28,
     pts = [];
-  let y = 15,
+  let y = 16,
     v = 0;
   for (let i = 0; i <= n; i++) {
     v = v * 0.6 + (Math.random() - 0.5) * 1.4;
-    y = Math.max(12.5, Math.min(17.5, y + v));
+    y = Math.max(13.5, Math.min(18.5, y + v));
     const fibre = i % 2 ? (Math.random() - 0.5) * 0.9 : 0;
     pts.push(`${f((i * 100) / n)}% ${f(y + fibre)}%`);
   }
